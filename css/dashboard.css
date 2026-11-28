@@ -944,3 +944,137 @@ a { text-decoration: none; color: inherit; }
 }
 .pb-btn:hover { box-shadow: 0 6px 18px 0 #00000020; }
 .pb-btn:active { transform: scale(.98); }
+
+/* =====================================================
+   📱 Responsive (تابلت وجوال)
+   ===================================================== */
+
+/* زر ☰ مخفي على اللابتوب */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+}
+
+/* الخلفية الغامقة ورا السايدبار */
+.sb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: #151D3266;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+
+/* ---------- تابلت وأصغر ---------- */
+@media (max-width: 1024px) {
+
+  /* السايدبار مخفي، وبيطلع من اليمين لما ينفتح */
+  .sidebar {
+    transform: translateX(100%);
+    transition: transform .3s ease;
+  }
+  body.sb-open .sidebar {
+    transform: translateX(0);
+    box-shadow: -10px 0 40px 0 #151D3230;
+  }
+  body.sb-open .sb-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+  body.sb-open { overflow: hidden; }
+
+  .menu-toggle { display: flex; }
+
+  /* المحتوى ياخد الشاشة كلها */
+  .main {
+    margin-right: 0;
+    padding: 16px 16px 32px;
+  }
+
+  /* التوب بار: البحث بسطر لحاله تحت */
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .tb-title { flex: 1; }
+  .tb-search {
+    order: 10;
+    flex-basis: 100%;
+  }
+  .tb-search input { font-size: 16px; }   /* الآيفون ما يعمل زوم */
+
+  /* بانر الترحيب: الروبوت تحت النص */
+  .welcome {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    min-height: auto;
+  }
+  .wl-visual { height: 260px; }
+  .wl-robot { height: 240px; }
+  .wl-ring-1 { width: 240px; height: 240px; }
+  .wl-ring-2 { width: 180px; height: 180px; }
+  .wl-chip-1 { top: 16px; right: 4px; }
+  .wl-chip-2 { bottom: 16px; left: 4px; }
+
+  /* التخصصات والإشعارات تحت بعض */
+  .two-cols { grid-template-columns: 1fr; gap: 0; }
+
+  /* كارد الدورة: الصورة فوق */
+  .course-card { flex-direction: column; }
+  .course-media {
+    width: 100%;
+    height: 180px;
+  }
+
+  /* بانر المسار */
+  .path-banner { flex-wrap: wrap; }
+  .pb-info { flex-basis: calc(100% - 70px); }
+  .progress-light { width: 100%; }
+  .pb-btn { width: 100%; }
+}
+
+/* ---------- جوال ---------- */
+@media (max-width: 600px) {
+
+  .tb-title { font-size: 20px; }
+  .tb-user-text { display: none; }          /* بيضل بس الحرف */
+  .tb-chevron { margin-inline-start: 0; }
+  .tb-bell,
+  .menu-toggle { width: 40px; height: 40px; }
+  .tb-avatar { width: 36px; height: 36px; }
+
+  .card { padding: 18px 16px; }
+  .card-title { font-size: 19px; }
+
+  .welcome { padding: 24px 18px; border-radius: 20px; }
+  .wl-title { font-size: 28px; }
+  .wl-desc { font-size: 14px; }
+  .wl-actions { width: 100%; }
+  .wl-actions a { flex: 1; justify-content: center; padding: 0 12px; }
+  .wl-visual { height: 230px; }
+  .wl-robot { height: 210px; }
+  .wl-chip { font-size: 11px; padding: 8px 10px; }
+
+  .card-head { flex-direction: column; gap: 0; }
+  .journey-pill { margin-top: 12px; }
+
+  .section-head { align-items: flex-start; }
+
+  .course-body { padding: 18px 16px; }
+  .course-title { font-size: 19px; }
+  .course-footer .btn-primary { width: 100%; justify-content: center; }
+
+  .spec-grid { grid-template-columns: 1fr; }
+
+  .path-banner { padding: 20px 18px; }
+  .pb-title { font-size: 17px; }
+}

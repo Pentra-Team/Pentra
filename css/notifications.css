@@ -213,3 +213,16 @@ a.tb-bell { text-decoration: none; }
 
 /* الجرس: النقطة بتختفي لما ما يضل إشي غير مقروء */
 .tb-bell-dot.hide { display: none; }
+
+/* ---------- 📱 جوال ---------- */
+@media (max-width: 600px) {
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .page-title { font-size: 26px; }
+  .btn-outline { width: 100%; }
+  .tabs { margin-top: 20px; }
+  .tab { padding: 12px 12px; font-size: 13px; }
+  .n-item { padding: 14px 16px 14px 14px; }
+}
