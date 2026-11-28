@@ -6,13 +6,7 @@
 a.tb-bell { text-decoration: none; }
 
 /* ---------- عنوان الصفحة ---------- */
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 8px;
-}
+.page-head { margin-top: 8px; }
 
 .page-eyebrow {
   display: block;
@@ -22,19 +16,18 @@ a.tb-bell { text-decoration: none; }
   letter-spacing: 1px;
   color: #5865F2;
 }
-
 .page-title {
   margin-top: 10px;
   font-weight: 700;
   font-size: 34px;
-  line-height: 120%;
+  line-height: 130%;
   color: #151D32;
 }
-
 .page-sub {
   margin-top: 12px;
   font-weight: 500;
   font-size: 14px;
+  line-height: 160%;
   color: #737784;
 }
 
@@ -44,7 +37,7 @@ a.tb-bell { text-decoration: none; }
 .featured {
   position: relative;
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
   gap: 24px;
   min-height: 280px;
@@ -58,11 +51,11 @@ a.tb-bell { text-decoration: none; }
   overflow: hidden;
 }
 
-/* ---------- النصوص ---------- */
 .ft-text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .ft-pill {
@@ -82,7 +75,7 @@ a.tb-bell { text-decoration: none; }
   margin-top: 18px;
   font-weight: 700;
   font-size: 32px;
-  line-height: 120%;
+  line-height: 130%;
 }
 
 .ft-desc {
@@ -94,7 +87,6 @@ a.tb-bell { text-decoration: none; }
   color: #FFFFFFE0;
 }
 
-/* الزر على اليسار تحت النص */
 .ft-btn {
   align-self: flex-end;
   margin-top: 20px;
@@ -118,7 +110,7 @@ a.tb-bell { text-decoration: none; }
 .ft-btn svg { transition: transform .2s; }
 .ft-btn:hover svg { transform: translateX(-3px); }
 
-/* ---------- الأيقونة والدواير ---------- */
+/* الأيقونة والدواير */
 .ft-visual {
   position: relative;
   height: 220px;
@@ -126,7 +118,6 @@ a.tb-bell { text-decoration: none; }
   align-items: center;
   justify-content: center;
 }
-
 .ft-ring {
   position: absolute;
   border-radius: 50%;
@@ -138,13 +129,11 @@ a.tb-bell { text-decoration: none; }
   height: 160px;
   background: radial-gradient(circle, #FFFFFF1A 0%, transparent 70%);
 }
-
 .ft-icon {
   position: relative;
   z-index: 1;
 }
 
-/* مربعات UI و UX */
 .ft-chip {
   position: absolute;
   z-index: 2;
@@ -182,6 +171,7 @@ a.tb-bell { text-decoration: none; }
 
 .sp-search {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -198,6 +188,7 @@ a.tb-bell { text-decoration: none; }
 }
 .sp-search input {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: none;
@@ -222,6 +213,7 @@ a.tb-bell { text-decoration: none; }
   font-weight: 500;
   font-size: 13px;
   color: #737784;
+  white-space: nowrap;
   transition: background .2s, color .2s, border-color .2s;
 }
 .chip:hover {
@@ -241,7 +233,7 @@ a.tb-bell { text-decoration: none; }
    ===================================================== */
 .sp-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -271,7 +263,6 @@ a.tb-bell { text-decoration: none; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* مربع الأيقونة: اللون جاي من الـ JS */
 .sp-icon {
   width: 44px;
   height: 44px;
@@ -287,7 +278,7 @@ a.tb-bell { text-decoration: none; }
   margin-top: 16px;
   font-weight: 700;
   font-size: 16px;
-  line-height: 130%;
+  line-height: 140%;
   color: #151D32;
 }
 
@@ -295,7 +286,7 @@ a.tb-bell { text-decoration: none; }
   margin-top: 8px;
   font-weight: 500;
   font-size: 12px;
-  line-height: 150%;
+  line-height: 160%;
   color: #9D9FA6;
 }
 
@@ -310,11 +301,11 @@ a.tb-bell { text-decoration: none; }
   font-weight: 700;
   font-size: 12px;
   color: #5865F2;
+  white-space: nowrap;
 }
 .sp-link svg { transition: transform .2s; }
 .sp-card:hover .sp-link svg { transform: translateX(-3px); }
 
-/* الدايرة الفاتحة بالزاوية تحت (يمين) */
 .sp-card::after {
   content: "";
   position: absolute;
@@ -329,7 +320,6 @@ a.tb-bell { text-decoration: none; }
 }
 .sp-card:hover::after { transform: scale(1.2); }
 
-/* لما ما في نتائج */
 .sp-empty {
   display: none;
   margin-top: 32px;
@@ -339,3 +329,70 @@ a.tb-bell { text-decoration: none; }
   color: #A1A5AD;
 }
 .sp-empty.show { display: block; }
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  .featured {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    min-height: auto;
+  }
+  .ft-visual { height: 180px; }
+  .ft-ring-1 { width: 180px; height: 180px; }
+  .ft-ring-2 { width: 130px; height: 130px; }
+  .ft-icon { width: 80px; height: 80px; }
+
+  /* البحث فوق والفلاتر تحته */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .sp-search input { font-size: 16px; }
+
+  /* الفلاتر بتتسحب يمين وشمال */
+  .chips {
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+
+  .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+
+  .page-title { font-size: 24px; }
+  .page-sub { font-size: 13px; }
+
+  .featured {
+    margin-top: 20px;
+    margin-bottom: 24px;
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+  .ft-title { font-size: 24px; }
+  .ft-desc { font-size: 14px; }
+  .ft-btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+  .ft-visual { height: 150px; }
+  .ft-ring-1 { width: 150px; height: 150px; }
+  .ft-ring-2 { width: 110px; height: 110px; }
+  .ft-icon { width: 64px; height: 64px; }
+  .ft-chip { width: 38px; height: 38px; font-size: 13px; }
+
+  .chip { height: 38px; padding: 0 16px; }
+
+  /* كارد بكل سطر */
+  .sp-grid { grid-template-columns: 1fr; gap: 12px; }
+  .sp-card { min-height: auto; padding: 18px; }
+}

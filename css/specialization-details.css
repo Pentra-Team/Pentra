@@ -9,6 +9,7 @@ a.tb-bell { text-decoration: none; }
 .breadcrumb {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 16px;
   font-weight: 500;
@@ -27,7 +28,7 @@ a.tb-bell { text-decoration: none; }
    ===================================================== */
 .sd-hero {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
   gap: 24px;
   min-height: 300px;
@@ -43,6 +44,7 @@ a.tb-bell { text-decoration: none; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .sd-pill {
@@ -59,7 +61,7 @@ a.tb-bell { text-decoration: none; }
   margin-top: 18px;
   font-weight: 700;
   font-size: 40px;
-  line-height: 120%;
+  line-height: 130%;
   color: #151D32;
 }
 
@@ -76,7 +78,7 @@ a.tb-bell { text-decoration: none; }
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 12px 20px;
   margin-top: 18px;
 }
 .sd-meta li {
@@ -90,7 +92,7 @@ a.tb-bell { text-decoration: none; }
 
 .sd-btn { margin-top: 24px; }
 
-/* ---------- الرسمة ---------- */
+/* الرسمة */
 .sd-visual {
   position: relative;
   height: 240px;
@@ -98,7 +100,6 @@ a.tb-bell { text-decoration: none; }
   align-items: center;
   justify-content: center;
 }
-
 .sd-circle {
   position: absolute;
   width: 240px;
@@ -106,7 +107,6 @@ a.tb-bell { text-decoration: none; }
   border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, #D6EBFD 0%, #BBDBF9 60%, #A9D0F6 100%);
 }
-
 .sd-window {
   position: relative;
   z-index: 1;
@@ -122,7 +122,6 @@ a.tb-bell { text-decoration: none; }
 .sd-dots {
   display: flex;
   gap: 4px;
-  justify-content: flex-start;
 }
 .sd-dots i {
   width: 7px;
@@ -137,7 +136,6 @@ a.tb-bell { text-decoration: none; }
   border-radius: 10px;
   background: linear-gradient(135deg, #8E9BF5 0%, #5865F2 60%, #4550BF 100%);
 }
-
 .sd-badge {
   position: absolute;
   z-index: 2;
@@ -166,7 +164,7 @@ a.tb-bell { text-decoration: none; }
    ===================================================== */
 .sd-cols {
   display: grid;
-  grid-template-columns: 1.7fr 1fr;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -179,7 +177,7 @@ a.tb-bell { text-decoration: none; }
 }
 .sd-main .section { margin-bottom: 0; }
 
-/* ---------- عن هذا التخصص ---------- */
+/* عن هذا التخصص */
 .about-card { margin-bottom: 0; }
 
 .about-title {
@@ -205,7 +203,7 @@ a.tb-bell { text-decoration: none; }
 .learn-list {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 24px;
   margin-top: 14px;
 }
@@ -215,9 +213,9 @@ a.tb-bell { text-decoration: none; }
   gap: 8px;
   font-weight: 500;
   font-size: 13px;
+  line-height: 150%;
   color: #737784;
 }
-/* علامة ✓ خضرا قبل كل عنصر */
 .learn-list li::before {
   content: "";
   width: 18px;
@@ -227,16 +225,17 @@ a.tb-bell { text-decoration: none; }
   background: #E3F6EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322A06B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
 
-/* ---------- كروت الدورات ---------- */
+/* كروت الدورات */
 .c-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .c-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: #fff;
   border: 1px solid #EEF0F3;
   border-radius: 16px;
@@ -248,7 +247,6 @@ a.tb-bell { text-decoration: none; }
   transform: translateY(-4px);
   box-shadow: 0 12px 30px 0 #004B9218;
 }
-
 .c-card img {
   width: 100%;
   height: 130px;
@@ -267,7 +265,7 @@ a.tb-bell { text-decoration: none; }
   margin-top: 10px;
   font-weight: 700;
   font-size: 14px;
-  line-height: 130%;
+  line-height: 140%;
   color: #151D32;
 }
 .c-coach {
@@ -277,7 +275,7 @@ a.tb-bell { text-decoration: none; }
   color: #9D9FA6;
 }
 .c-price {
-  align-self: flex-end;      /* على اليسار */
+  align-self: flex-end;
   margin-top: 14px;
   font-weight: 800;
   font-size: 16px;
@@ -293,6 +291,7 @@ a.tb-bell { text-decoration: none; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
   padding: 28px 26px;
   border-radius: 20px;
   background: linear-gradient(160deg, #222A58 0%, #161C3F 100%);
@@ -301,7 +300,7 @@ a.tb-bell { text-decoration: none; }
 }
 
 .quiz-icon {
-  align-self: flex-end;     /* على اليسار فوق */
+  align-self: flex-end;
   width: 48px;
   height: 48px;
   border-radius: 14px;
@@ -319,7 +318,7 @@ a.tb-bell { text-decoration: none; }
   background: #FFFFFF1F;
   font-weight: 700;
   font-size: 11px;
-  line-height: 100%;
+  line-height: 140%;
 }
 
 .quiz-title {
@@ -352,15 +351,18 @@ a.tb-bell { text-decoration: none; }
   font-size: 13px;
   color: #FFFFFFE6;
 }
+.quiz-list svg { flex-shrink: 0; }
 
 .quiz-btn {
   width: 100%;
   margin-top: 24px;
-  height: 46px;
+  min-height: 46px;
+  padding: 0 16px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   background: linear-gradient(90deg, #7984F5 0%, #5865F2 100%);
   box-shadow: 0 8px 22px 0 #5865F260;
   font-weight: 700;
@@ -377,4 +379,65 @@ a.tb-bell { text-decoration: none; }
   font-size: 11px;
   line-height: 170%;
   color: #FFFFFF99;
+}
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  /* البانر: الرسمة تحت النص */
+  .sd-hero {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    min-height: auto;
+  }
+  .sd-visual { height: 200px; }
+  .sd-circle { width: 200px; height: 200px; }
+  .sd-window { width: 170px; height: 120px; }
+  .sd-screen { height: 66px; }
+
+  /* العمودين تحت بعض، وكارد الاختبار تحت */
+  .sd-cols { grid-template-columns: 1fr; }
+  .quiz-card { position: static; }
+
+  .c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+
+  .sd-hero {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+  .sd-title { font-size: 28px; }
+  .sd-desc { font-size: 14px; }
+  .sd-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* الرسمة أصغر */
+  .sd-visual { height: 170px; }
+  .sd-circle { width: 170px; height: 170px; }
+  .sd-window { width: 145px; height: 100px; padding: 10px; }
+  .sd-screen { height: 56px; margin-top: 10px; }
+  .sd-badge { width: 56px; height: 56px; left: 16%; bottom: 10px; }
+  .sd-badge svg { width: 30px; height: 30px; }
+
+  .about-title { font-size: 18px; }
+  .about-text { font-size: 13px; }
+
+  /* اللي رح تتعلمه: وحدة تحت التانية */
+  .learn-list { grid-template-columns: 1fr; gap: 12px; }
+
+  /* الدورات: كارد بكل سطر */
+  .c-grid { grid-template-columns: 1fr; gap: 12px; }
+  .c-card img { height: 170px; }
+
+  .quiz-card { padding: 22px 18px; }
+  .quiz-title { font-size: 20px; }
 }
