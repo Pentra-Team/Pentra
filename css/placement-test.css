@@ -20,13 +20,14 @@ a.tb-bell { text-decoration: none; }
   margin-top: 10px;
   font-weight: 700;
   font-size: 34px;
-  line-height: 120%;
+  line-height: 130%;
   color: #151D32;
 }
 .page-sub {
   margin-top: 12px;
   font-weight: 500;
   font-size: 14px;
+  line-height: 160%;
   color: #737784;
 }
 
@@ -49,6 +50,7 @@ a.tb-bell { text-decoration: none; }
   flex-direction: column;
   margin-bottom: 0;
   padding: 24px 22px;
+  min-width: 0;
 }
 
 /* الهيدر */
@@ -69,6 +71,7 @@ a.tb-bell { text-decoration: none; }
   margin-top: 6px;
   font-weight: 700;
   font-size: 20px;
+  line-height: 130%;
   color: #151D32;
 }
 
@@ -95,7 +98,7 @@ a.tb-bell { text-decoration: none; }
 .pt-num {
   font-weight: 800;
   font-size: 20px;
-  line-height: 100%;
+  line-height: 120%;
   color: #5865F2;
 }
 .pt-label {
@@ -153,6 +156,7 @@ a.tb-bell { text-decoration: none; }
   margin-top: 22px;
   font-weight: 500;
   font-size: 13px;
+  line-height: 150%;
   color: #151D32;
   cursor: pointer;
   user-select: none;
@@ -216,6 +220,7 @@ a.tb-bell { text-decoration: none; }
   translate: -50% 0;
   height: 92%;
   width: auto;
+  max-width: none;
   object-fit: contain;
   animation: robotFloat 5s ease-in-out infinite;
 }
@@ -236,6 +241,7 @@ a.tb-bell { text-decoration: none; }
   background: #fff;
   box-shadow: 0 8px 24px 0 #004B9218;
 }
+.pt-safe svg { flex-shrink: 0; }
 .pt-safe-title {
   display: block;
   font-weight: 700;
@@ -248,4 +254,63 @@ a.tb-bell { text-decoration: none; }
   font-weight: 500;
   font-size: 11px;
   color: #9D9FA6;
+}
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  /* العمودين تحت بعض: الكارد فوق والروبوت تحت */
+  .pt-cols {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+
+  .pt-visual {
+    min-height: 300px;
+  }
+  .pt-robot { height: 88%; }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+
+  .page-title { font-size: 26px; }
+  .page-sub { font-size: 13px; }
+
+  .pt-card { padding: 18px 16px; }
+
+  .pt-head { gap: 12px; padding-bottom: 16px; }
+  .pt-title { font-size: 18px; }
+
+  /* الأرقام: مربعين × مربعين */
+  .pt-stats {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 16px;
+  }
+  .pt-stats li { padding: 14px 8px; }
+  .pt-stats li + li { border-right: none; }
+  .pt-stats li:nth-child(even) { border-right: 1px solid #E4E6EB; }
+  .pt-stats li:nth-child(n+3) { border-top: 1px solid #E4E6EB; }
+
+  /* التعليمات: وحدة تحت التانية */
+  .pt-rules { grid-template-columns: 1fr; }
+  .pt-rules li { font-size: 13px; }
+
+  .pt-agree { align-items: flex-start; }
+  .pt-agree input { margin-top: 2px; }
+
+  /* الزر بعرض الكارد */
+  .pt-start {
+    align-self: stretch;
+    justify-content: center;
+    margin-inline-end: 0;
+  }
+
+  /* الروبوت أصغر */
+  .pt-visual { min-height: 260px; }
+  .pt-robot { height: 82%; }
 }

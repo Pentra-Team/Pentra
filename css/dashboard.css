@@ -135,7 +135,8 @@ a { text-decoration: none; color: inherit; }
 .tb-title {
   font-weight: 800;
   font-size: 24px;
-  line-height: 100%;
+  line-height: 1.6;          /* كان 100% وكان يقص رؤوس الحروف */
+  padding: 2px 0;
   white-space: nowrap;
   background: linear-gradient(90deg, #5865F2 0%, #5090DF 100%);
   -webkit-background-clip: text;
