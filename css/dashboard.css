@@ -1081,3 +1081,16 @@ a { text-decoration: none; color: inherit; }
   .path-banner { padding: 20px 18px; }
   .pb-title { font-size: 17px; }
 }
+
+/* نص مخفي عن العين بس بيقرأه القارئ الصوتي */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

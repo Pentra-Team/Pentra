@@ -1,0 +1,580 @@
+/* =====================================================
+   صفحة أسئلة الاختبار
+   (السايدبار والتوب بار والكارد والأزرار جايين من dashboard.css)
+   ===================================================== */
+
+a.tb-bell { text-decoration: none; }
+
+/* =====================================================
+   العنوان + العدّاد
+   ===================================================== */
+.tq-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.tq-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #E3F7F4;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 100%;
+  color: #5865F2;
+}
+
+.tq-title {
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 130%;
+  color: #151D32;
+}
+
+/* العدّاد الغامق */
+.timer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #222A58 0%, #151B3A 100%);
+  box-shadow: 0 10px 26px 0 #151B3A40;
+  transition: box-shadow .3s;
+}
+.timer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.timer-label {
+  font-weight: 500;
+  font-size: 10px;
+  color: #FFFFFF99;
+}
+.timer-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 1px;
+  color: #fff;
+  direction: ltr;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* آخر 5 دقايق */
+.timer.warn {
+  box-shadow: 0 0 0 2px #FF6B6B80, 0 10px 26px 0 #FF6B6B40;
+  animation: timerPulse 1.5s ease-in-out infinite;
+}
+.timer.warn .timer-value { color: #FF8A8A; }
+.timer.warn svg { stroke: #FF8A8A; }
+
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+
+/* =====================================================
+   شريط التقدم
+   ===================================================== */
+.tq-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.tq-progress-text,
+.tq-progress-percent {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 12px;
+  color: #737784;
+}
+.tq-progress-percent { color: #5865F2; }
+
+.tq-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: #E9ECF1;
+  overflow: hidden;
+}
+.tq-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #4550BF 0%, #5090DF 50%, #5ACBFC 100%);
+  transition: width .4s ease;
+}
+
+/* =====================================================
+   العمودين
+   ===================================================== */
+.tq-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+/* =====================================================
+   كارد السؤال
+   ===================================================== */
+.q-card {
+  margin-bottom: 0;
+  padding: 24px;
+  min-width: 0;
+}
+
+.q-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  color: #5865F2;
+}
+.q-type {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #EEF0F3;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 100%;
+  color: #737784;
+}
+
+.q-text {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 160%;
+  color: #151D32;
+}
+
+.q-answer {
+  margin-top: 20px;
+  animation: qIn .3s ease;
+}
+@keyframes qIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- الخيارات ---------- */
+.q-options {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.q-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.q-option:hover { border-color: #C9CEFA; }
+
+/* الراديو الحقيقي مخفي (بس بيضل شغال بالكيبورد) */
+.q-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.q-letter {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F1F3F8;
+  font-weight: 700;
+  font-size: 13px;
+  color: #737784;
+  transition: background .2s, color .2s;
+}
+
+.q-opt-text {
+  flex: 1;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 160%;
+  color: #151D32;
+}
+
+.q-check {
+  flex-shrink: 0;
+  color: #5865F2;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .2s, transform .2s;
+}
+
+/* المختار */
+.q-option.selected {
+  border-color: #5865F2;
+  background: #F5F6FE;
+  box-shadow: 0 0 0 3px #5865F214;
+}
+.q-option.selected .q-letter {
+  background: #5865F2;
+  color: #fff;
+}
+.q-option.selected .q-check {
+  opacity: 1;
+  transform: scale(1);
+}
+.q-option:focus-within {
+  outline: 3px solid #5865F240;
+  outline-offset: 2px;
+}
+
+/* ---------- السؤال المقالي ---------- */
+.q-essay {
+  width: 100%;
+  min-height: 170px;
+  padding: 14px 16px;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 180%;
+  color: #151D32;
+  resize: vertical;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.q-essay::placeholder { color: #A1A5AD; }
+.q-essay:focus {
+  border-color: #5865F2;
+  box-shadow: 0 0 0 3px #5865F220;
+}
+.q-count {
+  display: block;
+  margin-top: 6px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  color: #A1A5AD;
+}
+
+/* ---------- الأزرار تحت ---------- */
+.q-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #EEF0F3;
+}
+
+.q-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid #D9DDFB;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+  transition: background .2s, border-color .2s, opacity .2s;
+}
+.q-btn:hover:not(:disabled) {
+  background: #EEF0FE;
+  border-color: #5865F2;
+}
+.q-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.q-save {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+  transition: background .2s, color .2s;
+}
+.q-save:hover { background: #EEF0FE; }
+.q-save.saved { color: #22A06B; }
+
+.q-next {
+  border: none;
+  cursor: pointer;
+}
+
+/* =====================================================
+   التنقل بين الأسئلة
+   ===================================================== */
+.q-nav {
+  position: sticky;
+  top: 24px;
+  margin-bottom: 0;
+  padding: 20px 18px;
+}
+
+.q-nav-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #151D32;
+}
+
+.q-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.q-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid #E4E6EB;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  color: #737784;
+  transition: background .2s, border-color .2s, color .2s, transform .1s;
+}
+.q-cell:hover { border-color: #5865F2; }
+.q-cell:active { transform: scale(.95); }
+
+.q-cell.done {
+  background: #EEF0FE;
+  border-color: #D9DDFB;
+  color: #5865F2;
+}
+.q-cell.current {
+  background: #5865F2;
+  border-color: #5865F2;
+  color: #fff;
+  box-shadow: 0 4px 12px 0 #5865F250;
+}
+
+/* الشرح تحت المربعات */
+.q-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+}
+.q-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #9D9FA6;
+}
+.lg {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.lg-current { background: #5865F2; }
+.lg-done { background: #D9DDFB; }
+.lg-empty { background: #fff; border: 1px solid #D0D2D6; }
+
+.q-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 18px;
+  border-radius: 12px;
+  border: 1px solid #5865F2;
+  background: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  color: #5865F2;
+  transition: background .2s, color .2s;
+}
+.q-submit:hover {
+  background: #5865F2;
+  color: #fff;
+}
+
+/* =====================================================
+   نافذة التأكيد (نفس شكل صفحة الاختبار)
+   ===================================================== */
+.confirm-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: min(640px, calc(100% - 32px));
+  max-width: none;
+  overflow: visible;
+}
+.confirm-dialog::backdrop {
+  background: #0B1228CC;
+  backdrop-filter: blur(2px);
+}
+.cd-box {
+  padding: 28px 32px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 60px 0 #0B122840;
+  font-family: 'Tajawal', sans-serif;
+  text-align: right;
+}
+.confirm-dialog[open] .cd-box { animation: cdIn .25s ease; }
+@keyframes cdIn {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cd-title {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 140%;
+  color: #151D32;
+}
+.cd-close {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid #E4E6EB;
+  background: #fff;
+}
+.cd-close:hover { background: #F6F8FC; }
+.cd-text {
+  margin-top: 14px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 190%;
+  color: #737784;
+}
+.cd-text b { color: #151D32; }
+.cd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 28px;
+}
+.cd-btn {
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s, transform .1s;
+}
+.cd-btn:active { transform: scale(.98); }
+.cd-back {
+  background: #fff;
+  border: 1px solid #D9DDFB;
+  color: #5865F2;
+}
+.cd-back:hover { background: #EEF0FE; }
+.cd-start {
+  background: linear-gradient(90deg, #5865F2 0%, #7984F5 100%);
+  border: none;
+  color: #fff;
+  box-shadow: 0 8px 22px 0 #5865F250;
+}
+body.dialog-open { overflow: hidden; }
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  /* العدّاد بيضل ثابت فوق وانتي نازلة */
+  .timer {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+  }
+
+  /* التنقل تحت السؤال */
+  .tq-cols { grid-template-columns: 1fr; }
+  .q-nav { position: static; }
+
+  /* المربعات بسطرين */
+  .q-grid { grid-template-columns: repeat(10, 1fr); }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+
+  /* العنوان فوق والعدّاد بعرض الشاشة تحته */
+  .tq-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .tq-title { font-size: 24px; }
+  .timer {
+    justify-content: center;
+    padding: 10px 16px;
+  }
+  .timer-value { font-size: 22px; }
+
+  .q-card { padding: 18px 16px; }
+  .q-text { font-size: 17px; }
+  .q-option { padding: 12px; }
+  .q-opt-text { font-size: 14px; }
+  .q-essay { font-size: 16px; }   /* الآيفون ما يعمل زوم */
+
+  /* "التالي" بعرض الكارد، وتحته "السابق" و"الحفظ" */
+  .q-footer { flex-wrap: wrap; }
+  .q-next {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+  .q-prev,
+  .q-save { flex: 1; justify-content: center; }
+
+  .q-grid { grid-template-columns: repeat(5, 1fr); }
+
+  .cd-box { padding: 22px 18px; border-radius: 20px; }
+  .cd-title { font-size: 20px; }
+  .cd-close { width: 44px; height: 44px; border-radius: 12px; }
+  .cd-text { font-size: 14px; }
+  .cd-actions { flex-direction: column-reverse; gap: 10px; }
+  .cd-btn { width: 100%; height: 48px; }
+}

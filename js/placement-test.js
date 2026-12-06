@@ -76,11 +76,12 @@ confirmDialog.addEventListener('click', (e) => {
   if (e.target === confirmDialog) closeConfirm();
 });
 
-// ابدأ الآن
+// ابدأ الآن: نمسح أي اختبار قديم ونبلّش عدّاد جديد
 cdStart.addEventListener('click', () => {
   closeConfirm();
-
-  // لما نعمل صفحة الأسئلة بنحط رابطها هون، مثلاً:
-  // window.location.href = 'test-questions.html';
-  alert('رح يبلّش الاختبار 🚀 (صفحة الأسئلة لسا ما انعملت)');
+  try {
+    ['pentra_test_end', 'pentra_test_answers', 'pentra_test_current']
+      .forEach((k) => localStorage.removeItem(k));
+  } catch { /* تجاهل */ }
+  window.location.href = 'test-questions.html';
 });
