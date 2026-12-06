@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سارة النجار | PENTRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/instructor.css">
+</head>
+<body>
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar" id="sidebar">
+
+    <a href="dashboard.html" class="sb-brand">
+      <img src="images/PentraLogo.png" alt="شعار بنترا">
+      <span class="sb-brand-text">
+        <span class="sb-en">PENTRA</span>
+        <span class="sb-ar">بنترا التعليمية</span>
+      </span>
+    </a>
+
+    <nav class="sb-nav">
+      <a href="dashboard.html" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="specializations.html" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>التخصصات</span>
+      </a>
+      <a href="courses.html" class="sb-link active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c2.5-1.3 6-1.3 10 1 4-2.3 7.5-2.3 10-1v14c-2.5-1.3-6-1.3-10 1-4-2.3-7.5-2.3-10-1z"/><path d="M12 6v14"/></svg>
+        <span>الدورات</span>
+      </a>
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10.5 8.5l4 2-4 2z"/></svg>
+        <span>دوراتي</span>
+      </a>
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+        <span>المسارات التعليمية</span>
+      </a>
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
+        <span>تقدمي التعليمي</span>
+      </a>
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+        <span>الاختبارات</span>
+      </a>
+      <a href="test-result.html" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        <span>نتائجي</span>
+      </a>
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+        <span>شهاداتي</span>
+      </a>
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>
+        <span>مدفوعاتي</span>
+      </a>
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+        <span>تقييماتي</span>
+      </a>
+    </nav>
+
+    <div class="sb-bottom">
+      <a href="#" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+        <span>الملف الشخصي</span>
+      </a>
+      <a href="login.html" class="sb-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/></svg>
+        <span>تسجيل الخروج</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ================= المحتوى ================= -->
+  <div class="main">
+
+    <!-- ========== Top bar ========== -->
+    <header class="topbar">
+
+      <h1 class="tb-title">لوحة التحكم</h1>
+
+      <label class="tb-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A1A5AD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="ابحثي في بنترا..." aria-label="بحث">
+      </label>
+
+      <a href="notifications.html" class="tb-bell" aria-label="الإشعارات">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <span class="tb-bell-dot"></span>
+      </a>
+
+      <div class="tb-user" id="userMenu">
+        <button class="tb-user-btn" id="userBtn" type="button" aria-expanded="false" aria-controls="userDropdown">
+          <span class="tb-avatar">د</span>
+          <span class="tb-user-text">
+            <span class="tb-name">دانا خالد</span>
+            <span class="tb-role">طالبة</span>
+          </span>
+          <svg class="tb-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div class="tb-dropdown" id="userDropdown">
+          <a href="#" class="tb-dd-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            <span>الملف الشخصي</span>
+          </a>
+          <a href="login.html" class="tb-dd-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/></svg>
+            <span>تسجيل الخروج</span>
+          </a>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- ========== مسار التنقل ========== -->
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <a href="courses.html">الدورات</a>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      <a href="course-details.html">أساسيات UI/UX Design</a>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      <span aria-current="page">سارة النجار</span>
+    </nav>
+
+    <!-- ========== بانر المدربة ========== -->
+    <section class="in-hero">
+
+      <div class="in-text">
+        <span class="in-eyebrow">PENTRA INSTRUCTOR</span>
+        <h2 class="in-name">سارة النجار</h2>
+        <span class="in-role">مصممة منتجات وتجارب رقمية</span>
+
+        <p class="in-bio">متخصصة في تصميم المنتجات الرقمية وبناء أنظمة التصميم. عملت مع فرق ناشئة ومؤسسات تقنية في المنطقة على تحويل المشكلات المعقدة إلى تجارب واضحة وسهلة الاستخدام.</p>
+
+        <div class="in-rating">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#5865F2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+          <b>4.9</b>
+          <span>بناءً على 186 تقييماً موثقاً</span>
+        </div>
+
+        <div class="in-actions">
+          <a href="course-details.html" class="btn-primary">عرض الدورة الحالية</a>
+          <a href="courses.html" class="in-btn-outline">كل الدورات</a>
+        </div>
+      </div>
+
+      <div class="in-photo">
+        <img src="images/SaraAlkhatib.jpg" alt="سارة النجار">
+        <span class="in-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22A06B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+          <span>مدرب معتمد</span>
+        </span>
+      </div>
+
+    </section>
+
+    <!-- ========== الأرقام ========== -->
+    <ul class="in-stats">
+      <li class="card in-stat">
+        <span class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.8A4.5 4.5 0 0 1 7 14.7h4a4.5 4.5 0 0 1 4.5 4.5v.8"/><path d="M16 4.2a3.5 3.5 0 0 1 0 6.6"/><path d="M19.5 14.8a4.3 4.3 0 0 1 2 3.7V20"/></svg>
+        </span>
+        <div>
+          <span class="in-stat-num" dir="ltr">+1,240</span>
+          <span class="in-stat-label">طالب مسجل</span>
+        </div>
+      </li>
+      <li class="card in-stat">
+        <span class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c2.5-1.3 6-1.3 10 1 4-2.3 7.5-2.3 10-1v14c-2.5-1.3-6-1.3-10 1-4-2.3-7.5-2.3-10-1z"/><path d="M12 6v14"/></svg>
+        </span>
+        <div>
+          <span class="in-stat-num">6</span>
+          <span class="in-stat-label">دورات منشورة</span>
+        </div>
+      </li>
+      <li class="card in-stat">
+        <span class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <div>
+          <span class="in-stat-num">8 سنوات</span>
+          <span class="in-stat-label">خبرة مهنية</span>
+        </div>
+      </li>
+      <li class="card in-stat">
+        <span class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+        </span>
+        <div>
+          <span class="in-stat-num" dir="ltr">4.9/5</span>
+          <span class="in-stat-label">متوسط التقييم</span>
+        </div>
+      </li>
+    </ul>
+
+    <!-- ========== عمودين ========== -->
+    <div class="in-cols">
+
+      <!-- ===== اليمين ===== -->
+      <div class="in-main">
+
+        <!-- عن المدرب -->
+        <section class="card in-about">
+          <span class="eyebrow">عن المدرب</span>
+          <h3 class="card-title">الخبرة والمسيرة المهنية</h3>
+          <p class="in-text-p">متخصصة في تصميم المنتجات الرقمية وبناء أنظمة التصميم. عملت مع فرق ناشئة ومؤسسات تقنية في المنطقة على تحويل المشكلات المعقدة إلى تجارب واضحة وسهلة الاستخدام.</p>
+
+          <div class="in-highlights">
+            <div class="in-hl">
+              <span class="icon-box icon-box-sm">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+              </span>
+              <div>
+                <span class="in-hl-title">خبير معتمد في PENTRA</span>
+                <span class="in-hl-text">يقدّم محتوى عملياً يتماشى مع احتياجات سوق العمل.</span>
+              </div>
+            </div>
+            <div class="in-hl">
+              <span class="icon-box icon-box-sm">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+              </span>
+              <div>
+                <span class="in-hl-title">8 سنوات من الخبرة العملية</span>
+                <span class="in-hl-text">خبرة ميدانية مع منتجات رقمية وفرق متعددة التخصصات.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- دورات المدرب -->
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">دورات المدرب</span>
+              <h2 class="card-title">تعلّم مع سارة النجار</h2>
+            </div>
+          </div>
+
+          <article class="card in-course">
+            <img src="images/course-uiux.jpg" alt="أساسيات UI/UX Design" loading="lazy">
+            <div class="in-course-body">
+              <div class="cd-tags">
+                <span class="tag tag-blue">مسجل</span>
+                <span class="tag">التصميم وتجربة المستخدم</span>
+              </div>
+              <h4 class="in-course-title">أساسيات UI/UX Design</h4>
+              <p class="in-course-desc">دورة عملية لبناء أساس قوي في تصميم الواجهات وتجربة المستخدم وتطبيقه في مشروع رقمي.</p>
+              <div class="in-course-foot">
+                <span class="in-course-meta">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  12 ساعة
+                </span>
+                <span class="in-course-price">₪250</span>
+              </div>
+            </div>
+            <a href="course-details.html" class="in-btn-outline in-course-btn">عرض التفاصيل</a>
+          </article>
+        </section>
+
+      </div>
+
+      <!-- ===== اليسار ===== -->
+      <aside class="in-side">
+
+        <!-- مجالات الخبرة -->
+        <section class="card in-skills">
+          <h3 class="in-side-title">مجالات الخبرة</h3>
+          <ul class="in-chips">
+            <li>تصميم واجهات UI</li>
+            <li>بحث تجربة المستخدم</li>
+            <li>Figma</li>
+            <li>أنظمة التصميم</li>
+          </ul>
+        </section>
+
+        <!-- قيّم المدرب -->
+        <section class="card in-rate">
+          <div class="in-rate-head">
+            <span class="icon-box icon-box-sm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            </span>
+            <div>
+              <h3 class="in-side-title">قيّم المدرب</h3>
+              <span class="in-rate-sub">شارك تجربتك لمساعدة الطلاب الآخرين.</span>
+            </div>
+          </div>
+
+          <form id="rateForm" novalidate>
+            <div class="stars" id="stars" role="radiogroup" aria-label="اختر تقييمك من 5"></div>
+            <span class="stars-hint" id="starsHint">اضغط على النجوم لاختيار التقييم</span>
+
+            <label class="sr-only" for="rateText">ملاحظتك</label>
+            <textarea class="rate-text" id="rateText" maxlength="300" placeholder="اكتب ملاحظة قصيرة عن أسلوب المدرب..."></textarea>
+            <span class="rate-count" id="rateCount">0/300</span>
+
+            <button type="submit" class="btn-primary rate-btn" id="rateBtn" disabled>إرسال التقييم</button>
+            <p class="rate-done" id="rateDone" role="status"></p>
+          </form>
+        </section>
+
+        <!-- آراء الطلاب -->
+        <div class="reviews" id="reviews">
+          <article class="card review">
+            <div class="review-head">
+              <span class="review-avatar">م</span>
+              <div class="review-who">
+                <span class="review-name">محمود سمير</span>
+                <span class="review-sub">طالب – UI/UX</span>
+              </div>
+              <span class="review-score">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#5865F2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+                5.0
+              </span>
+            </div>
+            <p class="review-text">شرح واضح ومنظم، وأمثلة واقعية ساعدتني على تطبيق المفاهيم مباشرة في مشروعي.</p>
+          </article>
+        </div>
+
+        <!-- جودة موثوقة -->
+        <section class="in-trust">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22A06B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <div>
+            <span class="in-trust-title">جودة تعليمية موثوقة</span>
+            <span class="in-trust-text">تم التحقق من خبرة المدرب ومراجعة محتوى دوراته من فريق PENTRA.</span>
+          </div>
+        </section>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script src="js/sidebar.js"></script>
+  <script src="js/instructor.js"></script>
+</body>
+</html>

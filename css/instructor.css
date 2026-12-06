@@ -1,0 +1,588 @@
+/* =====================================================
+   صفحة المدرب
+   (السايدبار والتوب بار والكارد والتاجز والأزرار جايين من dashboard.css)
+   ===================================================== */
+
+a.tb-bell { text-decoration: none; }
+
+/* ---------- مسار التنقل ---------- */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #737784;
+}
+.breadcrumb a {
+  color: #5865F2;
+  font-weight: 700;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb svg { color: #A1A5AD; }
+
+/* زر أبيض بإطار (بنستخدمه بأكثر من مكان) */
+.in-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid #D9DDFB;
+  background: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  color: #5865F2;
+  transition: background .2s, border-color .2s;
+}
+.in-btn-outline:hover {
+  background: #EEF0FE;
+  border-color: #5865F2;
+}
+
+/* =====================================================
+   بانر المدربة
+   ===================================================== */
+.in-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 32px;
+  margin-bottom: 18px;
+  border-radius: 24px;
+  border: 1px solid #DCE4F7;
+  background: linear-gradient(270deg, #ECEEFD 0%, #E8F1FD 50%, #E3F6FD 100%);
+}
+
+.in-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.in-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #5865F2;
+}
+.in-name {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 130%;
+  color: #151D32;
+}
+.in-role {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #5865F2;
+}
+.in-bio {
+  margin-top: 14px;
+  max-width: 560px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 190%;
+  color: #737784;
+}
+
+.in-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+.in-rating b {
+  font-weight: 800;
+  font-size: 14px;
+  color: #5865F2;
+}
+
+.in-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* الصورة */
+.in-photo {
+  position: relative;
+}
+.in-photo img {
+  width: 100%;
+  height: 260px;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  box-shadow: 0 16px 36px 0 #4550BF25;
+}
+.in-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 12px 0 #00000020;
+  font-weight: 700;
+  font-size: 11px;
+  color: #151D32;
+}
+
+/* =====================================================
+   الأرقام
+   ===================================================== */
+.in-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.in-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 0;
+  padding: 16px 18px;
+}
+.in-stat-num {
+  display: block;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 120%;
+  color: #151D32;
+  text-align: right;
+}
+.in-stat-label {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+
+/* =====================================================
+   العمودين
+   ===================================================== */
+.in-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.in-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.in-main .card,
+.in-main .section { margin-bottom: 0; }
+
+/* ---------- عن المدرب ---------- */
+.in-about { padding: 24px; }
+.in-text-p {
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 190%;
+  color: #737784;
+}
+
+.in-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+.in-hl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F3F6FD;
+  border: 1px solid #E6ECF8;
+}
+.in-hl-title {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #151D32;
+}
+.in-hl-text {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+
+/* ---------- كارد الدورة ---------- */
+.in-course {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+}
+.in-course img {
+  width: 190px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.in-course-body {
+  flex: 1;
+  min-width: 0;
+}
+.cd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.in-course-title {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  color: #151D32;
+}
+.in-course-desc {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #9D9FA6;
+}
+.in-course-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.in-course-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+.in-course-price {
+  font-weight: 800;
+  font-size: 17px;
+  color: #5865F2;
+}
+.in-course-btn {
+  flex-shrink: 0;
+  height: 40px;
+  font-size: 13px;
+}
+
+/* =====================================================
+   العمود اليسار
+   ===================================================== */
+.in-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.in-side .card { margin-bottom: 0; padding: 20px; }
+
+.in-side-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #151D32;
+}
+
+/* مجالات الخبرة */
+.in-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.in-chips li {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #F1F3F8;
+  font-weight: 700;
+  font-size: 11px;
+  color: #4A4F6A;
+}
+
+/* ---------- قيّم المدرب ---------- */
+.in-rate-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.in-rate-sub {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #9D9FA6;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+.star {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  color: #D0D4E4;
+  transition: color .15s, transform .15s;
+}
+.star svg { width: 100%; height: 100%; }
+.star:hover { transform: scale(1.12); }
+.star.on { color: #F5B83D; }
+.star:focus-visible {
+  outline: 3px solid #5865F240;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.stars-hint {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 11px;
+  color: #A1A5AD;
+  min-height: 16px;
+}
+.stars-hint.picked {
+  font-weight: 700;
+  color: #5865F2;
+}
+
+.rate-text {
+  width: 100%;
+  min-height: 96px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 170%;
+  color: #151D32;
+  resize: vertical;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.rate-text::placeholder { color: #A1A5AD; }
+.rate-text:focus {
+  border-color: #5865F2;
+  box-shadow: 0 0 0 3px #5865F220;
+}
+.rate-count {
+  display: block;
+  margin-top: 4px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  color: #A1A5AD;
+}
+
+.rate-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+  border: none;
+  cursor: pointer;
+}
+.rate-btn:disabled {
+  background: #A8AEF7;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.rate-done {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: #22A06B;
+}
+.rate-done:empty { display: none; }
+
+/* ---------- آراء الطلاب ---------- */
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.review { animation: reviewIn .4s ease both; }
+@keyframes reviewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.review-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #5ACBFC 0%, #5865F2 100%);
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+}
+.review-who { flex: 1; min-width: 0; }
+.review-name {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #151D32;
+}
+.review-sub {
+  display: block;
+  margin-top: 3px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #9D9FA6;
+}
+.review-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 12px;
+  color: #5865F2;
+}
+.review-text {
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 180%;
+  color: #737784;
+}
+
+/* ---------- جودة موثوقة ---------- */
+.in-trust {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #E8F7EF;
+  border: 1px solid #C9EBD8;
+}
+.in-trust svg { flex-shrink: 0; }
+.in-trust-title {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #151D32;
+}
+.in-trust-text {
+  display: block;
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 170%;
+  color: #4B7A63;
+}
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  /* الصورة فوق بالنص */
+  .in-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 24px 22px;
+    gap: 22px;
+  }
+  .in-photo {
+    order: -1;
+    width: 220px;
+  }
+  .in-photo img { height: 240px; }
+  .in-text { align-items: center; }
+  .in-actions { justify-content: center; }
+
+  .in-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .in-cols { grid-template-columns: 1fr; }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+
+  .in-hero { padding: 20px 16px; border-radius: 20px; }
+  .in-name { font-size: 28px; }
+  .in-bio { font-size: 13px; }
+
+  .in-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .in-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .in-stats { gap: 10px; }
+  .in-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+  .in-stat-num { font-size: 19px; }
+
+  .in-about { padding: 18px 16px; }
+
+  /* كارد الدورة: الصورة فوق */
+  .in-course {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .in-course img {
+    width: 100%;
+    height: 170px;
+  }
+  .in-course-btn { width: 100%; }
+
+  .rate-text { font-size: 16px; }   /* الآيفون ما يعمل زوم */
+}
