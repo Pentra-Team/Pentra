@@ -1,0 +1,297 @@
+/* =====================================================
+   صفحة الدورات
+   (السايدبار والتوب بار والكارد جايين من dashboard.css)
+   ===================================================== */
+
+a.tb-bell { text-decoration: none; }
+
+/* ---------- عنوان الصفحة ---------- */
+.page-head { margin-top: 4px; }
+
+.page-eyebrow {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #5865F2;
+}
+.page-title {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 140%;
+  color: #151D32;
+}
+.page-sub {
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 160%;
+  color: #737784;
+}
+
+/* =====================================================
+   البحث والفلاتر
+   ===================================================== */
+.cs-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px;
+}
+
+.cs-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 16px;
+  background: #fff;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.cs-search:focus-within {
+  border-color: #5865F2;
+  box-shadow: 0 0 0 3px #5865F220;
+}
+.cs-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #151D32;
+}
+.cs-search input::placeholder { color: #A1A5AD; }
+
+.cs-selects {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* القائمة المنسدلة مع سهم على اليسار */
+.cs-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 46px;
+  min-width: 170px;
+  padding: 0 14px 0 38px;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737784' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") left 14px center / 16px no-repeat;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13px;
+  color: #151D32;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.cs-select:focus {
+  border-color: #5865F2;
+  box-shadow: 0 0 0 3px #5865F220;
+}
+
+/* =====================================================
+   كروت الدورات
+   ===================================================== */
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cs-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #EEF0F3;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px 0 #004B9208;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+  animation: csIn .35s ease both;
+}
+.cs-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px 0 #004B9218;
+}
+@keyframes csIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* الصورة + البادج */
+.cs-media {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+}
+.cs-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+.cs-card:hover .cs-media img { transform: scale(1.05); }
+
+.cs-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #FFFFFFEE;
+  box-shadow: 0 2px 8px 0 #00000018;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 100%;
+  color: #5865F2;
+}
+
+/* المعلومات */
+.cs-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+}
+
+.cs-spec {
+  font-weight: 700;
+  font-size: 11px;
+  color: #5865F2;
+}
+.cs-title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 140%;
+  color: #151D32;
+}
+.cs-desc {
+  margin-top: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #9D9FA6;
+}
+
+/* المدرب */
+.cs-coach {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #EEF0F3;
+  font-weight: 500;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+.cs-coach b {
+  font-weight: 700;
+  color: #151D32;
+}
+.cs-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+}
+.cs-avatar-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #5ACBFC 0%, #5865F2 100%);
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+}
+
+/* السعر والزر */
+.cs-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.cs-price {
+  font-weight: 800;
+  font-size: 18px;
+  color: #5865F2;
+}
+.cs-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #D9DDFB;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: #5865F2;
+  transition: background .2s, border-color .2s;
+}
+.cs-btn:hover {
+  background: #EEF0FE;
+  border-color: #5865F2;
+}
+
+/* لما ما في نتائج */
+.cs-empty {
+  display: none;
+  margin-top: 32px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 14px;
+  color: #A1A5AD;
+}
+.cs-empty.show { display: block; }
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+  .cs-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cs-search input { font-size: 16px; }
+  .cs-selects { flex-shrink: 1; }
+  .cs-select {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+  .page-title { font-size: 22px; }
+  .page-sub { font-size: 13px; }
+
+  .cs-toolbar { padding: 12px; margin-top: 18px; }
+
+  .cs-grid { grid-template-columns: 1fr; gap: 14px; }
+  .cs-media { height: 180px; }
+}
