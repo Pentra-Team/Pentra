@@ -119,7 +119,7 @@ function renderCourses() {
 
         <div class="cs-footer">
           <span class="cs-price">₪${c.price}</span>
-          <a href="#" class="cs-btn">عرض التفاصيل</a>
+                   <a href="course-details.html" class="cs-btn">عرض التفاصيل</a>
         </div>
       </div>
     </article>

@@ -1,0 +1,542 @@
+/* =====================================================
+   صفحة تفاصيل الدورة
+   (السايدبار والتوب بار والكارد والتاجز والأزرار جايين من dashboard.css)
+   ===================================================== */
+
+a.tb-bell { text-decoration: none; }
+
+/* ---------- مسار التنقل ---------- */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #737784;
+}
+.breadcrumb a {
+  color: #5865F2;
+  font-weight: 700;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb svg { color: #A1A5AD; }
+
+/* =====================================================
+   بانر الدورة: صورة | معلومات | سعر
+   ===================================================== */
+.cd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(0, .8fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+/* ---------- الصورة ---------- */
+.cd-media {
+  position: relative;
+  min-height: 240px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cd-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cd-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, #151D3240 100%);
+}
+
+/* زر التشغيل مع دايرة بتلمع */
+.cd-play {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  background: #fff;
+  box-shadow: 0 10px 30px 0 #00000030;
+  transition: transform .2s;
+}
+.cd-play::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF99;
+  animation: playPulse 2s ease-out infinite;
+}
+.cd-play:hover { transform: scale(1.08); }
+
+@keyframes playPulse {
+  0%   { transform: scale(.9); opacity: 1; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* ---------- المعلومات ---------- */
+.cd-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 8px 0;
+}
+
+.cd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cd-title {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 130%;
+  color: #151D32;
+}
+
+.cd-desc {
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 180%;
+  color: #9D9FA6;
+}
+
+.cd-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+.cd-rating b {
+  font-weight: 800;
+  font-size: 13px;
+  color: #5865F2;
+}
+
+.cd-coach {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.cd-coach img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #EEF0FE;
+}
+.cd-coach-label {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  color: #A1A5AD;
+}
+.cd-coach-name {
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #151D32;
+}
+
+.cd-meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 16px;
+}
+.cd-meta li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #737784;
+}
+
+/* ---------- كارد السعر ---------- */
+.cd-price {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px;
+  border-radius: 16px;
+  border: 1px solid #DCE4F7;
+  background: linear-gradient(180deg, #F3F6FD 0%, #EEF2FC 100%);
+}
+.cd-price-label {
+  font-weight: 500;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+.cd-price-value {
+  margin-top: 8px;
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 110%;
+  color: #5865F2;
+}
+
+.cd-perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+.cd-perks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #151D32;
+}
+.cd-perks li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322A06B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.cd-register {
+  margin-top: 20px;
+  justify-content: center;
+  width: 100%;
+}
+
+.cd-price-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 160%;
+  color: #737784;
+}
+.cd-price-note svg { flex-shrink: 0; }
+
+/* =====================================================
+   العمودين
+   ===================================================== */
+.cd-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.cd-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.cd-main .card { margin-bottom: 0; }
+
+.cd-h3 {
+  font-weight: 700;
+  font-size: 20px;
+  color: #151D32;
+}
+.cd-h4 {
+  margin-top: 20px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #151D32;
+}
+.cd-text {
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 180%;
+  color: #737784;
+}
+.cd-sub {
+  margin-top: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #9D9FA6;
+}
+
+/* ---------- ما الذي ستتعلمه ---------- */
+.learn-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin-top: 14px;
+}
+.learn-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 150%;
+  color: #737784;
+}
+.learn-list li::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #E3F6EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322A06B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+/* ---------- المحاضرات ---------- */
+.lessons {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+  animation: lessonIn .3s ease both;
+}
+.lesson + .lesson { border-top: 1px solid #EEF0F3; }
+
+@keyframes lessonIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.lesson-num {
+  width: 26px;
+  flex-shrink: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+}
+.lesson-text {
+  flex: 1;
+  min-width: 0;
+}
+.lesson-title {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 150%;
+  color: #151D32;
+}
+.lesson-sub {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #A1A5AD;
+}
+.lesson-lock {
+  flex-shrink: 0;
+  color: #5865F2;
+  opacity: .7;
+}
+
+/* عرض كل المحاضرات */
+.lessons-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 4px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+}
+.lessons-toggle:hover { text-decoration: underline; }
+.lessons-toggle svg { transition: transform .2s; }
+.lessons-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* صندوق المحتوى المحمي */
+.cd-locked {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #DCE4F7;
+  background: #F3F6FD;
+}
+.cd-locked-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+.cd-locked-title {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #151D32;
+}
+.cd-locked-text {
+  display: block;
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #737784;
+}
+
+/* ---------- المدربة ---------- */
+.cd-instructor {
+  margin-bottom: 0;
+  padding: 16px;
+  text-align: center;
+}
+.cd-ins-photo {
+  position: relative;
+}
+.cd-ins-photo img {
+  width: 100%;
+  height: 190px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.cd-ins-badge {
+  position: absolute;
+  bottom: -12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #EEF0FE;
+  border: 2px solid #fff;
+  font-weight: 700;
+  font-size: 11px;
+  color: #5865F2;
+}
+.cd-ins-name {
+  margin-top: 24px;
+  font-weight: 700;
+  font-size: 19px;
+  color: #151D32;
+}
+.cd-ins-bio {
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 180%;
+  color: #9D9FA6;
+}
+.cd-ins-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  margin-top: 16px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid #D9DDFB;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+  transition: background .2s, border-color .2s;
+}
+.cd-ins-btn:hover {
+  background: #EEF0FE;
+  border-color: #5865F2;
+}
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  /* الصورة فوق بعرض الكارد، وتحتها المعلومات والسعر جنب بعض */
+  .cd-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .cd-media {
+    grid-column: 1 / -1;
+    min-height: 260px;
+  }
+
+  .cd-cols { grid-template-columns: 1fr; }
+
+  /* كارد المدربة: الصورة جنب الكلام */
+  .cd-instructor {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 0 20px;
+    text-align: right;
+  }
+  .cd-ins-photo { grid-row: 1 / 4; }
+  .cd-ins-photo img { height: 100%; min-height: 180px; }
+  .cd-ins-name { margin-top: 6px; }
+  .cd-ins-btn { justify-self: start; align-self: end; }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+
+  /* كل إشي تحت بعض */
+  .cd-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 12px;
+  }
+  .cd-media { min-height: 200px; }
+  .cd-info { padding: 0 4px; }
+  .cd-title { font-size: 23px; }
+  .cd-desc { font-size: 13px; }
+  .cd-price-value { font-size: 30px; }
+
+  .cd-h3 { font-size: 18px; }
+  .cd-text { font-size: 13px; }
+  .learn-list { grid-template-columns: 1fr; gap: 12px; }
+
+  .lesson { gap: 10px; }
+  .lesson-title { font-size: 13px; }
+
+  .cd-locked { padding: 14px; gap: 12px; }
+
+  /* المدربة: رجعت فوق بعض */
+  .cd-instructor {
+    display: block;
+    text-align: center;
+  }
+  .cd-ins-photo img { height: 220px; min-height: 0; }
+  .cd-ins-name { margin-top: 24px; }
+  .cd-ins-btn { width: 100%; }
+}
