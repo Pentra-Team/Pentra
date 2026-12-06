@@ -578,3 +578,77 @@ body.dialog-open { overflow: hidden; }
   .cd-actions { flex-direction: column-reverse; gap: 10px; }
   .cd-btn { width: 100%; height: 48px; }
 }
+
+/* =====================================================
+   نافذة التسليم (الأصغر مع الأرقام)
+   ===================================================== */
+.cd-sm { width: min(520px, calc(100% - 32px)); }
+
+.cd-sm .cd-box { padding: 24px 22px; }
+.cd-sm .cd-title { font-size: 20px; }
+.cd-sm .cd-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+/* المربعين */
+.sd-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.sd-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px;
+  border-radius: 14px;
+  background: #F3F7FD;
+  text-align: center;
+}
+.sd-stat-num {
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 100%;
+  color: #151D32;
+}
+.sd-stat-label {
+  font-weight: 500;
+  font-size: 12px;
+  color: #737784;
+}
+
+/* لما يكون في أسئلة ما انجاوب عليها */
+.sd-stat.warn { background: #FFF4F2; }
+.sd-stat.warn .sd-stat-num { color: #E5484D; }
+
+.sd-note {
+  margin-top: 14px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #9D9FA6;
+}
+
+/* الزرّين على الطرفين */
+.cd-sm .cd-actions {
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.cd-sm .cd-btn {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+/* 📱 جوال: الزرّين تحت بعض و"تسليم" فوق */
+@media (max-width: 600px) {
+  .cd-sm .cd-title { font-size: 18px; }
+  .cd-sm .cd-actions { justify-content: stretch; }
+  .cd-sm .cd-btn { width: 100%; }
+}

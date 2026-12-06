@@ -201,22 +201,34 @@
 
   </div>
 
-  <!-- ================= نافذة تأكيد التسليم ================= -->
-  <dialog class="confirm-dialog" id="submitDialog" aria-labelledby="submitTitle" aria-describedby="submitText">
+    <!-- ================= نافذة تأكيد التسليم ================= -->
+  <dialog class="confirm-dialog cd-sm" id="submitDialog" aria-labelledby="submitTitle" aria-describedby="submitNote">
     <div class="cd-box">
 
       <div class="cd-head">
-        <h3 class="cd-title" id="submitTitle">هل تريد تسليم الاختبار؟</h3>
+        <h3 class="cd-title" id="submitTitle">هل أنتِ متأكدة من تسليم الاختبار؟</h3>
         <button type="button" class="cd-close" id="sdClose" aria-label="إغلاق">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151D32" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151D32" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
 
-      <p class="cd-text" id="submitText"></p>
+      <!-- الأرقام -->
+      <div class="sd-stats">
+        <div class="sd-stat">
+          <span class="sd-stat-num" id="statAnswered">0</span>
+          <span class="sd-stat-label">تمت الإجابة</span>
+        </div>
+        <div class="sd-stat">
+          <span class="sd-stat-num" id="statUnanswered">0</span>
+          <span class="sd-stat-label">دون إجابة</span>
+        </div>
+      </div>
+
+      <p class="sd-note" id="submitNote">بعد التسليم لن تتمكن من تعديل إجاباتك أو بدء محاولة جديدة.</p>
 
       <div class="cd-actions">
-        <button type="button" class="cd-btn cd-back" id="sdBack">متابعة الإجابة</button>
-        <button type="button" class="cd-btn cd-start" id="sdConfirm">تسليم الآن</button>
+        <button type="button" class="cd-btn cd-back" id="sdBack">العودة إلى الأسئلة</button>
+        <button type="button" class="cd-btn cd-start" id="sdConfirm">تسليم الاختبار</button>
       </div>
 
     </div>

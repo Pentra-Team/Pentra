@@ -277,7 +277,7 @@ function tick() {
 
   if (left <= 0) {
     clearInterval(timerInterval);
-    finishTest('انتهى الوقت ⏱ تم تسليم إجاباتك تلقائياً.');
+       finishTest('انتهى الوقت ⏱ تم تسليم إجاباتك تلقائياً.', true);
   }
 }
 
@@ -285,13 +285,18 @@ function tick() {
 //  التسليم
 // =====================================================
 const submitDialog = document.getElementById('submitDialog');
-const submitText = document.getElementById('submitText');
+const statAnswered = document.getElementById('statAnswered');
+const statUnanswered = document.getElementById('statUnanswered');
 
 function openSubmit() {
-  const left = TOTAL - answeredCount();
-  submitText.innerHTML = left > 0
-    ? `لديك <b>${left}</b> ${left === 1 ? 'سؤال' : 'أسئلة'} لم تُجب عليها. بعد التسليم لا يمكنك تعديل إجاباتك.`
-    : 'أجبت على جميع الأسئلة 👏 بعد التسليم لا يمكنك تعديل إجاباتك.';
+  const done = answeredCount();
+  const left = TOTAL - done;
+
+  statAnswered.textContent = done;
+  statUnanswered.textContent = left;
+
+  // إذا في أسئلة ما انجاوب عليها، المربع بيصير أحمر خفيف
+  statUnanswered.closest('.sd-stat').classList.toggle('warn', left > 0);
 
   submitDialog.showModal();
   document.body.classList.add('dialog-open');
@@ -316,7 +321,7 @@ document.getElementById('sdConfirm').addEventListener('click', () => {
 
 submitBtn.addEventListener('click', openSubmit);
 
-function finishTest(message) {
+function finishTest(message, timeUp = false) {
   if (finished) return;
   finished = true;
   clearInterval(timerInterval);
@@ -324,12 +329,12 @@ function finishTest(message) {
   // هون بنبعت الإجابات للباك اند لما يجهز
   console.log('Submitted answers:', answers);
 
-  const done = answeredCount();
   clearTest();
-  alert(`${message}\nأجبت على ${done} من ${TOTAL} سؤالاً.`);
 
-  // لما نعمل صفحة النتيجة بنحط رابطها هون
-  window.location.href = 'dashboard.html';
+  // لو خلص الوقت، بنخبّرها قبل ما ننقلها
+  if (timeUp) alert(message);
+
+  window.location.href = 'test-result.html';
 }
 
 // =====================================================

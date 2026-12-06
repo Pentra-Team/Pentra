@@ -1,0 +1,360 @@
+/* =====================================================
+   صفحة نتيجة الاختبار
+   (السايدبار والتوب بار والكارد والأزرار جايين من dashboard.css)
+   ===================================================== */
+
+a.tb-bell { text-decoration: none; }
+
+/* =====================================================
+   بانر النتيجة
+   ===================================================== */
+.rs-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  padding: 36px 44px;
+  margin-bottom: 24px;
+  border-radius: 24px;
+  border: 1px solid #DCE4F7;
+  background: linear-gradient(270deg, #ECEEFD 0%, #E8F1FD 50%, #E3F6FD 100%);
+  overflow: hidden;
+}
+
+.rs-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.rs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #E3F6EC;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 100%;
+  color: #22A06B;
+}
+
+.rs-title {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 130%;
+  color: #151D32;
+}
+
+.rs-desc {
+  margin-top: 10px;
+  max-width: 520px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 170%;
+  color: #9D9FA6;
+}
+
+/* التاريخ والمستوى والتخصص */
+.rs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  margin-top: 22px;
+}
+.rs-meta dt {
+  font-weight: 500;
+  font-size: 11px;
+  color: #A1A5AD;
+}
+.rs-meta dd {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #151D32;
+}
+
+/* ---------- دايرة العلامة ---------- */
+.score {
+  --p: 0;     /* الـ JS بيعبّيها من 0 لـ 82 */
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: 50%;
+  background:
+    conic-gradient(#5865F2 0%, #5ACBFC calc(var(--p) * 1%), #E3E8F5 0);
+  box-shadow: 0 0 0 12px #FFFFFF80, 0 16px 40px 0 #5865F230;
+}
+.score-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 58px;
+  gap: 4px;
+  direction: ltr;
+}
+.score-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1;
+  background: linear-gradient(135deg, #5865F2 0%, #4550BF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.score-total {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #A1A5AD;
+}
+
+/* =====================================================
+   المهارات + التوصية
+   ===================================================== */
+.rs-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+
+.skills-card {
+  margin-bottom: 0;
+  padding: 24px;
+}
+.skills-title {
+  font-weight: 700;
+  font-size: 19px;
+  color: #151D32;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.skill-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #151D32;
+}
+.skill-value {
+  font-weight: 700;
+  font-size: 12px;
+  color: #5865F2;
+}
+.skill-track {
+  height: 6px;
+  border-radius: 6px;
+  background: #E9ECF1;
+  overflow: hidden;
+}
+.skill-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #5865F2 0%, #5090DF 50%, #22D3EE 100%);
+  transition: width 1s ease;
+}
+
+/* كارد التوصية الغامق */
+.rec-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 24px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #222A58 0%, #161C3F 100%);
+  box-shadow: 0 16px 40px 0 #161C3F40;
+  color: #fff;
+}
+.rec-icon { animation: sparkle 3s ease-in-out infinite; }
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50%      { transform: scale(1.12) rotate(8deg); opacity: .85; }
+}
+.rec-title {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.rec-text {
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 180%;
+  color: #FFFFFFCC;
+}
+.rec-note {
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 170%;
+  color: #FFFFFF80;
+}
+
+/* =====================================================
+   كروت الدورات
+   ===================================================== */
+.c-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.c-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #EEF0F3;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px 0 #004B9208;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.c-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px 0 #004B9218;
+}
+.c-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+.c-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 16px 16px;
+}
+.c-title {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 140%;
+  color: #151D32;
+}
+.c-coach {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #9D9FA6;
+}
+.c-price {
+  align-self: flex-end;
+  margin-top: 14px;
+  font-weight: 800;
+  font-size: 16px;
+  color: #5865F2;
+}
+
+/* =====================================================
+   الخطوة الجاية
+   ===================================================== */
+.next-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+}
+.next-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E3F6EC;
+}
+.next-text {
+  flex: 1;
+  min-width: 0;
+}
+.next-title {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 140%;
+  color: #151D32;
+}
+.next-sub {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+.next-btn { flex-shrink: 0; }
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+
+  /* الدايرة فوق بالنص والنص تحتها */
+  .rs-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 28px 22px;
+    gap: 22px;
+  }
+  .score { order: -1; }
+  .rs-text { align-items: center; }
+  .rs-meta { justify-content: center; }
+
+  .rs-cols { grid-template-columns: 1fr; }
+
+  .c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+
+  .rs-hero { padding: 24px 18px; border-radius: 20px; }
+  .rs-title { font-size: 28px; }
+  .rs-desc { font-size: 14px; }
+  .rs-meta { gap: 14px 24px; }
+
+  .score { width: 150px; height: 150px; }
+  .score-inner { padding-top: 46px; }
+  .score-num { font-size: 44px; }
+
+  .skills-card { padding: 18px 16px; }
+  .rec-card { padding: 22px 18px; }
+
+  .c-grid { grid-template-columns: 1fr; gap: 12px; }
+  .c-card img { height: 170px; }
+
+  /* البانر تحت: كل إشي تحت بعض والزر بعرض الكارد */
+  .next-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 16px;
+  }
+  .next-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
