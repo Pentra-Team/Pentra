@@ -1,0 +1,363 @@
+/* =====================================================
+   صفحة الدفع
+   (السايدبار والتوب بار والكارد والأزرار جايين من dashboard.css)
+   ===================================================== */
+
+a.tb-bell { text-decoration: none; }
+
+/* ---------- عنوان الصفحة ---------- */
+.page-head { margin-top: 4px; }
+
+.page-eyebrow {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #5865F2;
+}
+.page-title {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 130%;
+  color: #151D32;
+}
+.page-sub {
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 160%;
+  color: #737784;
+}
+
+/* =====================================================
+   العمودين
+   ===================================================== */
+.py-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.py-main,
+.py-summary {
+  margin-bottom: 0;
+  padding: 24px;
+}
+
+.py-h3 {
+  font-weight: 700;
+  font-size: 17px;
+  color: #151D32;
+}
+
+/* ---------- تنبيه الحماية ---------- */
+.py-secure {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #E8F7EF;
+  border: 1px solid #C9EBD8;
+}
+.py-secure svg { flex-shrink: 0; }
+.py-secure-title {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #22A06B;
+}
+.py-secure-text {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #4B7A63;
+}
+
+/* ---------- طريقة الدفع ---------- */
+.py-methods {
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.py-methods legend {
+  float: right;            /* عشان الـ legend يمشي مع الـ grid */
+  width: 100%;
+  margin-bottom: 12px;
+  grid-column: 1 / -1;
+}
+
+.py-method {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid #E4E6EB;
+  background: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  color: #737784;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+.py-method:hover { border-color: #C9CEFA; }
+.py-method input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.py-method span { flex: 1; }
+
+.py-check {
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .2s, transform .2s;
+}
+
+.py-method.selected {
+  border-color: #5865F2;
+  background: #F5F6FE;
+  color: #5865F2;
+  box-shadow: 0 0 0 3px #5865F214;
+}
+.py-method.selected .py-check {
+  opacity: 1;
+  transform: scale(1);
+}
+.py-method:focus-within {
+  outline: 3px solid #5865F240;
+  outline-offset: 2px;
+}
+
+/* ---------- الخانات ---------- */
+.py-panel {
+  margin-top: 22px;
+  animation: pyIn .3s ease;
+}
+@keyframes pyIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.py-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.py-field label {
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #151D32;
+}
+
+.py-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #D9DCE3;
+  background: #fff;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #151D32;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.py-input::placeholder { color: #A1A5AD; }
+.py-input:focus {
+  border-color: #5865F2;
+  box-shadow: 0 0 0 3px #5865F220;
+}
+.py-input.ltr {
+  text-align: right;
+  font-family: 'Space Grotesk', 'Tajawal', sans-serif;
+  letter-spacing: 1px;
+}
+.py-input.has-error { border-color: #E5484D; }
+.py-input.has-error:focus { box-shadow: 0 0 0 3px #E5484D20; }
+
+.py-error {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #E5484D;
+}
+.py-error:empty { display: none; }
+
+.py-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.py-hint {
+  margin-top: -4px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #9D9FA6;
+}
+
+/* ---------- زر التأكيد (على اليسار) ---------- */
+.py-submit {
+  display: flex;
+  margin-top: 14px;
+  margin-inline-start: auto;
+  border: none;
+  cursor: pointer;
+}
+.py-submit:disabled {
+  opacity: .8;
+  cursor: wait;
+  transform: none;
+}
+
+/* دايرة التحميل */
+.py-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid #FFFFFF55;
+  border-top-color: #fff;
+  animation: spin .8s linear infinite;
+}
+.py-submit.loading .py-spinner { display: inline-block; }
+.py-submit.loading .py-lock { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* بعد نجاح الدفع */
+.py-submit.done {
+  background: #22A06B;
+  box-shadow: 0 6px 18px 0 #22A06B40;
+  cursor: default;
+  opacity: 1;
+}
+
+/* =====================================================
+   ملخص الدورة
+   ===================================================== */
+.py-summary {
+  position: sticky;
+  top: 24px;
+}
+
+.py-course {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.py-course img {
+  width: 64px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.py-course-title {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  color: #151D32;
+}
+.py-course-coach {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #9D9FA6;
+}
+
+.py-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #9D9FA6;
+}
+
+.py-divider {
+  border: none;
+  border-top: 1px solid #EEF0F3;
+  margin: 16px 0;
+}
+
+.py-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 16px;
+  color: #151D32;
+}
+.py-total-value {
+  font-weight: 800;
+  font-size: 26px;
+  color: #5865F2;
+}
+
+/* حالة الطلب */
+.py-status {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #EEF0F3;
+  font-weight: 700;
+  font-size: 11px;
+  color: #737784;
+  transition: background .3s, color .3s;
+}
+.py-status.paid {
+  background: #E3F6EC;
+  color: #22A06B;
+}
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+  .py-cols { grid-template-columns: 1fr; }
+
+  /* الملخص فوق النموذج */
+  .py-summary {
+    position: static;
+    order: -1;
+  }
+
+  .py-input { font-size: 16px; }   /* الآيفون ما يعمل زوم */
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+  .page-title { font-size: 26px; }
+  .page-sub { font-size: 13px; }
+
+  .py-main,
+  .py-summary { padding: 18px 16px; }
+
+  .py-methods { grid-template-columns: 1fr; gap: 10px; }
+
+  .py-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -28,5 +28,5 @@ document.getElementById('payBtn').addEventListener('click', (e) => {
 
   // لما نعمل صفحة الدفع بنحط رابطها هون، مثلاً:
   // window.location.href = 'payment.html';
-  alert('رح ننتقل لصفحة الدفع 💳 (لسا ما انعملت)');
+   window.location.href = 'payment.html';
 });
