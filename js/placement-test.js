@@ -33,8 +33,52 @@ agreeCheck.addEventListener('change', () => {
   startBtn.disabled = !agreeCheck.checked;
 });
 
+// =====================================================
+//  نافذة تأكيد البدء
+// =====================================================
+const confirmDialog = document.getElementById('confirmDialog');
+const cdClose = document.getElementById('cdClose');
+const cdBack = document.getElementById('cdBack');
+const cdStart = document.getElementById('cdStart');
+
+function openConfirm() {
+  confirmDialog.showModal();
+  document.body.classList.add('dialog-open');
+  cdStart.focus();
+}
+
+function closeConfirm() {
+  confirmDialog.close();
+}
+
+// لما تسكر بأي طريقة (✕ أو Esc أو برّاها)
+confirmDialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+});
+
+// زر "ابدأ الاختبار" بيفتح النافذة
 startBtn.addEventListener('click', () => {
   if (!agreeCheck.checked) return;
+  openConfirm();
+});
+
+// ✕
+cdClose.addEventListener('click', closeConfirm);
+
+// العودة للتعليمات: بتسكر وبتنزل على التعليمات
+cdBack.addEventListener('click', () => {
+  closeConfirm();
+  document.querySelector('.pt-sub').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// الضغط على الخلفية الغامقة برّا النافذة
+confirmDialog.addEventListener('click', (e) => {
+  if (e.target === confirmDialog) closeConfirm();
+});
+
+// ابدأ الآن
+cdStart.addEventListener('click', () => {
+  closeConfirm();
 
   // لما نعمل صفحة الأسئلة بنحط رابطها هون، مثلاً:
   // window.location.href = 'test-questions.html';

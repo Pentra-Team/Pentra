@@ -223,6 +223,27 @@
 
   </div>
 
+  <!-- ================= نافذة تأكيد البدء ================= -->
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="cd-box">
+
+      <div class="cd-head">
+        <h3 class="cd-title" id="confirmTitle">هل أنت مستعد للبدء؟</h3>
+        <button type="button" class="cd-close" id="cdClose" aria-label="إغلاق">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151D32" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <p class="cd-text" id="confirmText">سيبدأ عدّاد 30 دقيقة فور تأكيدك، ولن تتوفر محاولة أخرى بعد التسليم.</p>
+
+      <div class="cd-actions">
+        <button type="button" class="cd-btn cd-back" id="cdBack">العودة للتعليمات</button>
+        <button type="button" class="cd-btn cd-start" id="cdStart">ابدأ الآن</button>
+      </div>
+
+    </div>
+  </dialog>
+
   <script src="js/sidebar.js"></script>
   <script src="js/placement-test.js"></script>
 </body>
