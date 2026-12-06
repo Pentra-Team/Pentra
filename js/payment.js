@@ -197,7 +197,7 @@ document.getElementById('payForm').addEventListener('submit', (e) => {
     // نمسح بيانات البطاقة من الخانات
     [ccNumber, ccExp, ccCvv].forEach((i) => { i.value = ''; });
 
-    // لما نعمل صفحة نجاح التسجيل بنحط رابطها هون، مثلاً:
-    // setTimeout(() => { window.location.href = 'payment-success.html'; }, 1200);
+    // بعد ثانية بننقلها لصفحة النجاح
+    setTimeout(() => { window.location.href = 'payment-success.html'; }, 1200);
   }, 1500);
 });
