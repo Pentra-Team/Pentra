@@ -60,7 +60,7 @@ const COURSES = [
     image: 'images/course-ui-principles.jpg',
     mode: 'onsite',
     coach: 'محمد خالد',
-    avatar: null,      // ما في صورة، بيطلع أول حرف
+        avatar: 'images/MohammadKhaled.jpg',
     price: 320,
   },
 ];
