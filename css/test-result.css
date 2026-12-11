@@ -358,3 +358,226 @@ a.tb-bell { text-decoration: none; }
     justify-content: center;
   }
 }
+
+/* =====================================================
+   النسخة المنخفضة (علامة أقل من 50)
+   ===================================================== */
+
+/* البانر البرتقالي الفاتح */
+.rs-hero.low {
+  border-color: #F8DCD3;
+  background: linear-gradient(270deg, #FDEBE6 0%, #FEF0EA 50%, #FFF4EE 100%);
+}
+.rs-hero.low .rs-pill {
+  background: #EEF0FE;
+  color: #5865F2;
+}
+.rs-hero.low .rs-title { font-size: 30px; }
+.rs-hero.low .rs-desc { color: #8A8C96; }
+
+/* العلامة البرتقالية */
+.rs-hero.low .score {
+  background:
+    conic-gradient(#F26B3A 0%, #FFA06B calc(var(--p) * 1%), #F6E3DC 0);
+  box-shadow: 0 0 0 12px #FFFFFF80, 0 16px 40px 0 #F26B3A30;
+}
+.rs-hero.low .score-num {
+  background: linear-gradient(135deg, #F26B3A 0%, #E0502A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ملاحظة كارد التوصية مع خط فوقها */
+.rec-note.divided {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #FFFFFF26;
+}
+
+/* ---------- التخصصات البديلة ---------- */
+.alt-sub {
+  margin-top: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 170%;
+  color: #9D9FA6;
+}
+
+.alt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.alt-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-bottom: 0;
+  padding: 20px;
+  animation: altIn .35s ease both;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.alt-card:hover {
+  transform: translateY(-4px);
+  border-color: #D9DDFB;
+  box-shadow: 0 12px 30px 0 #004B9218;
+}
+@keyframes altIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.alt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.alt-match {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #F1F3F8;
+  font-weight: 700;
+  font-size: 11px;
+  color: #4A4F6A;
+  white-space: nowrap;
+}
+.alt-match b { color: #5865F2; }
+
+.alt-title {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #151D32;
+}
+.alt-desc {
+  margin-top: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #9D9FA6;
+}
+
+.alt-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.alt-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #F3F6FD;
+  font-weight: 700;
+  font-size: 11px;
+  color: #4A4F6A;
+}
+.alt-chips svg { flex-shrink: 0; }
+
+.alt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  margin-top: auto;
+  padding-top: 0;
+  border-radius: 12px;
+  border: 1px solid #D9DDFB;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+  transition: background .2s, border-color .2s;
+}
+.alt-chips + .alt-btn { margin-top: 18px; }
+.alt-btn:hover {
+  background: #EEF0FE;
+  border-color: #5865F2;
+}
+
+/* ---------- بانر تصفّح التخصصات ---------- */
+.browse-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: linear-gradient(270deg, #3F4BD8 0%, #5865F2 60%, #6E7BF5 100%);
+  box-shadow: 0 12px 30px 0 #4550BF35;
+  color: #fff;
+}
+.bb-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF26;
+  border: 1px solid #FFFFFF33;
+}
+.bb-text { flex: 1; min-width: 0; }
+.bb-eyebrow {
+  font-weight: 700;
+  font-size: 11px;
+  color: #FFFFFFB3;
+}
+.bb-title {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 140%;
+}
+.bb-desc {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #FFFFFFCC;
+}
+.bb-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+  transition: box-shadow .2s, transform .1s;
+}
+.bb-btn:hover { box-shadow: 0 6px 18px 0 #00000025; }
+.bb-btn:active { transform: scale(.98); }
+
+/* ---------- 📱 تابلت ---------- */
+@media (max-width: 1024px) {
+  .alt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- 📱 جوال ---------- */
+@media (max-width: 600px) {
+  .rs-hero.low .rs-title { font-size: 24px; }
+
+  .alt-grid { grid-template-columns: 1fr; gap: 12px; }
+  .alt-card { padding: 18px 16px; }
+
+  .browse-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px;
+  }
+  .bb-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
