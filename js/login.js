@@ -26,18 +26,7 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     alert('الرجاء إدخال البريد الالكتروني وكلمة المرور');
     return;
   }
-
-  // ---------- نعرف مين الطالب (حل مؤقت لحد ما يجهز الباك اند) ----------
-  let user = null;
-  try { user = JSON.parse(localStorage.getItem('pentra_user')); } catch { /* تجاهل */ }
-
-  // إذا ما إله حساب محفوظ بنفس الإيميل، بنعمله واحد مؤقت من الإيميل
-  if (!user || (user.email || '').toLowerCase() !== email.toLowerCase()) {
-    user = { fullName: email.split('@')[0], email, gender: '' };
-  }
-
-  try { localStorage.setItem('pentra_user', JSON.stringify(user)); } catch { /* تجاهل */ }
-
+  console.log('Login:', { email, remember: document.getElementById('remember').checked });
   window.location.href = 'dashboard.html';
 });
 
