@@ -49,3 +49,58 @@
     if (window.innerWidth > 1024) closeSidebar();
   });
 })();
+
+
+// =====================================================
+//  اسم الطالب (حل مؤقت لحد ما يجهز الباك اند)
+//  بيقرأ الطالب المحفوظ من إنشاء الحساب أو تسجيل الدخول
+//  وبيحطه مكان "دانا خالد" بكل الصفحات
+// =====================================================
+(function () {
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem('pentra_user')); } catch { /* تجاهل */ }
+
+  // إذا ما في طالب محفوظ، بنخلي الصفحة زي ما هي
+  if (!user || !user.fullName) return;
+
+  const parts = user.fullName.trim().split(/\s+/);
+  const first = parts[0];                                   // الاسم الأول
+  const short = parts.length > 1                            // الأول + العائلة
+    ? `${parts[0]} ${parts[parts.length - 1]}`
+    : parts[0];
+  const female = user.gender === 'female';
+
+  const setText = (selector, text) => {
+    document.querySelectorAll(selector).forEach((el) => { el.textContent = text; });
+  };
+
+  // ---------- التوب بار ----------
+  setText('.tb-name', short);
+  setText('.tb-avatar', first.charAt(0));
+  setText('.tb-role', female ? 'طالبة' : 'طالب');
+
+  document.querySelectorAll('.tb-search input').forEach((input) => {
+    input.placeholder = female ? 'ابحثي في بنترا...' : 'ابحث في بنترا...';
+  });
+
+  // ---------- الداشبورد: "مرحباً بعودتك، ...!" ----------
+  setText('.wl-title .grad', `${first}!`);
+
+  // ---------- صفحة النتيجة: "أحسنت يا ...!" ----------
+  const rsTitle = document.getElementById('rsTitle');
+  if (rsTitle) rsTitle.textContent = `${female ? 'أحسنتِ' : 'أحسنت'} يا ${first}!`;
+
+  // ---------- مراجعة التسجيل: الاسم والإيميل ----------
+  const fields = document.querySelectorAll('.er-field dd');
+  if (fields.length >= 2) {
+    fields[0].textContent = user.fullName;
+    fields[1].textContent = user.email || '';
+  }
+
+  // ---------- صفحة الدفع: اسم حامل البطاقة ----------
+  const ccName = document.getElementById('ccName');
+  if (ccName) ccName.placeholder = user.fullName;
+
+  // نخلي بيانات الطالب متاحة لباقي الصفحات إذا احتاجتها
+  window.PENTRA_USER = { ...user, first, short, female };
+})();
