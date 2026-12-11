@@ -116,6 +116,7 @@ document.getElementById('rateForm').addEventListener('submit', (e) => {
     <p class="review-text"></p>`;
   card.querySelector('.review-text').textContent = text;   // نص آمن
   document.getElementById('reviews').prepend(card);
+  
   // نقفل النموذج
   rateBtn.disabled = true;
   rateBtn.textContent = 'تم الإرسال ✓';
