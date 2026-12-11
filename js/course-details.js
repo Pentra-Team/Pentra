@@ -39,7 +39,7 @@ const LESSONS = [
 
 const VISIBLE = 5;   // كم محاضرة بتبيّن بالبداية
 
-const LOCK_ICON = `<svg class="lesson-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="مقفل"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>`;
+const LOCK_ICON = `<svg class="lesson-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>`;
 
 const CHEVRON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
 
@@ -50,14 +50,17 @@ let showAll = false;
 function renderLessons() {
   const items = showAll ? LESSONS : LESSONS.slice(0, VISIBLE);
 
+  // كل محاضرة صارت زر بيفتح نافذة "المحاضرة مقفولة"
   lessonsEl.innerHTML = items.map((l, i) => `
-    <li class="lesson" style="animation-delay:${(showAll && i >= VISIBLE ? i - VISIBLE : i) * 40}ms">
-      <span class="lesson-num">${String(i + 1).padStart(2, '0')}</span>
-      <span class="lesson-text">
-        <span class="lesson-title">${l.title}</span>
-        <span class="lesson-sub">فيديو مسجل · ${l.minutes} دقيقة</span>
-      </span>
-      ${LOCK_ICON}
+    <li>
+      <button type="button" class="lesson" aria-label="${l.title} - مقفلة" style="animation-delay:${(showAll && i >= VISIBLE ? i - VISIBLE : i) * 40}ms">
+        <span class="lesson-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="lesson-text">
+          <span class="lesson-title">${l.title}</span>
+          <span class="lesson-sub">فيديو مسجل · ${l.minutes} دقيقة</span>
+        </span>
+        ${LOCK_ICON}
+      </button>
     </li>
   `).join('');
 
@@ -72,14 +75,39 @@ toggleBtn.addEventListener('click', () => {
   renderLessons();
 });
 
-// لو المحاضرات أقل من الحد، ما بدنا الزر أصلاً
 if (LESSONS.length <= VISIBLE) toggleBtn.hidden = true;
 
 renderLessons();
 
 // =====================================================
-//  زر التشغيل
+//  نافذة المحاضرة المقفولة
 // =====================================================
-document.getElementById('playBtn').addEventListener('click', () => {
-  alert('معاينة الدورة رح تكون متاحة قريباً 🎬');
+const lockDialog = document.getElementById('lockDialog');
+
+function openLock() {
+  lockDialog.showModal();
+  document.body.classList.add('dialog-open');
+}
+function closeLock() {
+  lockDialog.close();
+}
+
+lockDialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
 });
+
+// ✕
+document.getElementById('ldClose').addEventListener('click', closeLock);
+
+// الضغط على الخلفية الغامقة برّا النافذة
+lockDialog.addEventListener('click', (e) => {
+  if (e.target === lockDialog) closeLock();
+});
+
+// أي محاضرة بتفتح النافذة
+lessonsEl.addEventListener('click', (e) => {
+  if (e.target.closest('.lesson')) openLock();
+});
+
+// زر التشغيل كمان بيفتحها
+document.getElementById('playBtn').addEventListener('click', openLock);

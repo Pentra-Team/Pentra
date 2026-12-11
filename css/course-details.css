@@ -540,3 +540,120 @@ a.tb-bell { text-decoration: none; }
   .cd-ins-name { margin-top: 24px; }
   .cd-ins-btn { width: 100%; }
 }
+
+/* =====================================================
+   المحاضرات صارت أزرار بتنضغط
+   ===================================================== */
+.lessons li + li { border-top: 1px solid #EEF0F3; }
+.lesson + .lesson { border-top: none; }
+
+.lesson {
+  width: 100%;
+  border-radius: 10px;
+  text-align: right;
+  cursor: pointer;
+  transition: background .2s;
+}
+.lesson:hover { background: #F6F8FC; }
+.lesson:hover .lesson-lock { opacity: 1; }
+.lesson:focus-visible {
+  outline: 3px solid #5865F240;
+  outline-offset: -2px;
+}
+
+/* =====================================================
+   نافذة المحاضرة المقفولة
+   ===================================================== */
+.lock-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: min(440px, calc(100% - 32px));
+  max-width: none;
+  overflow: visible;
+}
+.lock-dialog::backdrop {
+  background: #0B1228B3;
+  backdrop-filter: blur(2px);
+}
+
+.ld-box {
+  padding: 22px 22px 26px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 60px 0 #0B122840;
+  text-align: center;
+  font-family: 'Tajawal', sans-serif;
+}
+.lock-dialog[open] .ld-box { animation: ldIn .25s ease; }
+@keyframes ldIn {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ld-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: right;
+}
+.ld-title {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 150%;
+  color: #151D32;
+}
+.ld-close {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid #E4E6EB;
+  background: #fff;
+  transition: background .2s;
+}
+.ld-close:hover { background: #F6F8FC; }
+
+.ld-icon {
+  width: 52px;
+  height: 52px;
+  margin: 18px auto 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EEF0FE;
+}
+
+.ld-text {
+  margin-top: 14px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 180%;
+  color: #9D9FA6;
+}
+
+.ld-btn {
+  margin-top: 18px;
+  justify-content: center;
+}
+
+.ld-close:focus-visible,
+.ld-btn:focus-visible {
+  outline: 3px solid #5865F240;
+  outline-offset: 2px;
+}
+
+body.dialog-open { overflow: hidden; }
+
+/* ---------- 📱 جوال ---------- */
+@media (max-width: 600px) {
+  .ld-box { padding: 20px 18px 22px; }
+  .ld-title { font-size: 16px; }
+  .ld-btn { width: 100%; }
+}

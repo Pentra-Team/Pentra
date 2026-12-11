@@ -267,6 +267,28 @@
 
   </div>
 
+  <!-- ================= نافذة المحاضرة المقفولة ================= -->
+  <dialog class="lock-dialog" id="lockDialog" aria-labelledby="lockTitle" aria-describedby="lockText">
+    <div class="ld-box">
+
+      <div class="ld-head">
+        <h3 class="ld-title" id="lockTitle">هذه المحاضرة متاحة للمشتركين في الدورة</h3>
+        <button type="button" class="ld-close" id="ldClose" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151D32" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <span class="ld-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5865F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1" fill="#5865F2"/></svg>
+      </span>
+
+      <p class="ld-text" id="lockText">أكمل التسجيل والدفع للوصول إلى جميع المحاضرات والمحتوى التعليمي.</p>
+
+      <a href="enroll-review.html" class="btn-primary ld-btn">اشترك في الدورة الآن</a>
+
+    </div>
+  </dialog>
+
   <script src="js/sidebar.js"></script>
   <script src="js/course-details.js"></script>
 </body>
