@@ -1,0 +1,421 @@
+/* =====================================================
+   صفحة الاختبار النهائي
+   (السايدبار والتوب بار والكارد والأزرار جايين من dashboard.css)
+   ===================================================== */
+
+a.tb-bell { text-decoration: none; }
+
+/* ---------- الرجوع + العنوان ---------- */
+.fe-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #5865F2;
+}
+.fe-back:hover { text-decoration: underline; }
+
+.fe-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+.fe-eyebrow {
+  font-weight: 700;
+  font-size: 11px;
+  color: #5865F2;
+}
+.fe-title {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 140%;
+  color: #151D32;
+}
+
+/* "4/5 الأسئلة" */
+.fe-counter {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 72px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid #E4E6EB;
+  background: #fff;
+}
+.fe-counter-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 100%;
+  color: #151D32;
+}
+.fe-counter-label {
+  font-weight: 500;
+  font-size: 10px;
+  color: #9D9FA6;
+}
+
+/* =====================================================
+   العمودين
+   ===================================================== */
+.fe-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* =====================================================
+   كارد السؤال
+   ===================================================== */
+.fe-card {
+  margin-bottom: 0;
+  padding: 24px;
+  min-width: 0;
+}
+
+.fe-q-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fe-q-num {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #EEF0FE;
+  font-weight: 700;
+  font-size: 11px;
+  color: #5865F2;
+}
+.fe-q-hint {
+  font-weight: 500;
+  font-size: 11px;
+  color: #A1A5AD;
+}
+
+.fe-q-text {
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 160%;
+  color: #151D32;
+}
+
+/* ---------- الخيارات ---------- */
+.fe-options {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  animation: feIn .3s ease;
+}
+@keyframes feIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fe-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.fe-option:hover { border-color: #C9CEFA; }
+.fe-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fe-letter {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F1F3F8;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: #737784;
+  transition: background .2s, color .2s;
+}
+.fe-opt-text {
+  flex: 1;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 160%;
+  color: #151D32;
+}
+.fe-check {
+  flex-shrink: 0;
+  color: #5865F2;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .2s, transform .2s;
+}
+
+.fe-option.selected {
+  border-color: #5865F2;
+  background: #F3F4FE;
+  box-shadow: 0 0 0 3px #5865F214;
+}
+.fe-option.selected .fe-letter {
+  background: #5865F2;
+  color: #fff;
+}
+.fe-option.selected .fe-check {
+  opacity: 1;
+  transform: scale(1);
+}
+.fe-option:focus-within {
+  outline: 3px solid #5865F240;
+  outline-offset: 2px;
+}
+
+/* ---------- الأزرار ---------- */
+.fe-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.fe-prev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid #D9DDFB;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  color: #5865F2;
+  transition: background .2s, border-color .2s, opacity .2s;
+}
+.fe-prev:hover:not(:disabled) {
+  background: #EEF0FE;
+  border-color: #5865F2;
+}
+.fe-prev:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.fe-next {
+  border: none;
+  cursor: pointer;
+}
+
+.fe-error {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 12px;
+  color: #E5484D;
+}
+.fe-error:empty { display: none; }
+
+/* ---------- النتيجة ---------- */
+.fe-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0 4px;
+  animation: feIn .4s ease;
+}
+.fe-result-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #34D399 0%, #22A06B 100%);
+  box-shadow: 0 12px 28px 0 #22A06B40;
+}
+.fe-result.fail .fe-result-icon {
+  background: linear-gradient(135deg, #FFA06B 0%, #F26B3A 100%);
+  box-shadow: 0 12px 28px 0 #F26B3A40;
+}
+.fe-result-score {
+  margin-top: 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 100%;
+  color: #22A06B;
+}
+.fe-result.fail .fe-result-score { color: #F26B3A; }
+.fe-result-title {
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 20px;
+  color: #151D32;
+}
+.fe-result-text {
+  margin-top: 8px;
+  max-width: 420px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 180%;
+  color: #9D9FA6;
+}
+.fe-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* =====================================================
+   تقدم الاختبار
+   ===================================================== */
+.fe-side {
+  position: sticky;
+  top: 24px;
+  margin-bottom: 0;
+  padding: 20px 18px;
+}
+.fe-side-icon { margin-inline-start: auto; }
+
+.fe-side-title {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #151D32;
+}
+.fe-side-sub {
+  display: block;
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #9D9FA6;
+}
+
+.fe-side-track {
+  height: 6px;
+  margin-top: 14px;
+  border-radius: 6px;
+  background: #E9ECF1;
+  overflow: hidden;
+}
+.fe-side-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #5865F2 0%, #22D3EE 100%);
+  transition: width .4s ease;
+}
+
+.fe-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.fe-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid #E4E6EB;
+  background: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #A1A5AD;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.fe-cell:hover { border-color: #5865F2; }
+.fe-cell.done {
+  border-color: #C9CEFA;
+  background: #F3F4FE;
+  color: #5865F2;
+}
+.fe-cell.current {
+  border-color: #5865F2;
+  background: #EEF0FE;
+  color: #5865F2;
+  box-shadow: 0 0 0 3px #5865F220;
+}
+.fe-cell:disabled { cursor: default; }
+
+.fe-side-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #EEF0F3;
+}
+.fe-side-info svg { flex-shrink: 0; }
+.fe-side-info-title {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  color: #151D32;
+}
+.fe-side-info-text {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #9D9FA6;
+}
+
+/* =====================================================
+   📱 تابلت
+   ===================================================== */
+@media (max-width: 1024px) {
+  .fe-cols { grid-template-columns: 1fr; }
+  .fe-side { position: static; }
+  .fe-grid { grid-template-columns: repeat(5, 56px); }
+}
+
+/* =====================================================
+   📱 جوال
+   ===================================================== */
+@media (max-width: 600px) {
+  .fe-title { font-size: 21px; }
+  .fe-card { padding: 18px 16px; }
+  .fe-q-text { font-size: 17px; }
+
+  /* "التالي" فوق بعرض الكارد، و"السابق" تحته */
+  .fe-actions { flex-direction: column-reverse; }
+  .fe-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .fe-grid { grid-template-columns: repeat(5, 1fr); }
+
+  .fe-result-actions { flex-direction: column; width: 100%; }
+  .fe-result-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+}
