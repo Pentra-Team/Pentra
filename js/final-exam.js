@@ -56,9 +56,8 @@ const TOTAL = QUESTIONS.length;
 const PASS = 60;                       // حد النجاح %
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-const answers = new Array(TOTAL).fill(null);
+let answers = new Array(TOTAL).fill(null);
 let current = 0;
-let submitted = false;
 
 // =====================================================
 //  عناصر الصفحة
@@ -76,8 +75,17 @@ const answeredText = document.getElementById('answeredText');
 const answeredFill = document.getElementById('answeredFill');
 const qGrid = document.getElementById('qGrid');
 
-const questionView = document.getElementById('questionView');
-const resultView = document.getElementById('resultView');
+// أجزاء الاختبار (بتختفي بعد التسليم)
+const examParts = [
+  document.querySelector('.fe-back'),
+  document.querySelector('.fe-head'),
+  document.querySelector('.fe-cols'),
+];
+const resultPage = document.getElementById('resultPage');
+
+// ننقل كارد النتيجة لمكانه الصح: مباشرة بعد الأسئلة جوا .main
+const feCols = document.querySelector('.fe-cols');
+if (feCols && resultPage) feCols.after(resultPage);
 
 const CHECK_SVG = `<svg class="fe-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>`;
 
@@ -103,7 +111,6 @@ function renderQuestion() {
         ${CHECK_SVG}
       </label>`).join('')}`;
 
-  // نعيد الحركة
   qOptions.style.animation = 'none';
   void qOptions.offsetWidth;
   qOptions.style.animation = '';
@@ -134,15 +141,15 @@ function renderSide() {
   answeredFill.style.width = `${(n / TOTAL) * 100}%`;
 
   qGrid.innerHTML = QUESTIONS.map((_, i) => {
-    const cls = [answers[i] !== null ? 'done' : '', i === current && !submitted ? 'current' : ''].join(' ');
+    const cls = [answers[i] !== null ? 'done' : '', i === current ? 'current' : ''].join(' ');
     const state = answers[i] !== null ? 'تمت الإجابة' : 'لم تُجب';
-    return `<button type="button" class="fe-cell ${cls}" data-i="${i}" aria-label="السؤال ${i + 1} - ${state}" ${submitted ? 'disabled' : ''}>${i + 1}</button>`;
+    return `<button type="button" class="fe-cell ${cls}" data-i="${i}" aria-label="السؤال ${i + 1} - ${state}">${i + 1}</button>`;
   }).join('');
 }
 
 qGrid.addEventListener('click', (e) => {
   const cell = e.target.closest('.fe-cell');
-  if (!cell || submitted) return;
+  if (!cell) return;
   current = Number(cell.dataset.i);
   renderQuestion();
 });
@@ -179,40 +186,69 @@ nextBtn.addEventListener('click', () => {
 // =====================================================
 //  التسليم والنتيجة
 // =====================================================
-const PASS_ICON = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>`;
-const FAIL_ICON = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg>`;
+const frCard = resultPage;
+const frPill = document.getElementById('frPill');
+const frTitle = document.getElementById('frTitle');
+const frText = document.getElementById('frText');
+const frScore = document.getElementById('frScore');
+const frCert = document.getElementById('frCert');
+const frMain = document.getElementById('frMain');
+const frSecond = document.getElementById('frSecond');
+
+let passed = false;
+
+function showExam(show) {
+  examParts.forEach((el) => { if (el) el.hidden = !show; });
+  resultPage.hidden = show;
+}
 
 function submit() {
-  submitted = true;
-
   const correct = QUESTIONS.reduce((n, q, i) => n + (answers[i] === q.correct ? 1 : 0), 0);
   const score = Math.round((correct / TOTAL) * 100);
-  const passed = score >= PASS;
+  passed = score >= PASS;
 
   // هون بنبعت الإجابات للباك اند لما يجهز
   console.log('Final exam:', { answers, score });
 
-  questionView.hidden = true;
-  resultView.hidden = false;
-  resultView.classList.toggle('fail', !passed);
+  frCard.classList.toggle('pass', passed);
+  frScore.textContent = `${score}%`;
 
-  document.getElementById('resultIcon').innerHTML = passed ? PASS_ICON : FAIL_ICON;
-  document.getElementById('resultScore').textContent = `${score}%`;
-  document.getElementById('resultTitle').textContent = passed
-    ? 'مبروك! اجتزت الاختبار النهائي 🎉'
-    : 'لم تصل إلى حد النجاح هذه المرة';
-  document.getElementById('resultText').textContent = passed
-    ? `أجبت بشكل صحيح عن ${correct} من ${TOTAL} أسئلة. شهادة الدورة أصبحت جاهزة.`
-    : `أجبت بشكل صحيح عن ${correct} من ${TOTAL} أسئلة، وحد النجاح ${PASS}%. راجع المحاضرات ويمكنك التواصل مع فريق بنترا.`;
+  if (passed) {
+    frPill.textContent = 'اجتزت الاختبار بنجاح';
+    frTitle.textContent = 'مبروك! أصبحت مؤهلاً للشهادة';
+    frText.textContent = `أجبت بشكل صحيح عن ${correct} من ${TOTAL} أسئلة. شهادة الدورة أصبحت جاهزة.`;
+    frCert.textContent = 'مؤهل';
+    frMain.textContent = 'عرض الشهادة';
+    frSecond.textContent = 'العودة إلى الدورة';
+  } else {
+    frPill.textContent = 'لم تحقق حد النجاح';
+    frTitle.textContent = 'تحتاج إلى مراجعة المحاضرات';
+    frText.textContent = 'راجع موضوعات المحاضرات ثم أعد الاختبار عندما تصبح جاهزاً.';
+    frCert.textContent = 'غير مؤهل';
+    frMain.textContent = 'إعادة الاختبار';
+    frSecond.textContent = 'العودة إلى المحاضرات';
+  }
 
-  const main = document.getElementById('resultMain');
-  main.textContent = passed ? 'عرض الشهادة' : 'مراجعة المحاضرات';
-  main.href = passed ? '#' : 'lesson.html';   // لما نعمل صفحة الشهادة بنربطها
-
-  counterNum.textContent = `${TOTAL}/${TOTAL}`;
-  renderSide();
+  showExam(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  frMain.focus({ preventScroll: true });
 }
+
+// الزر الأساسي: إعادة الاختبار أو عرض الشهادة
+frMain.addEventListener('click', () => {
+  if (passed) {
+    // لما نعمل صفحة الشهادة بنحط رابطها هون
+    alert('صفحة الشهادة رح تكون جاهزة قريباً 🎓');
+    return;
+  }
+
+  // إعادة الاختبار من الأول
+  answers = new Array(TOTAL).fill(null);
+  current = 0;
+  showExam(true);
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 // =====================================================
 //  البداية

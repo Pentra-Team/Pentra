@@ -419,3 +419,132 @@ a.tb-bell { text-decoration: none; }
     justify-content: center;
   }
 }
+
+/* =====================================================
+   كارد نتيجة الاختبار (بالنص)
+   ===================================================== */
+.fr-card {
+  max-width: 560px;
+  margin: 48px auto 0;
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 16px 40px 0 #004B9214;
+  animation: frIn .45s ease both;
+}
+@keyframes frIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* الأيقونة */
+.fr-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FDECEC;
+  color: #E5484D;
+}
+.fr-card.pass .fr-icon {
+  background: #E3F6EC;
+  color: #22A06B;
+}
+
+/* البادج */
+.fr-pill {
+  margin-top: 16px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #FDECEC;
+  font-weight: 700;
+  font-size: 11px;
+  color: #E5484D;
+}
+.fr-card.pass .fr-pill {
+  background: #E3F6EC;
+  color: #22A06B;
+}
+
+.fr-title {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 140%;
+  color: #151D32;
+}
+.fr-text {
+  margin-top: 10px;
+  max-width: 420px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 180%;
+  color: #9D9FA6;
+}
+
+/* المربعات */
+.fr-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.fr-stat {
+  display: flex;
+  flex-direction: column-reverse;   /* الرقم فوق والكلمة تحته */
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  border-radius: 14px;
+  background: #F3F6FD;
+  border: 1px solid #E6ECF8;
+}
+.fr-stat dd {
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 120%;
+  color: #5865F2;
+}
+.fr-stat dt {
+  font-weight: 500;
+  font-size: 11px;
+  color: #9D9FA6;
+}
+
+/* الأزرار */
+.fr-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.fr-main {
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- 📱 جوال ---------- */
+@media (max-width: 600px) {
+  .fr-card {
+    margin-top: 20px;
+    padding: 26px 18px 22px;
+  }
+  .fr-title { font-size: 21px; }
+  .fr-stats { gap: 8px; }
+  .fr-stat { padding: 14px 6px; }
+  .fr-stat dd { font-size: 16px; }
+
+  .fr-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .fr-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+}

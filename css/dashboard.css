@@ -1094,3 +1094,6 @@ a { text-decoration: none; color: inherit; }
   white-space: nowrap;
   border: 0;
 }
+
+/* أي عنصر عليه hidden يضل مخفي، حتى لو الـ CSS معطيه display */
+[hidden] { display: none !important; }

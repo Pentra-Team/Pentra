@@ -174,17 +174,7 @@
           <p class="fe-error" id="feError" role="alert"></p>
         </div>
 
-        <!-- النتيجة (بتطلع بعد التسليم) -->
-        <div class="fe-result" id="resultView" hidden>
-          <span class="fe-result-icon" id="resultIcon"></span>
-          <span class="fe-result-score" id="resultScore" dir="ltr">0%</span>
-          <h3 class="fe-result-title" id="resultTitle"></h3>
-          <p class="fe-result-text" id="resultText"></p>
-          <div class="fe-result-actions">
-            <a href="#" class="btn-primary" id="resultMain"></a>
-            <a href="lesson.html" class="fe-prev">العودة إلى الدورة</a>
-          </div>
-        </div>
+       
 
       </section>
 
@@ -211,6 +201,43 @@
       </aside>
 
     </div>
+
+    </div>   <!-- نهاية fe-cols -->
+
+    <!-- ========== نتيجة الاختبار (بتطلع بعد التسليم) ========== -->
+    <section class="card fr-card" id="resultPage" hidden aria-live="polite">
+
+      <span class="fr-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14l2 2 4-4"/></svg>
+      </span>
+
+      <span class="fr-pill" id="frPill">لم تحقق حد النجاح</span>
+      <h2 class="fr-title" id="frTitle">تحتاج إلى مراجعة المحاضرات</h2>
+      <p class="fr-text" id="frText">راجع موضوعات المحاضرات ثم أعد الاختبار عندما تصبح جاهزاً.</p>
+
+      <dl class="fr-stats">
+        <div class="fr-stat">
+          <dd id="frScore" dir="ltr">0%</dd>
+          <dt>النتيجة النهائية</dt>
+        </div>
+        <div class="fr-stat">
+          <dd dir="ltr">60%</dd>
+          <dt>حد النجاح</dt>
+        </div>
+        <div class="fr-stat">
+          <dd id="frCert">غير مؤهل</dd>
+          <dt>حالة الشهادة</dt>
+        </div>
+      </dl>
+
+      <div class="fr-actions">
+        <button type="button" class="btn-primary fr-main" id="frMain">إعادة الاختبار</button>
+        <a href="lesson.html" class="fe-prev fr-second" id="frSecond">العودة إلى المحاضرات</a>
+      </div>
+
+    </section>
+
+  </div>   <!-- نهاية main -->
 
   </div>
 
