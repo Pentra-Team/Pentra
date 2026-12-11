@@ -98,15 +98,18 @@ document.getElementById('rateForm').addEventListener('submit', (e) => {
   // هون بنبعت التقييم للباك اند لما يجهز
   console.log('Rating:', { rating, text });
 
-  // نضيف رأيها كارد جديد فوق
+    // بيانات الطالب الحالي (من sidebar.js)، ولو ما في، بنستخدم الاسم التجريبي
+  const me = window.PENTRA_USER || { short: 'دانا خالد', first: 'دانا', female: true };
+
+  // نضيف رأيه كارد جديد فوق
   const card = document.createElement('article');
   card.className = 'card review';
   card.innerHTML = `
     <div class="review-head">
-      <span class="review-avatar">د</span>
+      <span class="review-avatar"></span>
       <div class="review-who">
-        <span class="review-name">دانا خالد</span>
-        <span class="review-sub">طالبة – UI/UX</span>
+        <span class="review-name"></span>
+        <span class="review-sub"></span>
       </div>
       <span class="review-score">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="#5865F2"><path d="${STAR_PATH}"/></svg>
@@ -114,9 +117,14 @@ document.getElementById('rateForm').addEventListener('submit', (e) => {
       </span>
     </div>
     <p class="review-text"></p>`;
-  card.querySelector('.review-text').textContent = text;   // نص آمن
-  document.getElementById('reviews').prepend(card);
 
+  // نعبّي البيانات كنص آمن
+  card.querySelector('.review-avatar').textContent = me.first.charAt(0);
+  card.querySelector('.review-name').textContent = me.short;
+  card.querySelector('.review-sub').textContent = `${me.female ? 'طالبة' : 'طالب'} – UI/UX`;
+  card.querySelector('.review-text').textContent = text;
+
+  document.getElementById('reviews').prepend(card);
   // نقفل النموذج
   rateBtn.disabled = true;
   rateBtn.textContent = 'تم الإرسال ✓';
