@@ -64,9 +64,13 @@ document.getElementById('registerForm').addEventListener('submit', (e) => {
     return;
   }
 
-  console.log('Register:', { fullName, email, gender, birthDate });
-  alert('تم إنشاء الحساب بنجاح 🎉');
-});
+  // نحفظ الطالب بالمتصفح (حل مؤقت لحد ما يجهز الباك اند)
+  try {
+    localStorage.setItem('pentra_user', JSON.stringify({ fullName, email, gender }));
+  } catch { /* تجاهل */ }
+
+  alert('تم إنشاء الحساب بنجاح 🎉 سجّل دخولك الآن');
+  window.location.href = 'login.html';
 
 // ---------- Auto-sliding Carousel (نفس اللوجن) ----------
 const slides = document.querySelectorAll('.slide');
