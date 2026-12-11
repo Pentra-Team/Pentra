@@ -71,7 +71,7 @@ document.getElementById('registerForm').addEventListener('submit', (e) => {
 
   alert('تم إنشاء الحساب بنجاح 🎉 سجّل دخولك الآن');
   window.location.href = 'login.html';
-
+});
 // ---------- Auto-sliding Carousel (نفس اللوجن) ----------
 const slides = document.querySelectorAll('.slide');
 const dots = document.querySelectorAll('.dot');
