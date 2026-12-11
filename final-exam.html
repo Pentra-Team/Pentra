@@ -241,6 +241,19 @@
 
   </div>
 
+  <!-- نافذة تأكيد التسليم -->
+<dialog class="fe-dialog" id="submitDialog" aria-labelledby="sdTitle">
+  <div class="fe-dlg-icon">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+  </div>
+  <h2 class="fe-dlg-title" id="sdTitle">تسليم الاختبار النهائي؟</h2>
+  <p class="fe-dlg-text">لا يمكن تعديل الإجابات بعد التسليم. تأكد من مراجعة إجاباتك قبل المتابعة.</p>
+  <div class="fe-dlg-actions">
+    <button type="button" class="btn-primary" id="sdConfirm">تسليم الاختبار</button>
+    <button type="button" class="btn-secondary" id="sdCancel">مراجعة الإجابات</button>
+  </div>
+</dialog>
+
   <script src="js/sidebar.js"></script>
   <script src="js/final-exam.js"></script>
 </body>

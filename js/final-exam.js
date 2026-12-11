@@ -24,6 +24,8 @@ document.addEventListener('keydown', (e) => {
 //  الأسئلة (لحد ما يجهز الباك اند)
 //  correct = رقم الجواب الصح (0 = A، 1 = B ...)
 // =====================================================
+const COURSE_NAME = 'أساسيات UI/UX Design';
+
 const QUESTIONS = [
   {
     text: 'ما المقصود بتجربة المستخدم UX؟',
@@ -89,11 +91,44 @@ if (feCols && resultPage) feCols.after(resultPage);
 
 const CHECK_SVG = `<svg class="fe-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>`;
 
+// أيقونة الشهادة (شريطة) للنجاح
+const AWARD_BIG = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/></svg>`;
+const AWARD_SMALL = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/></svg>`;
+
 const answeredCount = () => answers.filter((a) => a !== null).length;
 
 // =====================================================
 //  رسم السؤال
 // =====================================================
+// =====================================================
+//  نافذة تأكيد التسليم
+// =====================================================
+const submitDialog = document.getElementById('submitDialog');
+const sdConfirm = document.getElementById('sdConfirm');
+const sdCancel = document.getElementById('sdCancel');
+
+function openSubmitDialog() {
+  submitDialog.showModal();
+  document.body.classList.add('dialog-open');
+}
+
+sdConfirm.addEventListener('click', () => {
+  submitDialog.close();
+  submit();
+});
+
+sdCancel.addEventListener('click', () => submitDialog.close());
+
+// الضغط برّا النافذة بيسكرها
+submitDialog.addEventListener('click', (e) => {
+  if (e.target === submitDialog) submitDialog.close();
+});
+
+submitDialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+});
+
+
 function renderQuestion() {
   const q = QUESTIONS[current];
 
@@ -178,9 +213,7 @@ nextBtn.addEventListener('click', () => {
     return;
   }
 
-  if (confirm('هل تريد تسليم الاختبار؟ لا يمكن تعديل الإجابات بعد التسليم.')) {
-    submit();
-  }
+   openSubmitDialog();
 });
 
 // =====================================================
@@ -194,6 +227,10 @@ const frScore = document.getElementById('frScore');
 const frCert = document.getElementById('frCert');
 const frMain = document.getElementById('frMain');
 const frSecond = document.getElementById('frSecond');
+
+// صندوق الأيقونة فوق الكارد (بنحفظ أيقونة الرسوب الأصلية عشان نرجعها)
+const frIconBox = frCard.querySelector('svg') ? frCard.querySelector('svg').parentElement : null;
+const FAIL_ICON = frIconBox ? frIconBox.innerHTML : '';
 
 let passed = false;
 
@@ -212,21 +249,22 @@ function submit() {
 
   frCard.classList.toggle('pass', passed);
   frScore.textContent = `${score}%`;
+  frSecond.textContent = 'العودة إلى المحاضرات';
 
   if (passed) {
-    frPill.textContent = 'اجتزت الاختبار بنجاح';
-    frTitle.textContent = 'مبروك! أصبحت مؤهلاً للشهادة';
-    frText.textContent = `أجبت بشكل صحيح عن ${correct} من ${TOTAL} أسئلة. شهادة الدورة أصبحت جاهزة.`;
+    if (frIconBox) frIconBox.innerHTML = AWARD_BIG;
+    frPill.textContent = 'ناجح';
+    frTitle.textContent = 'أحسنت، اجتزت اختبار الدورة';
+    frText.textContent = `أكملت متطلبات دورة «${COURSE_NAME}» وأصبحت شهادتك جاهزة.`;
     frCert.textContent = 'مؤهل';
-    frMain.textContent = 'عرض الشهادة';
-    frSecond.textContent = 'العودة إلى الدورة';
+    frMain.innerHTML = `${AWARD_SMALL}<span>عرض شهادة الدورة</span>`;
   } else {
+    if (frIconBox) frIconBox.innerHTML = FAIL_ICON;
     frPill.textContent = 'لم تحقق حد النجاح';
     frTitle.textContent = 'تحتاج إلى مراجعة المحاضرات';
     frText.textContent = 'راجع موضوعات المحاضرات ثم أعد الاختبار عندما تصبح جاهزاً.';
     frCert.textContent = 'غير مؤهل';
     frMain.textContent = 'إعادة الاختبار';
-    frSecond.textContent = 'العودة إلى المحاضرات';
   }
 
   showExam(false);

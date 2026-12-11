@@ -548,3 +548,57 @@ a.tb-bell { text-decoration: none; }
     justify-content: center;
   }
 }
+
+/* ===== نافذة تأكيد التسليم ===== */
+.fe-dialog {
+  width: min(440px, calc(100% - 32px));
+  border: none;
+  border-radius: 20px;
+  padding: 32px 28px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(20, 30, 80, 0.18);
+}
+.fe-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+.fe-dlg-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #eef0ff;
+  color: #4f5bea;
+}
+.fe-dlg-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1e2235;
+  margin: 0 0 8px;
+}
+.fe-dlg-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #6b7280;
+  margin: 0 0 24px;
+}
+.fe-dlg-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.fe-dlg-actions button {
+  flex: 1;
+  justify-content: center;
+}
+body.dialog-open {
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .fe-dlg-actions {
+    flex-direction: column;
+  }
+}
