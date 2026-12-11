@@ -59,9 +59,18 @@ function saveProgress() {
   } catch { /* تجاهل */ }
 }
 
-const saved = loadProgress();
+// للتجربة: lesson.html?done=all بيعلّم كل المحاضرات مكتملة
+const params = new URLSearchParams(window.location.search);
+const demoAllDone = params.get('done') === 'all';
+
+const saved = demoAllDone
+  ? { done: LESSONS.map((_, i) => i), current: TOTAL - 1 }
+  : loadProgress();
+
 const done = new Set(saved.done);
 let current = Math.min(Math.max(saved.current || 0, 0), TOTAL - 1);
+
+if (demoAllDone) saveProgress();
 
 // =====================================================
 //  عناصر الصفحة
@@ -84,11 +93,13 @@ const lsItems = document.getElementById('lsItems');
 const lsCount = document.getElementById('lsCount');
 const lsProgress = document.getElementById('lsProgress');
 
+const finalBanner = document.getElementById('finalBanner');
+
 // =====================================================
 //  المشغّل (محاكاة لحد ما يكون في فيديو حقيقي)
 // =====================================================
-let duration = 0;     // بالثواني
-let position = 0;     // بالثواني
+let duration = 0;
+let position = 0;
 let playing = false;
 let tickTimer = null;
 
@@ -123,20 +134,18 @@ function setPlaying(on) {
 }
 
 function togglePlay() {
-  if (position >= duration) position = 0;   // لو خلص، بيرجع من الأول
+  if (position >= duration) position = 0;
   setPlaying(!playing);
 }
 
 bigPlay.addEventListener('click', togglePlay);
 playBtn.addEventListener('click', togglePlay);
 
-// سحب الشريط
 seek.addEventListener('input', () => {
   position = (Number(seek.value) / 100) * duration;
   updatePlayerUI();
 });
 
-// مسطرة المسافة = تشغيل/إيقاف (إلا لو الماوس جوا خانة كتابة)
 document.addEventListener('keydown', (e) => {
   if (e.code !== 'Space') return;
   if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement.tagName)
@@ -158,11 +167,11 @@ function renderLesson() {
   prevBtn.disabled = current === 0;
   nextBtn.disabled = current === TOTAL - 1;
 
+  // المحاضرة المكتملة: الزر بيصير باهت ومقفول
   const isDone = done.has(current);
   completeBtn.classList.toggle('done', isDone);
-  completeText.textContent = isDone
-    ? (current === TOTAL - 1 ? 'مكتملة ✓' : 'مكتملة ✓ — متابعة')
-    : 'إكمال ومتابعة';
+  completeBtn.disabled = isDone;
+  completeText.textContent = isDone ? 'تم إكمال المحاضرة' : 'إكمال ومتابعة';
 
   // نرجّع المشغّل من الأول
   setPlaying(false);
@@ -171,6 +180,14 @@ function renderLesson() {
   updatePlayerUI();
 
   renderList();
+  updateFinalBanner();
+}
+
+// =====================================================
+//  بانر الاختبار النهائي
+// =====================================================
+function updateFinalBanner() {
+  finalBanner.hidden = done.size < TOTAL;
 }
 
 // =====================================================
@@ -196,11 +213,9 @@ function renderList() {
       </li>`;
   }).join('');
 
-  // العدّاد والشريط
   lsCount.textContent = `${done.size} من ${TOTAL} مكتملة`;
   lsProgress.style.width = `${(done.size / TOTAL) * 100}%`;
 
-  // نخلي المحاضرة الحالية ظاهرة بالقائمة
   const cur = lsItems.querySelector('.current');
   if (cur && window.innerWidth > 1024) cur.scrollIntoView({ block: 'nearest' });
 }
@@ -220,7 +235,6 @@ function goTo(i) {
   saveProgress();
   renderLesson();
 
-  // على الجوال نطلع لفوق للفيديو
   if (window.innerWidth <= 1024) {
     player.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -230,16 +244,23 @@ prevBtn.addEventListener('click', () => goTo(current - 1));
 nextBtn.addEventListener('click', () => goTo(current + 1));
 
 completeBtn.addEventListener('click', () => {
+  if (done.has(current)) return;
+
   done.add(current);
   saveProgress();
 
   // هون بنبعت للباك اند إنه المحاضرة اكتملت لما يجهز
 
+  // إذا في محاضرة جاية ولسا مش مكتملة، بنروح عليها
   if (current < TOTAL - 1) {
     goTo(current + 1);
   } else {
     renderLesson();
-    alert('مبروك 🎉 أكملت جميع محاضرات الدورة!');
+  }
+
+  // لما تكتمل كل المحاضرات، بننزل على البانر
+  if (done.size === TOTAL) {
+    finalBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 });
 

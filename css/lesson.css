@@ -409,3 +409,102 @@ a.tb-bell { text-decoration: none; }
     justify-content: center;
   }
 }
+
+/* =====================================================
+   زر "تم إكمال المحاضرة" (باهت ومقفول)
+   ===================================================== */
+.ls-complete.done,
+.ls-complete:disabled {
+  background: #A8AEF7;
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+}
+
+/* =====================================================
+   بانر الاختبار النهائي
+   ===================================================== */
+.final-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #161C3F 0%, #222A58 55%, #2A3478 100%);
+  box-shadow: 0 16px 40px 0 #161C3F40;
+  color: #fff;
+  animation: fbIn .45s ease both;
+}
+@keyframes fbIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fb-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.fb-text { flex: 1; min-width: 0; }
+
+.fb-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #22A06B33;
+  border: 1px solid #22A06B66;
+  font-weight: 700;
+  font-size: 10px;
+  color: #6EE7B7;
+}
+.fb-title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 140%;
+}
+.fb-desc {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 170%;
+  color: #FFFFFFB3;
+}
+
+.fb-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  color: #151D32;
+  transition: box-shadow .2s, transform .1s;
+}
+.fb-btn:hover { box-shadow: 0 6px 18px 0 #00000040; }
+.fb-btn:active { transform: scale(.98); }
+
+/* ---------- 📱 جوال ---------- */
+@media (max-width: 600px) {
+  .final-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px;
+  }
+  .fb-title { font-size: 17px; }
+  .fb-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
