@@ -1,0 +1,260 @@
+/* =====================================================
+   صفحة الشهادة
+   ===================================================== */
+
+/* ===== الرجوع ===== */
+.ct-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 20px;
+  color: #5865F2;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.ct-back:hover { text-decoration: underline; }
+
+/* ===== الكارد الخارجي ===== */
+.ct-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 20px;
+}
+
+/* ===== الشهادة نفسها ===== */
+.ct-cert {
+  position: relative;
+  overflow: hidden;
+  border: 6px solid #C9D0FB;
+  background: linear-gradient(180deg, #F7F8FF 0%, #F2F5FF 100%);
+  padding: 32px 40px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* المربعات الزخرفية بالزوايا */
+.ct-corner {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, #C7D2FE 0%, #BAE6FD 100%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.ct-corner-top    { top: 0;    right: 0; }
+.ct-corner-bottom { bottom: 0; left: 0; }
+
+/* الشعار */
+.ct-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.ct-brand img { width: 30px; height: auto; }
+.ct-brand span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #5865F2;
+}
+
+/* أيقونة الشريطة */
+.ct-award {
+  color: #5865F2;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.ct-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #151D32;
+  margin: 0 0 18px;
+}
+
+.ct-small {
+  font-size: 13px;
+  color: #8A8FA0;
+  margin: 0 0 10px;
+}
+
+.ct-name {
+  font-size: 34px;
+  font-weight: 800;
+  color: #5865F2;
+  margin: 0 0 22px;
+  line-height: 1.4;
+}
+
+.ct-course {
+  font-size: 20px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0 0 40px;
+}
+
+/* ===== التوقيع والتاريخ ===== */
+.ct-foot {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.ct-block {
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ct-block-top {
+  height: 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.ct-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #B9C0F5;
+  margin-bottom: 8px;
+}
+
+.ct-block-main {
+  font-size: 14px;
+  font-weight: 800;
+  color: #151D32;
+}
+
+.ct-block-label {
+  font-size: 11px;
+  color: #8A8FA0;
+  margin-top: 2px;
+}
+
+/* رقم الشهادة */
+.ct-id {
+  position: absolute;
+  bottom: 14px;
+  left: 90px;
+  font-size: 11px;
+  color: #9AA0B2;
+  letter-spacing: 0.5px;
+}
+
+/* ===== الأزرار تحت ===== */
+.ct-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0 40px;
+  flex-wrap: wrap;
+}
+
+.ct-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ct-valid {
+  background: #E7F8EF;
+  color: #16A34A;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* =====================================================
+   الموبايل
+   ===================================================== */
+@media (max-width: 640px) {
+  .ct-wrap { padding: 8px; }
+
+  .ct-cert {
+    border-width: 4px;
+    padding: 24px 16px 44px;
+  }
+
+  .ct-corner { width: 44px; height: 44px; }
+
+  .ct-title  { font-size: 21px; }
+  .ct-name   { font-size: 26px; }
+  .ct-course { font-size: 16px; margin-bottom: 28px; }
+
+  .ct-foot { gap: 20px; }
+  .ct-block { width: 130px; }
+
+  .ct-id {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .ct-foot {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+/* =====================================================
+   الطباعة / حفظ PDF: الشهادة بس
+   ===================================================== */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    display: block !important;
+    background: #fff !important;
+  }
+
+  /* نخفي كل إشي غير المحتوى */
+  body > *:not(.main),
+  .topbar,
+  .ct-back,
+  .ct-actions {
+    display: none !important;
+  }
+
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .ct-wrap {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+    background: none;
+  }
+
+  .ct-cert {
+    height: 188mm;
+    justify-content: center;
+  }
+}

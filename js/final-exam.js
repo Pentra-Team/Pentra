@@ -275,8 +275,7 @@ function submit() {
 // الزر الأساسي: إعادة الاختبار أو عرض الشهادة
 frMain.addEventListener('click', () => {
   if (passed) {
-    // لما نعمل صفحة الشهادة بنحط رابطها هون
-    alert('صفحة الشهادة رح تكون جاهزة قريباً 🎓');
+       window.location.href = 'certificate.html';
     return;
   }
 
