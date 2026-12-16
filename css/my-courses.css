@@ -1,0 +1,337 @@
+/* =====================================================
+   صفحة دوراتي
+   ===================================================== */
+
+/* ===== العنوان ===== */
+
+/* نفس خط الموقع على كل الصفحة */
+.main,
+.main button,
+.main input,
+.main a {
+  font-family: 'Tajawal', sans-serif;
+}
+
+.mc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 24px;
+}
+
+.mc-eyebrow {
+  display: block;
+    font-family: 'Tajawal', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.mc-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -0.7px;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.mc-sub {
+  font-size: 14px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+.mc-discover {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* ===== التبويبات ===== */
+.mc-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #E6E8F0;
+  margin-bottom: 16px;
+}
+
+.mc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #8A8FA0;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.mc-tab:hover { color: #151D32; }
+
+.mc-tab.active {
+  color: #5865F2;
+  border-bottom-color: #5865F2;
+}
+
+.mc-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  background: #EEF0F5;
+  color: #8A8FA0;
+}
+.mc-tab.active .mc-count {
+  background: #EEF0FF;
+  color: #5865F2;
+}
+
+.mc-tab:focus-visible {
+  outline: 2px solid #5865F2;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ===== الكارد ===== */
+.mc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mc-panel-empty {
+  padding: 40px 24px;
+  min-height: 180px;
+}
+
+/* ===== الحالة الفاضية ===== */
+.mc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mc-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #EEF0FF;
+  color: #5865F2;
+  margin-bottom: 14px;
+}
+
+.mc-empty-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.mc-empty-text {
+  font-size: 13px;
+  color: #8A8FA0;
+  margin: 0 0 14px;
+}
+
+.mc-empty .btn-primary {
+  text-decoration: none;
+}
+
+/* =====================================================
+   الموبايل
+   ===================================================== */
+@media (max-width: 640px) {
+  .mc-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+    .mc-title {
+    font-size: 26px;
+    line-height: 40px;
+  }
+
+  .mc-discover {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .mc-tabs {
+    overflow-x: auto;
+    gap: 0;
+  }
+
+  .mc-tab {
+    flex: 1;
+    justify-content: center;
+    font-size: 14px;
+    padding: 12px 8px;
+    white-space: nowrap;
+  }
+
+  .mc-panel { padding: 32px 16px; }
+}
+
+/* =====================================================
+   كرت الدورة
+   ===================================================== */
+.mc-course {
+  display: flex;
+  overflow: hidden;
+  padding: 0;
+  min-width: 0;
+}
+
+.mc-img {
+  width: 232px;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.mc-body {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* الشارات */
+.mc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mc-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #F0F1F5;
+  color: #6B7287;
+}
+.mc-tag-blue  { background: #EEF0FF; color: #5865F2; }
+.mc-tag-green { background: #E7F8EF; color: #16A34A; }
+
+/* العنوان والمدرب */
+.mc-course-title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+  color: #151D32;
+  margin: 0 0 4px;
+}
+
+.mc-trainer {
+  font-size: 13px;
+  color: #8A8FA0;
+  margin: 0 0 18px;
+}
+.mc-trainer strong {
+  color: #151D32;
+  font-weight: 700;
+}
+
+/* التقدم */
+.mc-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #151D32;
+  margin-bottom: 8px;
+}
+
+.mc-percent {
+  font-weight: 700;
+  color: #5865F2;
+}
+
+.mc-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #E6E8F0;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.mc-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to left, #12B5E8, #5865F2);
+}
+.mc-fill.done {
+  background: linear-gradient(to left, #22C55E, #16A34A);
+}
+
+/* الأسفل */
+.mc-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mc-last {
+  font-size: 12px;
+  color: #8A8FA0;
+}
+
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ===== كرت الدورة على الجوال ===== */
+@media (max-width: 760px) {
+  .mc-course {
+    flex-direction: column;
+  }
+
+  .mc-img {
+    width: 100%;
+    height: 170px;
+  }
+
+  .mc-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mc-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mc-btn {
+    justify-content: center;
+  }
+}
