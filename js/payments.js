@@ -84,11 +84,10 @@ document.getElementById('payBody').innerHTML = PAYMENTS.map((p, i) => `
   </tr>`).join('');
 
 // =====================================================
-//  نافذة التفاصيل
+//  نافذة تفاصيل عملية الدفع
 // =====================================================
 const dialog = document.getElementById('payDialog');
 const statusEl = document.getElementById('pdlgStatus');
-const retryBtn = document.getElementById('pdlgRetry');
 let lastBtn = null;
 
 document.getElementById('payBody').addEventListener('click', (e) => {
@@ -98,16 +97,10 @@ document.getElementById('payBody').addEventListener('click', (e) => {
   const p = PAYMENTS[Number(btn.dataset.i)];
   document.getElementById('pdlgCourse').textContent = p.course;
   document.getElementById('pdlgAmount').textContent = money(p.amount);
-  document.getElementById('pdlgDate').textContent = p.date;
   document.getElementById('pdlgTxn').textContent = p.txn;
-  document.getElementById('pdlgMethod').textContent = p.method;
 
   statusEl.textContent = STATUS[p.status].text;
   statusEl.className = `py-status ${p.status}`;
-  document.getElementById('pdlgNote').textContent = STATUS[p.status].note;
-
-  // إعادة المحاولة بس للعملية الفاشلة
-  retryBtn.hidden = p.status !== 'failed';
 
   lastBtn = btn;
   dialog.showModal();
@@ -116,6 +109,7 @@ document.getElementById('payBody').addEventListener('click', (e) => {
 
 document.getElementById('pdlgClose').addEventListener('click', () => dialog.close());
 
+// الضغط برّا النافذة بيسكرها
 dialog.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });

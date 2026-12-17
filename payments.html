@@ -187,10 +187,10 @@
 
   </div>   <!-- نهاية main -->
 
-  <!-- ========== نافذة تفاصيل العملية ========== -->
+    <!-- ========== نافذة تفاصيل عملية الدفع ========== -->
   <dialog class="py-dialog" id="payDialog" aria-labelledby="pdlgTitle">
     <div class="pdlg-head">
-      <h2 class="pdlg-title" id="pdlgTitle">تفاصيل العملية</h2>
+      <h2 class="pdlg-title" id="pdlgTitle">تفاصيل عملية الدفع</h2>
       <button type="button" class="pdlg-close" id="pdlgClose" aria-label="إغلاق">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -199,14 +199,9 @@
     <dl class="pdlg-list">
       <div class="pdlg-row"><dt>الدورة</dt><dd id="pdlgCourse"></dd></div>
       <div class="pdlg-row"><dt>المبلغ</dt><dd id="pdlgAmount" dir="ltr"></dd></div>
-      <div class="pdlg-row"><dt>التاريخ</dt><dd id="pdlgDate"></dd></div>
       <div class="pdlg-row"><dt>رقم العملية</dt><dd id="pdlgTxn" dir="ltr"></dd></div>
-      <div class="pdlg-row"><dt>وسيلة الدفع</dt><dd id="pdlgMethod"></dd></div>
       <div class="pdlg-row"><dt>الحالة</dt><dd><span class="py-status" id="pdlgStatus"></span></dd></div>
     </dl>
-
-    <p class="pdlg-note" id="pdlgNote"></p>
-    <a href="course-details.html" class="btn-primary pdlg-retry" id="pdlgRetry" hidden>إعادة المحاولة</a>
   </dialog>
 
   <script src="js/sidebar.js"></script>
