@@ -1,0 +1,233 @@
+/* =====================================================
+   صفحة كتابة التقييم
+   ===================================================== */
+
+.main,
+.main button,
+.main a,
+.main textarea {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ===== العنوان ===== */
+.wr-head {
+  margin: 8px 0 24px;
+}
+
+.wr-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.wr-title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -0.7px;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.wr-sub {
+  font-size: 14px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+/* ===== الكرت ===== */
+.wr-card {
+  max-width: 470px;
+  margin: 0 auto 40px;
+  padding: 16px 16px 20px;
+}
+
+/* الدورة */
+.wr-course {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.wr-thumb {
+  width: 100px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: block;
+}
+
+.wr-course-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wr-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #E7F8EF;
+  color: #16A34A;
+}
+
+.wr-course-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0;
+}
+
+.wr-trainer {
+  font-size: 10px;
+  color: #8A8FA0;
+}
+
+/* النجوم */
+.wr-stars-box {
+  border: none;
+  margin: 0 0 16px;
+  padding: 18px 12px;
+  border-radius: 14px;
+  background: #F6F7FC;
+  text-align: center;
+}
+
+.wr-stars-title {
+  float: left;            /* عشان legend يقعد جوا الصندوق */
+  width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  color: #151D32;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.wr-stars {
+  clear: both;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.wr-star {
+  cursor: pointer;
+  color: #D1D5DB;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s, color 0.15s;
+}
+.wr-star.on { color: #5865F2; }
+.wr-star:hover { transform: scale(1.12); }
+
+.wr-star input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.wr-star:has(input:focus-visible) {
+  outline: 2px solid #5865F2;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.wr-stars-hint {
+  font-size: 10px;
+  color: #8A8FA0;
+}
+.wr-stars-hint.chosen {
+  color: #5865F2;
+  font-weight: 700;
+}
+
+/* الرأي */
+.wr-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #151D32;
+  margin-bottom: 8px;
+}
+
+.wr-text {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #E6E8F0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  resize: vertical;
+  color: #151D32;
+}
+.wr-text::placeholder { color: #A1A5AD; }
+.wr-text:focus {
+  outline: none;
+  border-color: #5865F2;
+  box-shadow: 0 0 0 3px #EEF0FF;
+}
+
+.wr-count {
+  display: block;
+  text-align: left;
+  font-size: 10px;
+  color: #A1A5AD;
+  margin: 4px 0 14px;
+}
+
+/* الأزرار */
+.wr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.wr-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wr-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.wr-cancel {
+  padding: 10px 16px;
+  border: 1px solid #C9D0FB;
+  border-radius: 10px;
+  background: #fff;
+  color: #5865F2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.wr-cancel:hover { background: #EEF0FF; }
+
+/* =====================================================
+   الجوال
+   ===================================================== */
+@media (max-width: 640px) {
+  .wr-title {
+    font-size: 26px;
+    line-height: 40px;
+  }
+
+  .wr-actions > * {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+  }
+}

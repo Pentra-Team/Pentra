@@ -44,6 +44,18 @@ let REVIEWS = [
   },
 ];
 
+// تقييم جديد جاي من صفحة كتابة التقييم
+try {
+  const saved = sessionStorage.getItem('pentra-new-review');
+  if (saved) {
+    const r = JSON.parse(saved);
+    REVIEWS.unshift({ id: `r${Date.now()}`, course: r.course, date: r.date, rating: r.rating, text: r.text });
+    ELIGIBLE = ELIGIBLE.filter((c) => c.id !== r.courseId);
+  }
+} catch (err) {
+  // ما في تخزين، بنكمل عادي
+}
+
 // =====================================================
 //  مساعدات
 // =====================================================
@@ -79,7 +91,7 @@ function renderEligible() {
           <span class="rv-el-meta">المدرب: ${c.trainer} · مكتملة 100%</span>
         </div>
       </div>
-      <button type="button" class="btn-primary rv-add" data-add="${c.id}" aria-haspopup="dialog">إضافة تقييم</button>
+            <button type="button" class="btn-primary rv-add" data-add="${c.id}" aria-haspopup="dialog">إضافة تقييم</button>
     </article>`).join('');
 }
 
@@ -273,9 +285,3 @@ reviewsList.addEventListener('click', (e) => {
 // =====================================================
 renderEligible();
 renderReviews();
-
-// إذا جاي من دوراتي (reviews.html?add=figma) بنفتح نافذة التقييم على طول
-const addId = new URLSearchParams(window.location.search).get('add');
-if (addId && ELIGIBLE.some((c) => c.id === addId)) {
-  openReviewDialog('add', addId, null);
-}

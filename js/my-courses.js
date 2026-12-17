@@ -44,7 +44,7 @@ const DONE_COURSES = [
     image: 'images/course-figma.jpeg',
     score: 88,
     certificateLink: 'certificate.html?id=figma',
-        reviewLink: 'reviews.html?add=figma',
+    reviewLink: 'write-review.html?id=figma',
   },
 ];
 
