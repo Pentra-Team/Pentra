@@ -40,14 +40,11 @@ const ACTIVE_COURSES = [
 const DONE_COURSES = [
   {
     title: 'Advanced Figma',
-    category: 'التصميم وتجربة المستخدم',
-    mode: 'مختلط',
     trainer: 'أحمد كمال',
     image: 'images/course-figma.jpeg',
-    done: 11,
-    total: 11,
-    finishedAt: '2 ديسمبر 2026',
-    link: 'certificate.html',
+    score: 88,
+    certificateLink: 'certificate.html',
+    reviewLink: '#',          // لما تجهز صفحة تقييماتي بنحط رابطها هون
   },
 ];
 
@@ -57,7 +54,7 @@ const DONE_COURSES = [
 const LOCK_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>`;
 const AWARD_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/></svg>`;
 const PLAY_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l11 7-11 7z"/></svg>`;
-const AWARD_SMALL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/></svg>`;
+const CHECK_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>`;
 
 // =====================================================
 //  الحالة الفاضية لكل تبويب
@@ -76,20 +73,10 @@ const EMPTY = {
 };
 
 // =====================================================
-//  كرت الدورة
+//  كرت الدورة النشطة
 // =====================================================
-function courseCard(c, isDone) {
+function activeCard(c) {
   const percent = Math.round((c.done / c.total) * 100);
-
-  const statusTag = isDone
-    ? `<span class="mc-tag mc-tag-green">مكتملة</span>`
-    : `<span class="mc-tag mc-tag-blue">${c.mode}</span>`;
-
-  const footText = isDone ? `اكتملت في ${c.finishedAt}` : `آخر نشاط: ${c.lastActivity}`;
-
-  const btn = isDone
-    ? `<a href="${c.link}" class="btn-primary mc-btn">${AWARD_SMALL}<span>عرض الشهادة</span></a>`
-    : `<a href="${c.link}" class="btn-primary mc-btn">${PLAY_SVG}<span>متابعة التعلم</span></a>`;
 
   return `
     <article class="card mc-course">
@@ -97,7 +84,7 @@ function courseCard(c, isDone) {
 
       <div class="mc-body">
         <div class="mc-tags">
-          ${statusTag}
+          <span class="mc-tag mc-tag-blue">${c.mode}</span>
           <span class="mc-tag">${c.category}</span>
         </div>
 
@@ -109,13 +96,48 @@ function courseCard(c, isDone) {
           <span class="mc-percent" dir="ltr">${percent}%</span>
         </div>
         <div class="mc-track" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="نسبة التقدم">
-          <span class="mc-fill${isDone ? ' done' : ''}" style="width:${percent}%"></span>
+          <span class="mc-fill" style="width:${percent}%"></span>
         </div>
 
         <div class="mc-foot">
-          <span class="mc-last">${footText}</span>
-          ${btn}
+          <span class="mc-last">آخر نشاط: ${c.lastActivity}</span>
+          <a href="${c.link}" class="btn-primary mc-btn">${PLAY_SVG}<span>متابعة التعلم</span></a>
         </div>
+      </div>
+    </article>`;
+}
+
+// =====================================================
+//  كرت الدورة المكتملة
+// =====================================================
+function doneCard(c) {
+  return `
+    <article class="card mc-done">
+      <div class="mc-done-info">
+        <div class="mc-thumb">
+          <img src="${c.image}" alt="${c.title}">
+          <span class="mc-thumb-check">${CHECK_SVG}</span>
+        </div>
+
+        <div class="mc-done-text">
+          <span class="mc-tag mc-tag-green">مكتملة</span>
+          <h3 class="mc-done-title">${c.title}</h3>
+          <p class="mc-done-trainer">المدرب: ${c.trainer}</p>
+        </div>
+      </div>
+
+      <div class="mc-done-side">
+        <div class="mc-stat">
+          <span class="mc-stat-label">النتيجة النهائية</span>
+          <strong class="mc-stat-value" dir="ltr">${c.score}/100</strong>
+        </div>
+
+        <div class="mc-stat">
+          <span class="mc-stat-label">الشهادة</span>
+          <a href="${c.certificateLink}" class="mc-cert-pill" aria-label="عرض الشهادة">صادرة</a>
+        </div>
+
+        <a href="${c.reviewLink}" class="mc-review-btn">إضافة تقييم</a>
       </div>
     </article>`;
 }
@@ -146,9 +168,8 @@ function render(tab) {
     return;
   }
 
-  // في دورات: بنشيل شكل الكارد الفاضي وبنرسم الكروت
   panel.classList.remove('card', 'mc-panel-empty');
-  panel.innerHTML = list.map((c) => courseCard(c, isDone)).join('');
+  panel.innerHTML = list.map((c) => (isDone ? doneCard(c) : activeCard(c))).join('');
 }
 
 function selectTab(btn) {

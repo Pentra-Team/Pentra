@@ -335,3 +335,137 @@
     justify-content: center;
   }
 }
+
+/* =====================================================
+   كرت الدورة المكتملة
+   ===================================================== */
+.mc-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.mc-done-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* الصورة المصغّرة */
+.mc-thumb {
+  position: relative;
+  width: 92px;
+  height: 64px;
+  flex-shrink: 0;
+}
+.mc-thumb img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+.mc-thumb-check {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #16A34A;
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+}
+
+/* النص */
+.mc-done-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mc-done-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0;
+}
+
+.mc-done-trainer {
+  font-size: 13px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+/* الجهة الثانية: النتيجة والشهادة والزر */
+.mc-done-side {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.mc-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mc-stat-label {
+  font-size: 10px;
+  color: #8A8FA0;
+}
+
+.mc-stat-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #151D32;
+}
+
+.mc-cert-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #E7F8EF;
+  color: #16A34A;
+  text-decoration: none;
+}
+.mc-cert-pill:hover { background: #D3F2E1; }
+
+.mc-review-btn {
+  padding: 9px 16px;
+  border: 1px solid #C9D0FB;
+  border-radius: 10px;
+  background: #fff;
+  color: #5865F2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.mc-review-btn:hover { background: #EEF0FF; }
+
+/* ===== الدورة المكتملة على الجوال ===== */
+@media (max-width: 640px) {
+  .mc-done {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mc-done-side {
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid #EEF0F5;
+    padding-top: 12px;
+  }
+}
