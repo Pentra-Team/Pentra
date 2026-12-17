@@ -1097,3 +1097,11 @@ a { text-decoration: none; color: inherit; }
 
 /* أي عنصر عليه hidden يضل مخفي، حتى لو الـ CSS معطيه display */
 [hidden] { display: none !important; }
+
+/* =====================================================
+   صور الدورات: تنعرض كاملة بدون قص
+   ===================================================== */
+img[src*="images/course-"] {
+  object-fit: cover !important;
+  object-position: right center;
+}
