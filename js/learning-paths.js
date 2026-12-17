@@ -21,73 +21,9 @@ document.addEventListener('keydown', (e) => {
 });
 
 // =====================================================
-//  المسارات (لحد ما يجهز الباك اند)
-//  status: done = مكتملة، current = قيد التنفيذ، todo = لم تبدأ
-//  optional: true = مرحلة اختيارية مؤهلة للتجاوز
+//  البيانات جاية من js/paths-data.js (PATHS و pathStats)
 // =====================================================
-const DESC = 'رحلة تعليمية منظمة تجمع المهارات والمشاريع الضرورية للانتقال من الأساسيات إلى الاحتراف.';
-
-const PATHS = [
-  {
-    id: 'uiux',
-    title: 'مسار تصميم UI/UX',
-    category: 'تصميم واجهات وتجربة المستخدم',
-    mapTitle: 'خارطة مسار تصميم المنتجات الرقمية',
-    version: '2.1',
-    steps: [
-      { title: 'أساسيات التفكير التصميمي', status: 'done' },
-      { title: 'أساسيات UI/UX Design', status: 'current' },
-      { title: 'بحث المستخدم', status: 'todo' },
-      { title: 'بناء نظام تصميم', status: 'todo', optional: true },
-      { title: 'مشروع التخرج', status: 'todo', optional: true },
-    ],
-  },
-  {
-    id: 'web',
-    title: 'مسار تطوير تطبيقات الويب',
-    category: 'البرمجة وتطوير البرمجيات',
-    mapTitle: 'خارطة مسار تطوير تطبيقات الويب',
-    version: '1.4',
-    steps: [
-      { title: 'أساسيات HTML و CSS', status: 'done' },
-      { title: 'JavaScript للمبتدئين', status: 'done' },
-      { title: 'تطوير الواجهات باستخدام React', status: 'current' },
-      { title: 'قواعد البيانات و SQL', status: 'todo' },
-      { title: 'بناء الخوادم و APIs', status: 'todo', optional: true },
-      { title: 'مشروع التخرج', status: 'todo', optional: true },
-    ],
-  },
-  {
-    id: 'data',
-    title: 'مسار تحليل البيانات',
-    category: 'تحليل البيانات',
-    mapTitle: 'خارطة مسار تحليل البيانات',
-    version: '1.2',
-    steps: [
-      { title: 'أساسيات الإحصاء', status: 'done' },
-      { title: 'تحليل البيانات باستخدام Excel', status: 'done' },
-      { title: 'الاستعلام عن البيانات بـ SQL', status: 'done' },
-      { title: 'تحليل البيانات باستخدام Python', status: 'current' },
-      { title: 'تصوير البيانات ولوحات المتابعة', status: 'todo', optional: true },
-      { title: 'مشروع التخرج', status: 'todo', optional: true },
-    ],
-  },
-];
-
-let primaryId = 'uiux';   // المسار الأساسي
-let shownId = 'uiux';     // المسار المعروض بالخارطة
-
-// =====================================================
-//  حسابات التقدم
-// =====================================================
-function pathStats(p) {
-  const total = p.steps.length;
-  const done = p.steps.filter((s) => s.status === 'done').length;
-  const currentIndex = p.steps.findIndex((s) => s.status === 'current');
-  const stage = currentIndex === -1 ? Math.min(done + 1, total) : currentIndex + 1;
-  const percent = Math.round((done / total) * 100);
-  return { total, stage, percent };
-}
+let primaryId = 'uiux';   // المسار الأساسي، وهو اللي بتنعرض خارطته
 
 // =====================================================
 //  الأيقونات
@@ -120,7 +56,7 @@ function renderCards() {
 
         <span class="lp-category">${p.category}</span>
         <h3 class="lp-card-title">${p.title}</h3>
-        <p class="lp-desc">${DESC}</p>
+        <p class="lp-desc">${p.short}</p>
 
         <div class="lp-progress-row">
           <span>المرحلة ${s.stage} من ${s.total}</span>
@@ -130,25 +66,22 @@ function renderCards() {
           <span class="lp-fill" style="width:${s.percent}%"></span>
         </div>
 
-        <button type="button" class="lp-details-btn" data-show="${p.id}" aria-controls="pathMap" aria-pressed="${p.id === shownId}">
-          عرض تفاصيل المسار
-        </button>
+        <a href="path-details.html?id=${p.id}" class="lp-details-btn">عرض تفاصيل المسار</a>
       </article>`;
   }).join('');
 }
 
 // =====================================================
-//  رسم الخارطة
+//  رسم خارطة المسار الأساسي
 // =====================================================
 const mapEyebrow = document.getElementById('mapEyebrow');
 const mapTitle = document.getElementById('mapTitle');
 const mapSteps = document.getElementById('mapSteps');
 
 function renderMap() {
-  const p = PATHS.find((x) => x.id === shownId);
-  const label = p.id === primaryId ? 'مسارك الأساسي' : 'مسار إضافي';
+  const p = PATHS.find((x) => x.id === primaryId);
 
-  mapEyebrow.textContent = `${label} · الإصدار ${p.version}`;
+  mapEyebrow.textContent = `مسارك الأساسي · الإصدار ${p.version}`;
   mapTitle.textContent = p.mapTitle;
 
   mapSteps.innerHTML = p.steps.map((step, i) => `
@@ -163,25 +96,16 @@ function renderMap() {
 }
 
 // =====================================================
-//  الأزرار
+//  تعيين كأساسي
 // =====================================================
 grid.addEventListener('click', (e) => {
   const setBtn = e.target.closest('[data-primary]');
-  if (setBtn) {
-    primaryId = setBtn.dataset.primary;
-    // هون بنبعت المسار الأساسي الجديد للباك اند لما يجهز
-    renderCards();
-    renderMap();
-    return;
-  }
+  if (!setBtn) return;
 
-  const showBtn = e.target.closest('[data-show]');
-  if (showBtn) {
-    shownId = showBtn.dataset.show;
-    renderCards();
-    renderMap();
-    document.getElementById('pathMap').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  primaryId = setBtn.dataset.primary;
+  // هون بنبعت المسار الأساسي الجديد للباك اند لما يجهز
+  renderCards();
+  renderMap();
 });
 
 // =====================================================

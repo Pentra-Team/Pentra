@@ -1,0 +1,475 @@
+/* =====================================================
+   صفحة تفاصيل المسار
+   ===================================================== */
+
+.main,
+.main button,
+.main a {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ===== مسار التنقل ===== */
+.pd-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #8A8FA0;
+  margin: 8px 0 14px;
+}
+.pd-crumbs a {
+  color: #5865F2;
+  text-decoration: none;
+}
+.pd-crumbs a:hover { text-decoration: underline; }
+
+/* ===== البطاقة الرئيسية ===== */
+.pd-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 36px 32px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #0B1240 0%, #151D32 100%);
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+/* الدائرة الزخرفية بالزاوية */
+.pd-hero::after {
+  content: "";
+  position: absolute;
+  left: -40px;
+  bottom: -70px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 22px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.pd-hero-text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-hero-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #E0F7FD;
+  color: #0B8DB5;
+  margin-bottom: 14px;
+}
+
+.pd-hero-cat {
+  display: block;
+  font-size: 13px;
+  color: #A5B4FC;
+  margin-bottom: 6px;
+}
+
+.pd-hero-title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.pd-hero-desc {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #C7D2FE;
+  max-width: 560px;
+  margin: 0 0 24px;
+}
+
+.pd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pd-btn-white,
+.pd-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.pd-btn-white {
+  background: #fff;
+  color: #5865F2;
+}
+.pd-btn-white:hover { transform: translateY(-2px); }
+
+.pd-btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.pd-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* صندوق التقدم */
+.pd-progress-box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pd-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #5865F2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pd-circle strong { font-size: 18px; }
+.pd-circle span { font-size: 10px; color: #E0E7FF; }
+
+.pd-pb-label,
+.pd-pb-note {
+  display: block;
+  font-size: 11px;
+  color: #A5B4FC;
+}
+.pd-pb-stage {
+  display: block;
+  font-size: 15px;
+  margin: 4px 0;
+}
+
+/* ===== معلومات سريعة ===== */
+.pd-info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.pd-info-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.pd-info-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #EEF0FF;
+  color: #5865F2;
+}
+
+.pd-info-card strong {
+  display: block;
+  font-size: 15px;
+  color: #151D32;
+}
+.pd-info-card div span {
+  font-size: 11px;
+  color: #8A8FA0;
+}
+
+/* ===== عمودين ===== */
+.pd-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.pd-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.pd-section {
+  padding: 22px 24px;
+}
+
+.pd-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pd-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.pd-section-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0 0 18px;
+}
+
+.pd-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #EEF0FF;
+  color: #5865F2;
+  white-space: nowrap;
+}
+
+/* المهارات */
+.pd-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pd-skills li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #F6F7FC;
+  font-size: 13px;
+  color: #151D32;
+}
+.pd-skills svg {
+  color: #16A34A;
+  flex-shrink: 0;
+}
+
+/* المراحل */
+.pd-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pd-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 14px;
+  border-bottom: 1px solid #EEF0F5;
+}
+.pd-stage:last-child { border-bottom: none; }
+
+.pd-stage.current {
+  border: 1px solid #C9D0FB;
+  border-radius: 14px;
+  background: #F7F8FF;
+}
+
+.pd-num {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: #EEF0FF;
+  color: #5865F2;
+}
+.pd-stage.done .pd-num {
+  background: #16A34A;
+  color: #fff;
+}
+
+.pd-stage-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-stage-label {
+  display: block;
+  font-size: 11px;
+  color: #8A8FA0;
+}
+
+.pd-stage-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 2px 0 6px;
+}
+
+.pd-stage-desc {
+  font-size: 12px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+.pd-stage-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5865F2;
+  text-decoration: none;
+}
+.pd-stage-link:hover { text-decoration: underline; }
+
+.pd-status {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #F0F1F5;
+  color: #6B7287;
+}
+.pd-status.done    { background: #E7F8EF; color: #16A34A; }
+.pd-status.current { background: #EEF0FF; color: #5865F2; }
+
+/* ===== الكرت الجانبي ===== */
+.pd-side {
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+}
+
+.pd-side-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #EEF0FF;
+  color: #5865F2;
+  margin-bottom: 14px;
+}
+
+.pd-side-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0 0 8px;
+}
+
+.pd-side-text {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #8A8FA0;
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #EEF0F5;
+}
+
+.pd-side-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #EEF0F5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pd-side-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #151D32;
+}
+.pd-side-list svg {
+  color: #16A34A;
+  flex-shrink: 0;
+}
+
+.pd-side-btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  text-decoration: none;
+}
+
+/* =====================================================
+   الشاشات المتوسطة والجوال
+   ===================================================== */
+@media (max-width: 1100px) {
+  .pd-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pd-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pd-side { position: static; }
+}
+
+@media (max-width: 760px) {
+  .pd-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 26px 20px;
+  }
+
+  .pd-hero-title { font-size: 26px; }
+}
+
+@media (max-width: 520px) {
+  .pd-info,
+  .pd-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pd-section { padding: 18px 16px; }
+
+  .pd-stage {
+    flex-wrap: wrap;
+  }
+
+  .pd-status {
+    margin-right: 54px;
+  }
+
+  .pd-hero-actions a {
+    flex: 1;
+    justify-content: center;
+  }
+}
