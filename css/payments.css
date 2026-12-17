@@ -1,0 +1,262 @@
+/* =====================================================
+   صفحة مدفوعاتي
+   ===================================================== */
+
+.main,
+.main button,
+.main a,
+.py-dialog {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ===== العنوان ===== */
+.py-head {
+  margin: 8px 0 24px;
+}
+
+.py-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.py-title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -0.7px;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.py-sub {
+  font-size: 14px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+/* ===== الملخص ===== */
+.py-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 190px));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.py-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.py-stat-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #EEF0FF;
+  color: #5865F2;
+}
+
+.py-stat strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #151D32;
+  text-align: right;
+}
+
+.py-stat div span {
+  font-size: 11px;
+  color: #8A8FA0;
+}
+
+/* ===== الجدول ===== */
+.py-table-card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.py-table-wrap {
+  overflow-x: auto;
+}
+
+.py-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.py-table th {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8A8FA0;
+  text-align: right;
+  padding: 12px 18px;
+  background: #FAFBFE;
+  border-bottom: 1px solid #EEF0F5;
+}
+
+.py-table td {
+  font-size: 12px;
+  color: #151D32;
+  padding: 16px 18px;
+  border-bottom: 1px solid #EEF0F5;
+  white-space: nowrap;
+}
+
+.py-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.py-table tbody tr:hover td {
+  background: #FAFBFE;
+}
+
+/* الحالة */
+.py-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.py-status.success { background: #E7F8EF; color: #16A34A; }
+.py-status.pending { background: #FFF6E5; color: #B7791F; }
+.py-status.failed  { background: #FDECEC; color: #DC2626; }
+
+.py-view {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5865F2;
+  cursor: pointer;
+}
+.py-view:hover { text-decoration: underline; }
+
+/* ===== الملاحظة ===== */
+.py-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #EEF0FF;
+  font-size: 12px;
+  color: #6B7287;
+  margin: 0 0 40px;
+}
+.py-note svg {
+  color: #5865F2;
+  flex-shrink: 0;
+}
+
+/* ===== نافذة تفاصيل العملية ===== */
+.py-dialog {
+  width: min(420px, calc(100% - 32px));
+  border: none;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 24px 60px rgba(20, 30, 80, 0.18);
+}
+.py-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.pdlg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.pdlg-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0;
+}
+
+.pdlg-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #E6E8F0;
+  background: #fff;
+  color: #151D32;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pdlg-close:hover { background: #F6F7FC; }
+
+.pdlg-list { margin: 0; }
+
+.pdlg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #EEF0F5;
+}
+
+.pdlg-row dt {
+  font-size: 13px;
+  color: #8A8FA0;
+}
+
+.pdlg-row dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #151D32;
+}
+
+.pdlg-note {
+  font-size: 12px;
+  color: #8A8FA0;
+  margin: 14px 0 0;
+}
+
+.pdlg-retry {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  text-decoration: none;
+}
+
+body.dialog-open {
+  overflow: hidden;
+}
+
+/* =====================================================
+   الجوال
+   ===================================================== */
+@media (max-width: 760px) {
+  .py-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .py-title {
+    font-size: 26px;
+    line-height: 40px;
+  }
+
+  .py-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
