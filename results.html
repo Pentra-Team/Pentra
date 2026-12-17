@@ -139,6 +139,41 @@
 
   </div>   <!-- نهاية main -->
 
+  <!-- ========== نافذة تفاصيل النتيجة ========== -->
+  <dialog class="rs-dialog" id="resultDialog" aria-labelledby="rdTitle">
+    <div class="rd-head">
+      <h2 class="rd-title" id="rdTitle">تفاصيل النتيجة</h2>
+      <button type="button" class="rd-close" id="rdClose" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <dl class="rd-list">
+      <div class="rd-row">
+        <dt>الدورة</dt>
+        <dd id="rdCourse"></dd>
+      </div>
+      <div class="rd-row">
+        <dt>النتيجة النهائية</dt>
+        <dd id="rdScore" dir="ltr"></dd>
+      </div>
+      <div class="rd-row">
+        <dt>حد النجاح</dt>
+        <dd id="rdPass" dir="ltr"></dd>
+      </div>
+      <div class="rd-row">
+        <dt>اعتماد المدرب</dt>
+        <dd><span class="rs-badge approved">معتمدة</span></dd>
+      </div>
+      <div class="rd-row">
+        <dt>أهلية الشهادة</dt>
+        <dd><span class="rs-badge approved" id="rdEligible">مؤهلة</span></dd>
+      </div>
+    </dl>
+
+    <p class="rd-note">أي تعديل لاحق على النتيجة المعتمدة يتطلب سبباً وسجلاً تدقيقياً.</p>
+  </dialog>
+
   <script src="js/sidebar.js"></script>
   <script src="js/results.js"></script>
 </body>

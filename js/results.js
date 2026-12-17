@@ -32,7 +32,7 @@ const RESULTS = [
     image: 'images/course-figma.jpeg',
     status: 'passed',
     score: 88,
-    link: 'certificate.html',
+    passMark: 60,
   },
   {
     course: 'أساسيات UI/UX Design',
@@ -47,36 +47,71 @@ const ARROW_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 // =====================================================
 //  رسم الكروت
 // =====================================================
-document.getElementById('resultsList').innerHTML = RESULTS.map((r) => {
+const list = document.getElementById('resultsList');
+
+list.innerHTML = RESULTS.map((r, i) => {
   const passed = r.status === 'passed';
   const meta = passed ? `${r.trainer} · ${r.date}` : r.trainer;
 
   const inner = `
-    <div class="rs-info">
+    <span class="rs-info">
       <img class="rs-thumb" src="${r.image}" alt="">
-      <div class="rs-text">
+      <span class="rs-text">
         <span class="rs-pill ${passed ? 'passed' : 'learning'}">${passed ? 'ناجحة' : 'قيد التعلم'}</span>
-        <h3 class="rs-course">${r.course}</h3>
+        <span class="rs-course">${r.course}</span>
         <span class="rs-meta">${meta}</span>
-      </div>
-    </div>
+      </span>
+    </span>
 
-    <div class="rs-side">
-      <div class="rs-stat">
+    <span class="rs-side">
+      <span class="rs-stat">
         <span class="rs-stat-label">النتيجة النهائية</span>
         <strong class="rs-stat-value" ${passed ? 'dir="ltr"' : ''}>${passed ? `${r.score}/100` : 'غير متاحة'}</strong>
-      </div>
+      </span>
 
-      <div class="rs-stat">
+      <span class="rs-stat">
         <span class="rs-stat-label">اعتماد المدرب</span>
         <span class="rs-badge ${passed ? 'approved' : 'waiting'}">${passed ? 'معتمدة' : 'لم تُعتمد بعد'}</span>
-      </div>
+      </span>
 
       ${passed ? `<span class="rs-arrow">${ARROW_SVG}</span>` : ''}
-    </div>`;
+    </span>`;
 
-  // الناجحة: الكرت كله رابط للشهادة. قيد التعلم: كرت عادي
+  // الناجحة: زر بيفتح تفاصيل النتيجة. قيد التعلم: كرت عادي
   return passed
-    ? `<a href="${r.link}" class="card rs-row" aria-label="${r.course}: عرض الشهادة">${inner}</a>`
+    ? `<button type="button" class="card rs-row clickable" data-i="${i}" aria-haspopup="dialog" aria-label="${r.course}: تفاصيل النتيجة">${inner}</button>`
     : `<article class="card rs-row pending">${inner}</article>`;
 }).join('');
+
+// =====================================================
+//  نافذة تفاصيل النتيجة
+// =====================================================
+const dialog = document.getElementById('resultDialog');
+let lastRow = null;
+
+list.addEventListener('click', (e) => {
+  const row = e.target.closest('.rs-row.clickable');
+  if (!row) return;
+
+  const r = RESULTS[Number(row.dataset.i)];
+  document.getElementById('rdCourse').textContent = r.course;
+  document.getElementById('rdScore').textContent = `${r.score}/100`;
+  document.getElementById('rdPass').textContent = `${r.passMark}/100`;
+  document.getElementById('rdEligible').textContent = r.score >= r.passMark ? 'مؤهلة' : 'غير مؤهلة';
+
+  lastRow = row;
+  dialog.showModal();
+  document.body.classList.add('dialog-open');
+});
+
+document.getElementById('rdClose').addEventListener('click', () => dialog.close());
+
+// الضغط برّا النافذة بيسكرها
+dialog.addEventListener('click', (e) => {
+  if (e.target === dialog) dialog.close();
+});
+
+dialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  if (lastRow) lastRow.focus();
+});
