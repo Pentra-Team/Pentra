@@ -43,7 +43,7 @@ const DONE_COURSES = [
     category: 'التصميم وتجربة المستخدم',
     mode: 'مختلط',
     trainer: 'أحمد كمال',
-    image: 'images/course-figma.jpg',
+    image: 'images/course-figma.jpeg',
     done: 11,
     total: 11,
     finishedAt: '2 ديسمبر 2026',
