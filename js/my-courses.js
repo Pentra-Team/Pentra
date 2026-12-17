@@ -44,7 +44,7 @@ const DONE_COURSES = [
     image: 'images/course-figma.jpeg',
     score: 88,
     certificateLink: 'certificate.html?id=figma',
-    reviewLink: '#',          // لما تجهز صفحة تقييماتي بنحط رابطها هون
+        reviewLink: 'reviews.html?add=figma',
   },
 ];
 
