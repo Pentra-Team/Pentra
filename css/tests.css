@@ -1,0 +1,188 @@
+/* =====================================================
+   صفحة الاختبارات
+   ===================================================== */
+
+.main,
+.main button,
+.main a {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ===== العنوان ===== */
+.ts-head {
+  margin: 8px 0 24px;
+}
+
+.ts-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.ts-title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -0.7px;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.ts-sub {
+  font-size: 14px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+/* ===== الكروت ===== */
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.ts-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  min-width: 0;
+  min-height: 206px;
+  border: 1px solid transparent;
+}
+
+.ts-card.done {
+  border-color: #E3E7FB;
+  box-shadow: 0 8px 24px rgba(88, 101, 242, 0.08);
+}
+
+.ts-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ts-icon {
+  color: #5865F2;
+  display: grid;
+  place-items: center;
+}
+
+.ts-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #F0F1F5;
+  color: #6B7287;
+}
+.ts-pill.done {
+  background: #E7F8EF;
+  color: #16A34A;
+}
+
+.ts-category {
+  font-size: 11px;
+  font-weight: 500;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.ts-card-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.ts-meta {
+  font-size: 11px;
+  color: #8A8FA0;
+  margin: 0 0 14px;
+}
+
+/* النتيجة والمستوى */
+.ts-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ts-stat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F6F7FC;
+}
+
+.ts-stat span {
+  display: block;
+  font-size: 10px;
+  color: #8A8FA0;
+  margin-bottom: 4px;
+}
+
+.ts-stat strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #151D32;
+}
+
+/* الأزرار */
+.ts-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ts-outline-btn {
+  padding: 10px 18px;
+  border: 1px solid #C9D0FB;
+  border-radius: 10px;
+  background: #fff;
+  color: #5865F2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.ts-outline-btn:hover { background: #EEF0FF; }
+
+.ts-start {
+  text-decoration: none;
+}
+
+/* لما ما في نتيجة، الزر بيطلع تحت الوصف على طول زي التصميم */
+.ts-card.todo .ts-actions {
+  margin-top: 0;
+  justify-content: flex-start;
+}
+
+/* =====================================================
+   الجوال
+   ===================================================== */
+@media (max-width: 900px) {
+  .ts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ts-title {
+    font-size: 26px;
+    line-height: 40px;
+  }
+
+  .ts-card { min-height: 0; }
+
+  .ts-actions a {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+}
