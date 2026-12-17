@@ -1,0 +1,408 @@
+/* =====================================================
+   صفحة الملف الشخصي
+   ===================================================== */
+
+.main,
+.main button,
+.main a,
+.main input,
+.pf-dialog,
+.pf-dialog button,
+.pf-dialog input,
+.pf-dialog textarea {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ===== العنوان ===== */
+.pf-head {
+  margin: 8px 0 24px;
+}
+
+.pf-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.pf-title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -0.7px;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.pf-sub {
+  font-size: 14px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+/* ===== كرت الحساب ===== */
+.pf-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+}
+
+.pf-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pf-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #5865F2, #12B5E8);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pf-name {
+  display: block;
+  font-size: 15px;
+  color: #151D32;
+}
+
+.pf-email {
+  display: block;
+  font-size: 12px;
+  color: #8A8FA0;
+  margin: 2px 0 6px;
+  text-align: right;
+}
+
+.pf-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #E7F8EF;
+  color: #16A34A;
+}
+
+.pf-outline-btn {
+  padding: 9px 16px;
+  border: 1px solid #C9D0FB;
+  border-radius: 10px;
+  background: #fff;
+  color: #5865F2;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.pf-outline-btn:hover { background: #EEF0FF; }
+
+#photoInput:focus-visible + label,
+.pf-account:has(#photoInput:focus-visible) .pf-outline-btn {
+  outline: 2px solid #5865F2;
+  outline-offset: 2px;
+}
+
+/* ===== عمودين ===== */
+.pf-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+/* المعلومات الشخصية */
+.pf-info {
+  padding: 20px;
+}
+
+.pf-sec-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0 0 16px;
+}
+
+.pf-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.pf-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #151D32;
+}
+
+.pf-field input,
+.pf-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #E6E8F0;
+  border-radius: 10px;
+  background: #F6F7FC;
+  font-size: 12px;
+  color: #151D32;
+}
+
+.pf-field input[dir="ltr"] {
+  text-align: right;
+}
+
+.pf-field input:focus,
+.pf-field textarea:focus {
+  outline: none;
+  border-color: #5865F2;
+  background: #fff;
+  box-shadow: 0 0 0 3px #EEF0FF;
+}
+
+.pf-msg {
+  min-height: 18px;
+  font-size: 12px;
+  margin: 10px 0 0;
+  color: #16A34A;
+}
+.pf-msg.error { color: #DC2626; }
+
+.pf-save-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* إعدادات الحساب */
+.pf-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-setting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  text-align: inherit;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pf-setting:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(88, 101, 242, 0.12);
+}
+.pf-setting:focus-visible {
+  outline: 2px solid #5865F2;
+  outline-offset: 2px;
+}
+
+.pf-set-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #EEF0FF;
+  color: #5865F2;
+}
+
+.pf-set-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-set-text strong {
+  display: block;
+  font-size: 13px;
+  color: #151D32;
+  margin-bottom: 2px;
+}
+
+.pf-set-text span {
+  font-size: 10px;
+  color: #8A8FA0;
+}
+
+.pf-set-link {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #5865F2;
+  white-space: nowrap;
+}
+
+.pf-setting.danger .pf-set-icon {
+  background: #FDECEC;
+  color: #DC2626;
+}
+.pf-setting.danger .pf-set-link { color: #DC2626; }
+
+/* ===== النوافذ ===== */
+.pf-dialog {
+  width: min(420px, calc(100% - 32px));
+  border: none;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 24px 60px rgba(20, 30, 80, 0.18);
+}
+.pf-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.pfd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pfd-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0;
+}
+
+.pfd-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #E6E8F0;
+  background: #fff;
+  color: #151D32;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pfd-close:hover { background: #F6F7FC; }
+
+.pfd-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8A8FA0;
+  margin: 0 0 14px;
+}
+
+.pf-dialog .pf-field { margin-bottom: 12px; }
+
+.pfd-error {
+  min-height: 18px;
+  font-size: 12px;
+  color: #DC2626;
+  margin: 0 0 10px;
+}
+
+.pfd-actions {
+  display: flex;
+  gap: 10px;
+}
+.pfd-actions button {
+  flex: 1;
+  justify-content: center;
+}
+
+.pfd-danger {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #DC2626;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pfd-danger:hover { background: #B91C1C; }
+
+.pfd-done {
+  text-align: center;
+}
+.pfd-done-icon {
+  width: 56px;
+  height: 56px;
+  margin: 6px auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #E7F8EF;
+  color: #16A34A;
+}
+.pfd-done .btn-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+body.dialog-open {
+  overflow: hidden;
+}
+
+/* =====================================================
+   الجوال
+   ===================================================== */
+@media (max-width: 960px) {
+  .pf-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .pf-title {
+    font-size: 26px;
+    line-height: 40px;
+  }
+
+  .pf-account {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pf-account .pf-outline-btn {
+    text-align: center;
+  }
+
+  .pf-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-setting {
+    flex-wrap: wrap;
+  }
+
+  .pf-set-link {
+    width: 100%;
+    margin-right: 48px;
+  }
+}
