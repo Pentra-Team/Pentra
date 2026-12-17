@@ -1,0 +1,234 @@
+/* =====================================================
+   صفحة شهاداتي
+   ===================================================== */
+
+.main,
+.main button,
+.main a {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ===== العنوان ===== */
+.mcr-head {
+  margin: 8px 0 24px;
+}
+
+.mcr-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.mcr-title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -0.7px;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.mcr-sub {
+  font-size: 14px;
+  color: #8A8FA0;
+  margin: 0;
+}
+
+/* ===== كرت الشهادة ===== */
+.mcr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.mcr-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 28px;
+  align-items: center;
+  padding: 14px;
+}
+
+/* المعلومات (يمين) */
+.mcr-info {
+  padding: 18px 16px;
+  min-width: 0;
+}
+
+.mcr-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E7F8EF;
+  color: #16A34A;
+  margin-bottom: 10px;
+}
+
+.mcr-course {
+  font-size: 22px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0 0 6px;
+}
+
+.mcr-trainer {
+  font-size: 13px;
+  color: #8A8FA0;
+  margin: 0 0 20px;
+}
+
+.mcr-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mcr-stat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F6F7FC;
+  min-width: 0;
+}
+
+.mcr-stat span {
+  display: block;
+  font-size: 10px;
+  color: #8A8FA0;
+  margin-bottom: 4px;
+}
+
+.mcr-stat strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: #151D32;
+}
+
+.mcr-btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  text-decoration: none;
+}
+
+/* المعاينة المصغّرة (يسار) */
+.mcr-preview {
+  border: 6px solid #C9D0FB;
+  background: linear-gradient(180deg, #F7F8FF 0%, #F2F5FF 100%);
+  padding: 24px 16px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.mcr-pv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.mcr-pv-brand img { width: 18px; height: auto; }
+.mcr-pv-brand span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #5865F2;
+}
+
+.mcr-pv-award {
+  color: #5865F2;
+  margin-bottom: 4px;
+}
+
+.mcr-pv-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #151D32;
+  margin-bottom: 14px;
+}
+
+.mcr-pv-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: #5865F2;
+  margin-bottom: 12px;
+}
+
+.mcr-pv-course {
+  font-size: 13px;
+  color: #8A8FA0;
+}
+
+/* ===== شروط الإصدار ===== */
+.mcr-rules {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding: 20px 24px;
+  margin-bottom: 40px;
+}
+
+.mcr-rules-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #151D32;
+  margin: 0;
+}
+
+.mcr-rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.mcr-rules-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #151D32;
+}
+.mcr-rules-list svg {
+  color: #16A34A;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   الجوال
+   ===================================================== */
+@media (max-width: 900px) {
+  .mcr-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mcr-title {
+    font-size: 26px;
+    line-height: 40px;
+  }
+
+  .mcr-rules {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mcr-rules-list {
+    flex-direction: column;
+  }
+}

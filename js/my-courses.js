@@ -43,7 +43,7 @@ const DONE_COURSES = [
     trainer: 'أحمد كمال',
     image: 'images/course-figma.jpeg',
     score: 88,
-    certificateLink: 'certificate.html',
+    certificateLink: 'certificate.html?id=figma',
     reviewLink: '#',          // لما تجهز صفحة تقييماتي بنحط رابطها هون
   },
 ];
