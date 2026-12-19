@@ -34,7 +34,7 @@ const TESTS = [
     title: 'اختبار تحديد المستوى',
     icon: 'file',
     done: true,
-    date: '18 يونيو 2025',
+    date: '11 ديسمبر 2026',
     attempts: 'محاولة واحدة',
     score: 82,
     level: 'متوسط متقدم',
