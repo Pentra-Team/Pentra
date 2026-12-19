@@ -1099,9 +1099,13 @@ a { text-decoration: none; color: inherit; }
 [hidden] { display: none !important; }
 
 /* =====================================================
-   صور الدورات: تنعرض كاملة بدون قص
+   صور الدورات: نسبة ثابتة 16:10 على كل الشاشات
+   العرض بيتغير حسب الشاشة، والطول بيمشي معه بنفس النسبة
    ===================================================== */
 img[src*="images/course-"] {
+  aspect-ratio: 16 / 10;
+  height: auto !important;
   object-fit: cover !important;
-  object-position: right center;
+  object-position: center;
+  align-self: center;
 }
