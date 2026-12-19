@@ -1109,3 +1109,13 @@ img[src*="images/course-"] {
   object-position: center;
   align-self: center;
 }
+
+/* =====================================================
+   النوافذ المنبثقة: دايماً بنص الشاشة
+   (لأنه * { margin: 0 } كان ماسح التوسيط الأصلي)
+   ===================================================== */
+dialog {
+  margin: auto;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
