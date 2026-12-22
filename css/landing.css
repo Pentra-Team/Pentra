@@ -2254,3 +2254,179 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 
 
+/* =====================================================
+   Footer الجديد: لوجو مضيء + كرت زجاجي
+   ===================================================== */
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 20px 22px;
+  background:
+    radial-gradient(600px 300px at 10% 30%, rgba(88, 101, 242, 0.28), transparent 70%),
+    radial-gradient(700px 320px at 95% 100%, rgba(123, 108, 246, 0.35), transparent 70%),
+    #060B2E;
+  color: #fff;
+}
+
+.footer-inner {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* اللوجو الكبير: نصّه تحت الكرت عشان يبين مغبّش من ورا الزجاج */
+.ft-hero-logo {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: 0 auto -80px;
+  filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.55))
+          drop-shadow(0 0 60px rgba(88, 101, 242, 0.45));
+  pointer-events: none;
+}
+
+/* الكرت الزجاجي */
+.footer-card {
+  position: relative;
+  z-index: 1;
+  padding: 40px 36px 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.footer-card .footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* البراند: كلام بس بدون اللوجو الصغير */
+.ft-logo-img { display: none; }
+
+.ft-logo {
+  text-decoration: none;
+  color: #fff;
+}
+
+.ft-logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ft-en {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.ft-ar {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.ft-desc {
+  font-size: 12px;
+  line-height: 2;
+  color: #C7D2FE;
+  margin: 18px 0 0;
+}
+
+/* الأعمدة */
+.ft-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ft-title {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #5865F2;
+}
+
+.ft-link {
+  font-size: 13px;
+  color: #E0E7FF;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.ft-link:hover { color: #22D3EE; }
+
+.ft-note {
+  font-size: 11px;
+  color: #8A93C0;
+  margin: 12px 0 0;
+}
+
+/* السطر اللي تحت */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 120px 0;
+}
+
+.to-top,
+.copyright {
+  font-size: 11px;
+  color: #A5B4FC;
+  text-decoration: none;
+}
+
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.to-top:hover { color: #22D3EE; }
+
+/* ===== الفوتر على الشاشات الصغيرة ===== */
+@media (max-width: 860px) {
+  .footer-card .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ft-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    padding: 18px 8px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .ft-hero-logo {
+    width: 90px;
+    margin-bottom: -60px;
+  }
+
+  .footer-card {
+    padding: 34px 20px 24px;
+  }
+
+  .footer-card .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
