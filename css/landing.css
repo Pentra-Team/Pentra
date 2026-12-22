@@ -2262,11 +2262,17 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    Footer الجديد: صورة اللوجو المضيء خلفية + كرت زجاجي
    ===================================================== */
 .footer {
+  --logo-y: 140px;   /* وين بدنا نص اللوجو = نفس مكان حافة الكرت */
   position: relative;
   overflow: hidden;
   min-height: 488px;
-  padding: 140px 20px 22px;
-  background: #060B2E url("../images/TheIlluminatedLogo.png") center top / cover no-repeat;
+  padding: var(--logo-y) 20px 22px;
+  background-color: #000631;
+  background-image: url("../images/TheIlluminatedLogo.png");
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  /* نص اللوجو بالصورة = 35% من عرضها، فبنرفعها بهالمقدار */
+  background-position: center calc(var(--logo-y) - 35vw);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: #fff;
 }
@@ -2405,7 +2411,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 @media (max-width: 520px) {
   .footer {
-    padding-top: 110px;
+     --logo-y: 110px;
   }
 
   .footer-card {
