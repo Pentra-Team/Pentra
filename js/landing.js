@@ -74,8 +74,8 @@ if ('IntersectionObserver' in window) {
 const STEPS = [
   { label: 'أنشئ حسابك',            desc: 'سجّل بياناتك الأساسية وفعّل حسابك بخطوات بسيطة.' },
   { label: 'اكتشف التخصص والدورة',  desc: 'تصفّح التخصصات واختر الدورة الأنسب لاهتمامك.' },
-  { label: 'سجّل وأكمل الدفع',      desc: 'أكّد تسجيلك في الدورة وأتمم الدفع بأمان.' },
   { label: 'اختبر مستواك',          desc: 'أكمل اختبار التخصص الإلزامي قبل المحتوى.' },
+  { label: 'سجّل وأكمل الدفع',      desc: 'أكّد تسجيلك في الدورة وأتمم الدفع بأمان.' },
   { label: 'ابدأ التعلم',           desc: 'ابدأ دروسك وفق المسار المناسب لمستواك.' },
   { label: 'تابع تقدمك',            desc: 'راقب إنجازك وتقدمك في كل وحدة بسهولة.' },
   { label: 'احصل على شهادتك',       desc: 'أنهِ المسار واحصل على شهادة توثّق إنجازك.' },
@@ -89,7 +89,7 @@ const sbDesc = document.getElementById('sbDesc');
 const prevStep = document.getElementById('prevStep');
 const nextStep = document.getElementById('nextStep');
 
-let currentStep = 4;   // الخطوة الافتراضية زي التصميم
+let currentStep = 3;   // الخطوة الافتراضية زي التصميم (اختبر مستواك)
 
 const pad = (n) => String(n).padStart(2, '0');
 const CYAN = [34, 211, 238];
