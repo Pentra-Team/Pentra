@@ -33,7 +33,7 @@ const MODES = {
 const COURSES = [
   {
     title: 'أساسيات UI/UX Design',
-    image: 'images/course-uiux.jpeg',
+    image: 'images/course-uiux.jpg',
     mode: 'recorded',
     coach: 'سارة النجار',
     avatar: 'images/SaraAlkhatib.jpg',
@@ -41,7 +41,7 @@ const COURSES = [
   },
   {
     title: 'Advanced Figma',
-    image: 'images/course-figma.jpeg',
+    image: 'images/course-figma.jpg',
     mode: 'hybrid',
     coach: 'أحمد كمال',
     avatar: 'images/AhmadAlkilany.jpg',
@@ -49,7 +49,7 @@ const COURSES = [
   },
   {
     title: 'UX Research Fundamentals',
-    image: 'images/course-ux-research.jpeg',
+    image: 'images/course-ux-research.jpg',
     mode: 'live',
     coach: 'لينة أبو حمد',
     avatar: 'images/LayanHadad.jpg',
@@ -57,7 +57,7 @@ const COURSES = [
   },
   {
     title: 'تصميم المنتجات الرقمية',
-    image: 'images/course-ui-principles.jpeg',
+    image: 'images/course-product.jpg',
     mode: 'onsite',
     coach: 'محمد خالد',
         avatar: 'images/MohammadKhaled.jpg',

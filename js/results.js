@@ -29,7 +29,7 @@ const RESULTS = [
     course: 'Advanced Figma',
     trainer: 'المدرب: أحمد كمال',
     date: '2 ديسمبر 2026',
-    image: 'images/course-figma.jpeg',
+    image: 'images/course-figma.jpg',
     status: 'passed',
     score: 88,
     passMark: 60,
@@ -37,7 +37,7 @@ const RESULTS = [
   {
     course: 'أساسيات UI/UX Design',
     trainer: 'المدربة: سارة النجار',
-    image: 'images/course-uiux.jpeg',
+    image: 'images/course-uiux.jpg',
     status: 'learning',
   },
 ];

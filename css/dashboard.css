@@ -624,14 +624,14 @@ a { text-decoration: none; color: inherit; }
   margin-bottom: 0;
 }
 
+/* الصورة بنسبة 4:3، فبنعطيها عرض وطولها بيمشي معه */
 .course-media {
-  width: 260px;
+  width: 300px;
   flex-shrink: 0;
+  align-self: center;
 }
 .course-media img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
 }
 
@@ -1031,11 +1031,11 @@ a { text-decoration: none; color: inherit; }
   /* التخصصات والإشعارات تحت بعض */
   .two-cols { grid-template-columns: 1fr; gap: 0; }
 
-  /* كارد الدورة: الصورة فوق */
+  /* كارد الدورة: الصورة فوق بعرض الكارد كله */
   .course-card { flex-direction: column; }
   .course-media {
     width: 100%;
-    height: 180px;
+    align-self: stretch;
   }
 
   /* بانر المسار */
@@ -1099,15 +1099,34 @@ a { text-decoration: none; color: inherit; }
 [hidden] { display: none !important; }
 
 /* =====================================================
-   صور الدورات: نسبة ثابتة 16:10 على كل الشاشات
-   العرض بيتغير حسب الشاشة، والطول بيمشي معه بنفس النسبة
+   صور الدورات والفيديو: نسب ثابتة على كل الشاشات
+   كفرات الدورات 2400×1800 = 4:3
+   غلاف الفيديو 2400×1350 = 16:9
    ===================================================== */
 img[src*="images/course-"] {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
+  width: 100%;
   height: auto !important;
+  max-height: none !important;
   object-fit: cover !important;
   object-position: center;
   align-self: center;
+}
+
+img[src*="images/lesson-"] {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center;
+}
+
+/* الصندوق اللي حوالين الصورة: طوله بيمشي مع الصورة بدل ما يقصّها */
+*:has(> img[src*="images/course-"]),
+*:has(> img[src*="images/lesson-"]) {
+  height: auto !important;
+  max-height: none !important;
 }
 
 /* =====================================================

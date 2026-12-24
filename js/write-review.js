@@ -28,7 +28,7 @@ const COURSES = {
   figma: {
     course: 'Advanced Figma',
     trainer: 'المدرب: أحمد كمال',
-    image: 'images/course-figma.jpeg',
+    image: 'images/course-figma.jpg',
   },
 };
 

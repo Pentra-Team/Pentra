@@ -30,7 +30,7 @@ let ELIGIBLE = [
     id: 'figma',
     course: 'Advanced Figma',
     trainer: 'أحمد كمال',
-    image: 'images/course-figma.jpeg',
+    image: 'images/course-figma.jpg',
   },
 ];
 

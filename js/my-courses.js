@@ -29,7 +29,7 @@ const ACTIVE_COURSES = [
     category: 'التصميم وتجربة المستخدم',
     mode: 'مسجل',
     trainer: 'سارة النجار',
-    image: 'images/course-uiux.jpeg',
+    image: 'images/course-uiux.jpg',
     done: 5,
     total: 11,
     lastActivity: 'منذ ساعتين',
@@ -41,7 +41,7 @@ const DONE_COURSES = [
   {
     title: 'Advanced Figma',
     trainer: 'أحمد كمال',
-    image: 'images/course-figma.jpeg',
+    image: 'images/course-figma.jpg',
     score: 88,
     certificateLink: 'certificate.html?id=figma',
     reviewLink: 'write-review.html?id=figma',

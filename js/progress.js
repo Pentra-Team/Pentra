@@ -28,7 +28,7 @@ const COURSES = [
   {
     title: 'أساسيات UI/UX Design',
     trainer: 'سارة النجار',
-    image: 'images/course-uiux.jpeg',
+    image: 'images/course-uiux.jpg',
     done: 5,
     total: 11,
     link: 'lesson.html',
@@ -36,7 +36,7 @@ const COURSES = [
   {
     title: 'مبادئ التسويق الرقمي',
     trainer: 'رائد أحمد',
-        image: 'images/course-ui-principles.jpeg',
+        image: 'images/course-product.jpg',
     done: 12,
     total: 12,
     link: 'certificate.html',
