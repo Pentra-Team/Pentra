@@ -8,7 +8,8 @@ const submitBtn = document.getElementById('fpBtn');
 const requestStep = document.getElementById('requestStep');
 const sentStep = document.getElementById('sentStep');
 const sentEmail = document.getElementById('sentEmail');
-const resendBtn = document.getElementById('resendBtn');
+const demoLink = document.getElementById('demoLink');
+const editEmailBtn = document.getElementById('editEmailBtn');
 
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
@@ -17,6 +18,11 @@ function showAlert() {
   alertBox.style.animation = 'none';
   void alertBox.offsetWidth;
   alertBox.style.animation = '';
+}
+
+function resetButton() {
+  submitBtn.disabled = false;
+  submitBtn.querySelector('span').textContent = 'طلب رابط الاستعادة';
 }
 
 // شيل الخطأ أول ما يكتب
@@ -38,40 +44,24 @@ form.addEventListener('submit', (e) => {
   }
 
   // هون بنبعت الطلب للباك اند لما يجهز
-  // (الرسالة بعده ما بتكشف إذا البريد مسجل أو لا، للأمان)
   submitBtn.disabled = true;
   submitBtn.querySelector('span').textContent = 'جارٍ الإرسال...';
 
   setTimeout(() => {
     sentEmail.textContent = email;
+    // الرابط التجريبي بياخد البريد معه لصفحة إعادة التعيين
+    demoLink.href = `reset-password.html?email=${encodeURIComponent(email)}`;
+
     requestStep.hidden = true;
     sentStep.hidden = false;
-    startResendTimer();
+    resetButton();
   }, 700);
 });
 
-// ---------- إعادة الإرسال (بعد 60 ثانية) ----------
-let timer = null;
-
-function startResendTimer() {
-  let seconds = 60;
-  resendBtn.disabled = true;
-  resendBtn.textContent = `إعادة الإرسال بعد ${seconds} ث`;
-
-  clearInterval(timer);
-  timer = setInterval(() => {
-    seconds -= 1;
-    if (seconds <= 0) {
-      clearInterval(timer);
-      resendBtn.disabled = false;
-      resendBtn.textContent = 'إعادة الإرسال';
-      return;
-    }
-    resendBtn.textContent = `إعادة الإرسال بعد ${seconds} ث`;
-  }, 1000);
-}
-
-resendBtn.addEventListener('click', () => {
-  // هون بنعيد إرسال الطلب للباك اند
-  startResendTimer();
+// ---------- تعديل البريد ----------
+editEmailBtn.addEventListener('click', () => {
+  sentStep.hidden = true;
+  requestStep.hidden = false;
+  emailInput.focus();
+  emailInput.select();
 });
