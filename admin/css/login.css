@@ -346,3 +346,30 @@ img { display: block; max-width: 100%; }
   .al-title { font-size: 25px; }
   .al-field input { font-size: 16px; }   /* الآيفون ما يعمل زوم */
 }
+
+/* ===== صندوق الخطأ ===== */
+.al-alert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  margin: 2px 0 14px;
+  border-radius: 10px;
+  background: #FDECEE;
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 700;
+  animation: alShake .35s ease;
+}
+.al-alert svg { flex-shrink: 0; }
+
+@keyframes alShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-4px); }
+  75%      { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-alert { animation: none; }
+}

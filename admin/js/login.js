@@ -5,7 +5,8 @@ const form = document.getElementById('adminLoginForm');
 const emailInput = document.getElementById('adminEmail');
 const passInput = document.getElementById('adminPassword');
 const toggleBtn = document.getElementById('togglePass');
-const statusEl = document.getElementById('loginStatus');
+const alertBox = document.getElementById('loginAlert');
+const alertText = document.getElementById('loginAlertText');
 const loginBtn = document.getElementById('loginBtn');
 
 // ---------- إظهار / إخفاء كلمة المرور ----------
@@ -16,38 +17,54 @@ toggleBtn.addEventListener('click', () => {
   toggleBtn.setAttribute('aria-pressed', String(show));
 });
 
-// ---------- الفحص ----------
-const checks = {
-  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-  password: (v) => v.length >= 6,
-};
-
-function setInvalid(name, invalid) {
-  form.querySelector(`[data-field="${name}"]`).classList.toggle('invalid', invalid);
+// ---------- صندوق الخطأ ----------
+function showAlert(message) {
+  alertText.textContent = message;
+  alertBox.hidden = false;
+  // نعيد حركة الهز كل مرة
+  alertBox.style.animation = 'none';
+  void alertBox.offsetWidth;
+  alertBox.style.animation = '';
 }
 
-// شيل علامة الخطأ أول ما يكتب
+function hideAlert() {
+  alertBox.hidden = true;
+}
+
+// ---------- الفحص ----------
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+const passOk = (v) => v.length >= 6;
+
+function setInvalid(input, invalid) {
+  input.closest('.al-field').classList.toggle('invalid', invalid);
+}
+
+// شيل الخطأ أول ما يكتب
 [emailInput, passInput].forEach((input) => {
   input.addEventListener('input', () => {
-    input.closest('.al-field').classList.remove('invalid');
-    statusEl.textContent = '';
+    setInvalid(input, false);
+    hideAlert();
   });
 });
 
 // ---------- الإرسال ----------
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  statusEl.textContent = '';
+  hideAlert();
 
-  const emailOk = checks.email(emailInput.value);
-  const passOk = checks.password(passInput.value);
-  setInvalid('email', !emailOk);
-  setInvalid('password', !passOk);
+  const okEmail = emailOk(emailInput.value);
+  const okPass = passOk(passInput.value);
+  setInvalid(emailInput, !okEmail);
+  setInvalid(passInput, !okPass);
 
-  if (!emailOk) { emailInput.focus(); return; }
-  if (!passOk) { passInput.focus(); return; }
+  if (!okEmail || !okPass) {
+    showAlert('تحقق من البريد الإلكتروني وكلمة المرور');
+    (okEmail ? passInput : emailInput).focus();
+    return;
+  }
 
   // هون بنبعت البيانات للباك اند لما يجهز، وبنتأكد إنه الحساب أدمن
+  // ولو الباك اند رجّع خطأ، بنستدعي: showAlert('تحقق من البريد الإلكتروني وكلمة المرور');
   loginBtn.disabled = true;
   loginBtn.querySelector('span').textContent = 'جارٍ تسجيل الدخول...';
 
