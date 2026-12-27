@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>تأكيد البريد الإلكتروني | PENTRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/forgot-password.css">
+
+</head>
+
+<body>
+
+  <main class="page">
+
+    <section class="login-card">
+
+      <!-- زر الرجوع -->
+
+      <a href="login.html" class="back-link">
+
+        <svg width="14" height="14" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+
+          <path d="M9 6l6 6-6 6"/>
+
+        </svg>
+
+        <span>الرجوع لصفحة تسجيل الدخول</span>
+
+      </a>
+
+
+      <!-- مرحلة التحقق من البريد الإلكتروني -->
+
+      <div class="step active" data-step="2">
+
+        <img class="logo" src="images/PentraLogo.png" alt="شعار بنترا">
+
+        <h1 class="title">تأكيد البريد الإلكتروني</h1>
+
+        <p class="subtitle" id="codeSubtitle">
+          أدخل رمز التحقق المرسل إلى بريدك الإلكتروني لتفعيل حسابك.
+        </p>
+
+        <form class="login-form" id="codeForm" novalidate>
+
+          <label class="field-label" for="code">
+            رمز التحقق
+          </label>
+
+          <div class="input-wrap input-wrap-tight">
+
+            <input
+              class="input input-end"
+              type="text"
+              id="code"
+              placeholder="أدخل رمز التحقق"
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="one-time-code"
+            >
+
+            <svg class="icon icon-end" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="#D0D2D6"
+              stroke-width="1.5" stroke-linejoin="round"
+              stroke-linecap="round">
+
+              <rect x="3" y="7" width="18" height="12" rx="2"/>
+
+              <path d="M3 7l9 7 9-7"/>
+              <path d="M3 19l6-6"/>
+              <path d="M21 19l-6-6"/>
+
+            </svg>
+
+          </div>
+
+
+          <!-- إعادة إرسال رمز التحقق -->
+
+          <p class="resend" id="resendRow">
+
+            <span>لم تستلم رمزاً؟</span>
+
+            <button type="button" class="resend-btn" id="resendBtn">
+              إعادة إرسال
+            </button>
+
+          </p>
+
+          <p class="field-error lock-msg" id="lockMsg"
+            aria-live="polite"></p>
+
+
+          <!-- زر التأكيد -->
+
+          <button type="submit" class="btn-login" id="codeBtn">
+
+            <span>تأكيد البريد الإلكتروني</span>
+
+            <svg width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="#fff" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M19 12H5"/>
+              <path d="M11 6l-6 6 6 6"/>
+
+            </svg>
+
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- مرحلة نجاح تأكيد البريد الإلكتروني -->
+
+      <div class="step" data-step="4">
+
+        <img class="logo logo-success"
+          src="images/PentraLogo.png" alt="شعار بنترا">
+
+        <h1 class="title">تم تأكيد البريد الإلكتروني</h1>
+
+        <p class="subtitle">
+          تم تفعيل حسابك بنجاح، يمكنك الآن تسجيل الدخول إلى PENTRA.
+        </p>
+
+        <div class="login-form">
+
+          <a href="login.html" class="btn-login">
+
+            <span>الانتقال إلى صفحة تسجيل الدخول</span>
+
+            <svg width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="#fff" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M19 12H5"/>
+              <path d="M11 6l-6 6 6 6"/>
+
+            </svg>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- الجهة اليسار -->
+
+    <section class="hero">
+
+      <h2 class="hero-title">
+
+        <span class="t48">اكتشف مهارتك</span>
+
+        <span>
+          <span class="t48">وابدأ</span>
+          <span class="t64 grad">رحلتك التعليمية</span>
+        </span>
+
+      </h2>
+
+      <p class="hero-text">
+        في بنترا نساعدك على تحديد مستواك , واختيار المسار التعليمي الأنسب لك لتحقق أهدافك بثقة .
+      </p>
+
+      <div class="stage">
+
+        <img class="hero-img" id="heroImg"
+          src="images/3D-Lock.png" alt="التحقق من البريد الإلكتروني">
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/verify-email.js"></script>
+
+</body>
+
+</html>
