@@ -466,12 +466,7 @@
 
   // الوظائف المؤجلة
 
-  document.getElementById('emailBtn')
-    .addEventListener('click', () => {
 
-      alert('سيتم تفعيل تغيير البريد الإلكتروني لاحقاً.');
-
-    });
 
   document.getElementById('closeBtn')
     .addEventListener('click', () => {

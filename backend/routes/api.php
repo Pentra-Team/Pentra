@@ -6,8 +6,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\Auth\EmailChangeController;
 use App\Http\Controllers\ProfileController;
-
 use App\Http\Middleware\PentraSession;
 
 
@@ -17,7 +17,7 @@ Route::post('/register', [RegisterController::class, 'store'])
     ->middleware('throttle:10,1,register');
 
 
-// تأكيد البريد الإلكتروني
+// التحقق من البريد
 
 Route::post('/email/verify', [EmailVerificationController::class, 'verify'])
     ->middleware('throttle:15,1,email-verify');
@@ -67,5 +67,14 @@ Route::middleware(PentraSession::class)->group(function () {
         ->middleware('throttle:5,1,profile-upload');
 
     Route::get('/profile/photo', [ProfileController::class, 'photo']);
+
+
+    // تغيير البريد الإلكتروني
+
+    Route::post('/email/change', [EmailChangeController::class, 'send'])
+        ->middleware('throttle:5,1,email-change');
+
+    Route::post('/email/change/confirm', [EmailChangeController::class, 'confirm'])
+        ->middleware('throttle:10,1,email-change-confirm');
 
 });
