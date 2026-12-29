@@ -340,3 +340,152 @@ document.querySelectorAll('.progress').forEach((bar) => {
   }, 200);
 
 });
+
+// عرض الصورة الشخصية في لوحة التحكم
+
+async function loadDashboardAvatar() {
+
+  try {
+
+    const response = await fetch('/api/profile', {
+
+      method: 'GET',
+
+      credentials: 'same-origin',
+
+      cache: 'no-store',
+
+      headers: {
+        'Accept': 'application/json'
+      }
+
+    });
+
+    if (!response.ok) return;
+
+    const result = await response.json();
+
+    const user = result.user;
+
+    const avatar = document.querySelector('.tb-avatar');
+
+    if (!avatar || !user) return;
+
+    if (user.photo_url) {
+
+      avatar.style.backgroundImage =
+        `url("${user.photo_url}")`;
+
+      avatar.style.backgroundSize = 'cover';
+
+      avatar.style.backgroundPosition = 'center';
+
+      avatar.style.fontSize = '0';
+
+      avatar.textContent = '';
+
+    } else {
+
+      avatar.style.backgroundImage = '';
+
+      avatar.style.fontSize = '';
+
+      avatar.textContent =
+        Array.from(user.full_name.trim())[0] || '';
+
+    }
+
+  } catch (error) {
+
+    console.error('Unable to load profile photo.');
+
+  }
+
+}
+
+loadDashboardAvatar();
+
+window.addEventListener('pageshow', event => {
+
+  if (event.persisted) {
+
+    loadDashboardAvatar();
+
+  }
+
+});
+
+
+// عرض الصورة الشخصية في لوحة التحكم
+
+async function loadDashboardAvatar() {
+
+  try {
+
+    const response = await fetch('/api/profile', {
+
+      method: 'GET',
+
+      credentials: 'same-origin',
+
+      cache: 'no-store',
+
+      headers: {
+        'Accept': 'application/json'
+      }
+
+    });
+
+    if (!response.ok) return;
+
+    const result = await response.json();
+
+    const user = result.user;
+
+    const avatar = document.querySelector('.tb-avatar');
+
+    if (!avatar || !user) return;
+
+    if (user.photo_url) {
+
+      avatar.style.backgroundImage =
+        `url("${user.photo_url}")`;
+
+      avatar.style.backgroundSize = 'cover';
+
+      avatar.style.backgroundPosition = 'center';
+
+      avatar.style.fontSize = '0';
+
+      avatar.textContent = '';
+
+    } else {
+
+      avatar.style.backgroundImage = '';
+
+      avatar.style.fontSize = '';
+
+      avatar.textContent =
+        Array.from(user.full_name.trim())[0] || '';
+
+    }
+
+  } catch (error) {
+
+    console.error('Unable to load profile photo.');
+
+  }
+
+}
+
+loadDashboardAvatar();
+
+window.addEventListener('pageshow', event => {
+
+  if (event.persisted) {
+
+    loadDashboardAvatar();
+
+  }
+
+});

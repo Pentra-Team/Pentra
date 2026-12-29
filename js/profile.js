@@ -1,178 +1,521 @@
-// =====================================================
-//  قائمة المستخدم المنسدلة
-// =====================================================
-const userMenu = document.getElementById('userMenu');
-const userBtn = document.getElementById('userBtn');
+(() => {
 
-function closeUserMenu() {
-  userMenu.classList.remove('open');
-  userBtn.setAttribute('aria-expanded', 'false');
-}
-userBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  const isOpen = userMenu.classList.toggle('open');
-  userBtn.setAttribute('aria-expanded', String(isOpen));
-});
-document.addEventListener('click', (e) => {
-  if (!userMenu.contains(e.target)) closeUserMenu();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeUserMenu();
-});
+  const API_URL = '/api';
 
-// =====================================================
-//  تغيير الصورة (معاينة بس، لحد ما يجهز الباك اند)
-// =====================================================
-const photoInput = document.getElementById('photoInput');
-const avatar = document.getElementById('pfAvatar');
+  const userMenu = document.getElementById('userMenu');
+  const userBtn = document.getElementById('userBtn');
+  const infoForm = document.getElementById('infoForm');
+  const inputs = infoForm.querySelectorAll('input');
+  const infoMsg = document.getElementById('infoMsg');
+  const saveRow = document.getElementById('saveRow');
+  const photoInput = document.getElementById('photoInput');
 
-photoInput.addEventListener('change', () => {
-  const file = photoInput.files[0];
-  if (!file || !file.type.startsWith('image/')) return;
+  let saved = [];
+  let loaded = false;
+  let busy = false;
 
-  const reader = new FileReader();
-  reader.onload = () => {
-    avatar.style.backgroundImage = `url("${reader.result}")`;
-    avatar.textContent = '';
-    avatar.setAttribute('aria-label', 'صورة الملف الشخصي');
-  };
-  reader.readAsDataURL(file);
-  // هون بنرفع الصورة للباك اند لما يجهز
-});
 
-// =====================================================
-//  المعلومات الشخصية
-// =====================================================
-const infoForm = document.getElementById('infoForm');
-const inputs = infoForm.querySelectorAll('input');
-const saveRow = document.getElementById('saveRow');
-const infoMsg = document.getElementById('infoMsg');
+  // قائمة المستخدم
 
-// القيم الأصلية عشان نعرف إذا في تغيير ونقدر نتراجع
-let saved = Array.from(inputs, (i) => i.value);
+  function closeUserMenu() {
 
-const changed = () => Array.from(inputs).some((inp, i) => inp.value !== saved[i]);
+    userMenu.classList.remove('open');
+    userBtn.setAttribute('aria-expanded', 'false');
 
-inputs.forEach((inp) => {
-  inp.addEventListener('input', () => {
-    saveRow.hidden = !changed();
-    infoMsg.textContent = '';
-  });
-});
-
-document.getElementById('resetBtn').addEventListener('click', () => {
-  inputs.forEach((inp, i) => { inp.value = saved[i]; });
-  saveRow.hidden = true;
-  infoMsg.textContent = '';
-});
-
-infoForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-
-  const first = document.getElementById('firstName').value.trim();
-  const last = document.getElementById('lastName').value.trim();
-
-  if (!first || !last) {
-    infoMsg.textContent = 'الاسم الأول واسم العائلة مطلوبان.';
-    infoMsg.classList.add('error');
-    return;
   }
 
-  // هون بنبعت البيانات للباك اند لما يجهز
-  saved = Array.from(inputs, (i) => i.value);
-  document.getElementById('pfName').textContent = `${first} ${last}`;
+  userBtn.addEventListener('click', e => {
 
-  saveRow.hidden = true;
-  infoMsg.classList.remove('error');
-  infoMsg.textContent = 'تم حفظ التغييرات.';
-});
+    e.stopPropagation();
 
-// =====================================================
-//  النوافذ (مشترك)
-// =====================================================
-let lastTrigger = null;
+    const open = userMenu.classList.toggle('open');
 
-function openDialog(dlg, trigger) {
-  lastTrigger = trigger;
-  dlg.showModal();
-  document.body.classList.add('dialog-open');
-}
+    userBtn.setAttribute('aria-expanded', String(open));
 
-document.querySelectorAll('.pf-dialog').forEach((dlg) => {
-  dlg.querySelectorAll('[data-close]').forEach((btn) => {
-    btn.addEventListener('click', () => dlg.close());
   });
-  dlg.addEventListener('click', (e) => {
-    if (e.target === dlg) dlg.close();
+
+  document.addEventListener('click', e => {
+
+    if (!userMenu.contains(e.target)) {
+      closeUserMenu();
+    }
+
   });
-  dlg.addEventListener('close', () => {
-    document.body.classList.remove('dialog-open');
-    if (lastTrigger) lastTrigger.focus();
+
+  document.addEventListener('keydown', e => {
+
+    if (e.key === 'Escape') {
+      closeUserMenu();
+    }
+
   });
-});
 
-// =====================================================
-//  تغيير البريد
-// =====================================================
-const emailDialog = document.getElementById('emailDialog');
-const emailStep = document.getElementById('emailStep');
-const emailDone = document.getElementById('emailDone');
-const emailError = document.getElementById('emailError');
 
-document.getElementById('emailBtn').addEventListener('click', (e) => {
-  document.getElementById('emailForm').reset();
-  emailError.textContent = '';
-  emailStep.hidden = false;
-  emailDone.hidden = true;
-  openDialog(emailDialog, e.currentTarget);
-});
+  // الاتصال بالسيرفر
 
-document.getElementById('emailForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const email = document.getElementById('newEmail').value.trim();
-  const pass = document.getElementById('currentPass').value;
+  async function apiRequest(path, options = {}) {
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    emailError.textContent = 'اكتبي بريداً إلكترونياً صحيحاً.';
-    return;
-  }
-  if (!pass) {
-    emailError.textContent = 'اكتبي كلمة المرور الحالية للتأكيد.';
-    return;
-  }
+    const response = await fetch(`${API_URL}${path}`, {
 
-  // هون بنبعت الطلب للباك اند لما يجهز (البريد ما بيتغير قبل التأكيد)
-  document.getElementById('sentTo').textContent = email;
-  emailStep.hidden = true;
-  emailDone.hidden = false;
-});
+      ...options,
 
-// =====================================================
-//  طلب إغلاق الحساب
-// =====================================================
-const closeDialog = document.getElementById('closeDialog');
-const closeStep = document.getElementById('closeStep');
-const closeDone = document.getElementById('closeDone');
-const closeError = document.getElementById('closeError');
+      credentials: 'same-origin',
 
-document.getElementById('closeBtn').addEventListener('click', (e) => {
-  document.getElementById('closeForm').reset();
-  closeError.textContent = '';
-  closeStep.hidden = false;
-  closeDone.hidden = true;
-  openDialog(closeDialog, e.currentTarget);
-});
+      headers: {
+        'Accept': 'application/json',
+        ...(options.headers || {})
+      }
 
-document.getElementById('closeForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const reason = document.getElementById('closeReason').value.trim();
+    });
 
-  if (reason.length < 5) {
-    closeError.textContent = 'اكتبي سبب الإغلاق باختصار.';
-    return;
+    if (response.status === 401) {
+
+      window.location.replace('login.html');
+
+      throw new Error('يرجى تسجيل الدخول مجدداً.');
+
+    }
+
+    const result = await response.json();
+
+    if (!response.ok) {
+
+      const message = result.errors
+        ? Object.values(result.errors)[0][0]
+        : result.message;
+
+      throw new Error(message || 'تعذر تنفيذ الطلب.');
+
+    }
+
+    return result;
+
   }
 
-  // هون بنبعت الطلب للإدارة لما يجهز الباك اند
-  closeStep.hidden = true;
-  closeDone.hidden = false;
-});
+
+  // رسائل النظام
+
+  function showMessage(message, error = false) {
+
+    infoMsg.textContent = message;
+
+    infoMsg.classList.toggle('error', error);
+
+  }
+
+
+  // عرض الصورة
+
+  function renderAvatar(element, user) {
+
+    if (user.photo_url) {
+
+      element.style.backgroundImage =
+        `url("${user.photo_url}")`;
+
+      element.style.backgroundSize = 'cover';
+      element.style.backgroundPosition = 'center';
+      element.textContent = '';
+
+    } else {
+
+      element.style.backgroundImage = '';
+
+      element.textContent =
+        Array.from(user.full_name.trim())[0] || '';
+
+    }
+
+  }
+
+
+  // عرض البيانات الحقيقية
+
+  function renderProfile(user, updateFields = true) {
+
+    document.getElementById('pfName').textContent =
+      user.full_name;
+
+    document.getElementById('pfEmail').textContent =
+      user.email;
+
+    document.querySelector('.tb-name').textContent =
+      user.full_name;
+
+    document.querySelector('.tb-role').textContent =
+      user.gender === 'female' ? 'متعلّمة' : 'متعلّم';
+
+    document.querySelector('.pf-verified').hidden =
+      !user.email_verified;
+
+    renderAvatar(
+      document.getElementById('pfAvatar'),
+      user
+    );
+
+    renderAvatar(
+      document.querySelector('.tb-avatar'),
+      user
+    );
+
+    if (updateFields) {
+
+      document.getElementById('firstName').value =
+        user.first_name || '';
+
+      document.getElementById('lastName').value =
+        user.last_name || '';
+
+      document.getElementById('phone').value =
+        user.phone || '';
+
+      document.getElementById('city').value =
+        user.city || '';
+
+      saved = Array.from(inputs, input => input.value);
+
+      saveRow.hidden = true;
+
+    }
+
+  }
+
+
+  // حالة الحقول
+
+  function setBusy(value) {
+
+    busy = value;
+
+    inputs.forEach(input => {
+
+      input.disabled = busy || !loaded;
+
+    });
+
+    photoInput.disabled = busy || !loaded;
+
+    document.getElementById('resetBtn').disabled =
+      busy || !loaded;
+
+    infoForm.querySelector('button[type="submit"]').disabled =
+      busy || !loaded;
+
+  }
+
+
+  // جلب بيانات المستخدم تلقائياً
+
+  async function loadProfile() {
+
+    loaded = false;
+
+    setBusy(true);
+
+    try {
+
+      const result = await apiRequest('/profile', {
+        cache: 'no-store'
+      });
+
+      renderProfile(result.user);
+
+      loaded = true;
+
+      showMessage('');
+
+    } catch (error) {
+
+      showMessage(error.message, true);
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+
+
+  // اكتشاف التعديلات
+
+  inputs.forEach(input => {
+
+    input.addEventListener('input', () => {
+
+      if (!loaded) return;
+
+      const changed = Array.from(inputs).some(
+        (field, index) => field.value !== saved[index]
+      );
+
+      saveRow.hidden = !changed;
+
+      showMessage('');
+
+    });
+
+  });
+
+
+  // التراجع
+
+  document.getElementById('resetBtn')
+    .addEventListener('click', () => {
+
+      inputs.forEach((input, index) => {
+
+        input.value = saved[index];
+
+      });
+
+      saveRow.hidden = true;
+
+      showMessage('');
+
+    });
+
+
+  // حفظ التعديلات
+
+  infoForm.addEventListener('submit', async e => {
+
+    e.preventDefault();
+
+    if (!loaded || busy) return;
+
+    const firstName =
+      document.getElementById('firstName').value.trim();
+
+    const lastName =
+      document.getElementById('lastName').value.trim();
+
+    const phone =
+      document.getElementById('phone').value.trim();
+
+    const city =
+      document.getElementById('city').value.trim();
+
+    if (!firstName || !lastName) {
+
+      return showMessage(
+        'الاسم الأول واسم العائلة مطلوبان.',
+        true
+      );
+
+    }
+
+    setBusy(true);
+
+    try {
+
+      const result = await apiRequest('/profile', {
+
+        method: 'PUT',
+
+        headers: {
+          'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+
+          first_name: firstName,
+          last_name: lastName,
+          phone: phone || null,
+          city: city || null
+
+        })
+
+      });
+
+      renderProfile(result.user);
+
+      showMessage(result.message);
+
+    } catch (error) {
+
+      showMessage(error.message, true);
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  });
+
+
+  // رفع الصورة الشخصية
+
+  photoInput.addEventListener('change', async () => {
+
+    const file = photoInput.files[0];
+
+    if (!file || !loaded || busy) return;
+
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp'
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+
+      photoInput.value = '';
+
+      return showMessage(
+        'صيغة الصورة غير مدعومة.',
+        true
+      );
+
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+
+      photoInput.value = '';
+
+      return showMessage(
+        'حجم الصورة يجب ألا يتجاوز 2MB.',
+        true
+      );
+
+    }
+
+    const formData = new FormData();
+
+    formData.append('photo', file);
+
+    setBusy(true);
+
+    try {
+
+      const result = await apiRequest('/profile/photo', {
+
+        method: 'POST',
+
+        body: formData
+
+      });
+
+      renderProfile(result.user, false);
+
+      showMessage(result.message);
+
+    } catch (error) {
+
+      showMessage(error.message, true);
+
+    } finally {
+
+      photoInput.value = '';
+
+      setBusy(false);
+
+    }
+
+  });
+
+
+  // تسجيل الخروج
+
+  let logoutInProgress = false;
+
+  document.querySelectorAll(
+    '.sb-bottom a[href="login.html"], ' +
+    '.tb-dropdown a[href="login.html"]'
+  ).forEach(link => {
+
+    link.addEventListener('click', async e => {
+
+      e.preventDefault();
+
+      if (logoutInProgress) return;
+
+      logoutInProgress = true;
+
+      try {
+
+        await apiRequest('/logout', {
+
+          method: 'POST',
+
+          headers: {
+            'Content-Type': 'application/json'
+          },
+
+          body: JSON.stringify({})
+
+        });
+
+        window.location.replace('login.html');
+
+      } catch (error) {
+
+        showMessage(error.message, true);
+
+      } finally {
+
+        logoutInProgress = false;
+
+      }
+
+    });
+
+  });
+
+
+  // الوظائف المؤجلة
+
+  document.getElementById('emailBtn')
+    .addEventListener('click', () => {
+
+      alert('سيتم تفعيل تغيير البريد الإلكتروني لاحقاً.');
+
+    });
+
+  document.getElementById('closeBtn')
+    .addEventListener('click', () => {
+
+      alert('سيتم تفعيل طلب إغلاق الحساب لاحقاً.');
+
+    });
+
+
+  // إزالة البيانات التجريبية
+
+  document.getElementById('pfName').textContent = '';
+
+  document.getElementById('pfEmail').textContent = '';
+
+  document.querySelector('.tb-name').textContent = '';
+
+  document.querySelector('.tb-role').textContent = '';
+
+  document.getElementById('pfAvatar').textContent = '';
+
+  document.querySelector('.tb-avatar').textContent = '';
+
+  document.querySelector('.pf-verified').hidden = true;
+
+  inputs.forEach(input => {
+
+    input.value = '';
+
+  });
+
+
+  // تشغيل الملف الشخصي
+
+  loadProfile();
+
+  window.addEventListener('pageshow', event => {
+
+    if (event.persisted) {
+
+      loadProfile();
+
+    }
+
+  });
+
+})();
