@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -7,17 +8,16 @@ use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\EmailChangeController;
+use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\PentraSession;
-
 
 // إنشاء الحساب
 
 Route::post('/register', [RegisterController::class, 'store'])
     ->middleware('throttle:10,1,register');
 
-
-// التحقق من البريد
+// التحقق من البريد الإلكتروني
 
 Route::post('/email/verify', [EmailVerificationController::class, 'verify'])
     ->middleware('throttle:15,1,email-verify');
@@ -25,12 +25,10 @@ Route::post('/email/verify', [EmailVerificationController::class, 'verify'])
 Route::post('/email/resend', [EmailVerificationController::class, 'resend'])
     ->middleware('throttle:10,1,email-resend');
 
-
 // تسجيل الدخول
 
 Route::post('/login', [LoginController::class, 'login'])
     ->middleware('throttle:20,1,login');
-
 
 // استعادة كلمة المرور
 
@@ -46,7 +44,6 @@ Route::post('/password/verify', [PasswordResetController::class, 'verifyCode'])
 Route::post('/password/reset', [PasswordResetController::class, 'resetPassword'])
     ->middleware('throttle:10,1,password-reset');
 
-
 // الوظائف المحمية
 
 Route::middleware(PentraSession::class)->group(function () {
@@ -54,7 +51,6 @@ Route::middleware(PentraSession::class)->group(function () {
     Route::get('/me', [LoginController::class, 'me']);
 
     Route::post('/logout', [LoginController::class, 'logout']);
-
 
     // الملف الشخصي
 
@@ -68,7 +64,6 @@ Route::middleware(PentraSession::class)->group(function () {
 
     Route::get('/profile/photo', [ProfileController::class, 'photo']);
 
-
     // تغيير البريد الإلكتروني
 
     Route::post('/email/change', [EmailChangeController::class, 'send'])
@@ -76,5 +71,13 @@ Route::middleware(PentraSession::class)->group(function () {
 
     Route::post('/email/change/confirm', [EmailChangeController::class, 'confirm'])
         ->middleware('throttle:10,1,email-change-confirm');
+
+    // تغيير كلمة المرور من الملف الشخصي
+
+    Route::post('/password/change', [PasswordChangeController::class, 'send'])
+        ->middleware('throttle:5,1,password-change');
+
+    Route::post('/password/change/confirm', [PasswordChangeController::class, 'confirm'])
+        ->middleware('throttle:10,1,password-change-confirm');
 
 });
