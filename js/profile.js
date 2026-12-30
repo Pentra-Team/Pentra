@@ -468,12 +468,7 @@
 
 
 
-  document.getElementById('closeBtn')
-    .addEventListener('click', () => {
 
-      alert('سيتم تفعيل طلب إغلاق الحساب لاحقاً.');
-
-    });
 
 
   // إزالة البيانات التجريبية

@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\EmailChangeController;
 use App\Http\Controllers\Auth\PasswordChangeController;
+use App\Http\Controllers\Auth\AccountClosureController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\PentraSession;
 
@@ -79,5 +80,14 @@ Route::middleware(PentraSession::class)->group(function () {
 
     Route::post('/password/change/confirm', [PasswordChangeController::class, 'confirm'])
         ->middleware('throttle:10,1,password-change-confirm');
+
+
+    // طلب إغلاق حساب المتعلم
+
+    Route::get('/account/closure', [AccountClosureController::class, 'show'])
+        ->middleware('throttle:30,1,account-closure-show');
+
+    Route::post('/account/closure', [AccountClosureController::class, 'store'])
+        ->middleware('throttle:5,1,account-closure-store');
 
 });
