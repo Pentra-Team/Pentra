@@ -361,6 +361,7 @@ CREATE TABLE `enrollments` (
   `updated_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`),
   UNIQUE KEY `payment_id` (`payment_id`),
+  UNIQUE KEY `uq_enrollments_learner_record` (`learner_id`,`id`),
   UNIQUE KEY `learner_id` (`learner_id`,`course_id`,`active_enrollment_guard`),
   KEY `idx_enrollments_learner_status` (`learner_id`,`enrollment_status`),
   KEY `idx_enrollments_course_status` (`course_id`,`enrollment_status`),
@@ -1080,17 +1081,65 @@ CREATE TABLE `training_sessions` (
 
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `user_devices` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint unsigned NOT NULL,
+  `device_identifier_hash` char(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `device_label` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slot_no` tinyint unsigned DEFAULT NULL,
+  `verified_at` datetime(6) NOT NULL,
+  `last_activity_at` datetime(6) NOT NULL,
+  `revoked_at` datetime(6) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_devices_user_identifier` (`user_id`,`device_identifier_hash`),
+  UNIQUE KEY `uq_devices_user_id` (`user_id`,`id`),
+  UNIQUE KEY `uq_devices_user_slot` (`user_id`,`slot_no`),
+  KEY `idx_devices_user_revoked` (`user_id`,`revoked_at`),
+  CONSTRAINT `fk_devices_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `chk_devices_dates` CHECK (((`last_activity_at` >= `verified_at`) and ((`revoked_at` is null) or (`revoked_at` >= `verified_at`)))),
+  CONSTRAINT `chk_devices_slot_status` CHECK ((((`revoked_at` is null) and (`slot_no` is not null) and (`slot_no` in (1,2))) or ((`revoked_at` is not null) and (`slot_no` is null))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `user_sessions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint unsigned NOT NULL,
+  `device_id` bigint unsigned DEFAULT NULL,
   `session_identifier_hash` char(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
   `created_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   `last_activity_at` datetime(6) NOT NULL,
   `revoked_at` datetime(6) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `session_identifier_hash` (`session_identifier_hash`),
-  KEY `fk_sessions_user` (`user_id`),
-  CONSTRAINT `fk_sessions_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+  UNIQUE KEY `uq_sessions_user_id` (`user_id`,`id`),
+  KEY `idx_sessions_user_device` (`user_id`,`device_id`),
+  CONSTRAINT `fk_sessions_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `fk_sessions_user_device` FOREIGN KEY (`user_id`, `device_id`) REFERENCES `user_devices` (`user_id`, `id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `lecture_playback_sessions` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `learner_id` bigint unsigned NOT NULL,
+  `user_session_id` bigint unsigned NOT NULL,
+  `enrollment_id` bigint unsigned NOT NULL,
+  `lecture_id` bigint unsigned NOT NULL,
+  `playback_identifier_hash` char(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `started_at` datetime(6) NOT NULL,
+  `last_heartbeat_at` datetime(6) NOT NULL,
+  `expires_at` datetime(6) NOT NULL,
+  `ended_at` datetime(6) DEFAULT NULL,
+  `active_slot` tinyint unsigned GENERATED ALWAYS AS ((case when (`ended_at` is null) then 1 else NULL end)) STORED,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_playback_identifier` (`playback_identifier_hash`),
+  UNIQUE KEY `uq_playback_learner_active` (`learner_id`,`active_slot`),
+  KEY `idx_playback_learner_session` (`learner_id`,`user_session_id`),
+  KEY `idx_playback_learner_enrollment` (`learner_id`,`enrollment_id`),
+  KEY `idx_playback_lecture` (`lecture_id`),
+  KEY `idx_playback_expiration` (`ended_at`,`expires_at`),
+  CONSTRAINT `fk_playback_learner` FOREIGN KEY (`learner_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `fk_playback_learner_enrollment` FOREIGN KEY (`learner_id`, `enrollment_id`) REFERENCES `enrollments` (`learner_id`, `id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `fk_playback_learner_session` FOREIGN KEY (`learner_id`, `user_session_id`) REFERENCES `user_sessions` (`user_id`, `id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `fk_playback_lecture` FOREIGN KEY (`lecture_id`) REFERENCES `lectures` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `chk_playback_dates` CHECK (((`last_heartbeat_at` >= `started_at`) and (`expires_at` > `last_heartbeat_at`) and ((`ended_at` is null) or (`ended_at` >= `started_at`))))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
