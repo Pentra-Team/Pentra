@@ -32,7 +32,7 @@ function renderStats() {
   const STATS = [
     { label: 'إجمالي المستخدمين', value: 1298, icon: 'users' },
     { label: 'الطلاب', value: 1250, icon: 'cap' },
-    { label: 'المدربين', value: 48, icon: 'userCheck' },
+       { label: EMPTY ? 'المدربون' : 'المدربين', value: 48, icon: 'userCheck' },
     { label: 'حسابات موقوفة', value: 9 + suspendedDelta, icon: 'lock' },
   ];
 
@@ -212,6 +212,19 @@ document.getElementById('statusFilter').addEventListener('change', (e) => {
 document.getElementById('dateSort').addEventListener('change', (e) => {
   state.sort = e.target.value; state.page = 1; render();
 });
+
+// ---------- الحالة الفاضية ----------
+if (EMPTY) {
+  const card = document.querySelector('.ad-table-card');
+  card.querySelectorAll('.ad-toolbar, .ad-table-wrap, .ad-table-foot').forEach((el) => { el.hidden = true; });
+  card.insertAdjacentHTML('beforeend', `
+    <div class="ad-empty">
+      <span class="ad-empty-icon">${icon('users', 22)}</span>
+      <h2>لا يوجد مستخدمون بعد</h2>
+      <p>ستظهر حسابات الطلاب والمدربين هنا بعد إنشائها.</p>
+    </div>
+  `);
+}
 
 renderStats();
 render();
