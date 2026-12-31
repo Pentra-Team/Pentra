@@ -20,7 +20,7 @@ const ICONS = {
   award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
   clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>',
-  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+    logout: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M8 17l-5-5 5-5"/><path d="M3 12h12"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   chevDown: '<path d="M6 9l6 6 6-6"/>',
@@ -105,7 +105,7 @@ function renderSidebar() {
         <strong>${ADMIN.name}</strong>
         <span>${ADMIN.role}</span>
       </div>
-      <a href="login.html" class="ad-sb-logout" aria-label="تسجيل الخروج" title="تسجيل الخروج">${icon('logout')}</a>
+            <a href="login.html" class="ad-sb-logout" aria-label="تسجيل الخروج" title="تسجيل الخروج">${icon('logout', 20)}</a>
     </div>
   `;
 }
