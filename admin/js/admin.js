@@ -37,6 +37,9 @@ function icon(name, size = 18, cls = '') {
 // ---------- بيانات الأدمن (لحد ما يجهز الباك اند) ----------
 const ADMIN = { name: 'مدير بنترا', role: 'مسؤول النظام', initial: 'م' };
 
+// ?empty=1 بالرابط ← حالة المنصة الفاضية (للعرض لحد ما يجهز الباك اند)
+const DEMO_EMPTY = new URLSearchParams(location.search).get('empty') === '1';
+
 // ---------- أقسام القائمة ----------
 const NAV = [
   { title: 'الرئيسية', items: [
@@ -80,7 +83,7 @@ function renderSidebar() {
         <a href="${it.href}" class="ad-sb-link${active ? ' active' : ''}"${active ? ' aria-current="page"' : ''}>
           ${icon(it.icon)}
           <span>${it.label}</span>
-          ${it.badge ? `<span class="ad-sb-badge">${it.badge}</span>` : ''}
+                   ${it.badge && !DEMO_EMPTY ? `<span class="ad-sb-badge">${it.badge}</span>` : ''}
         </a>`;
     }).join('')}
   `).join('');
@@ -127,9 +130,9 @@ function renderTopbar() {
     </form>
 
     <div class="ad-actions">
-      <a href="notifications.html" class="ad-icon-btn" aria-label="الإشعارات (3 جديدة)">
+            <a href="notifications.html" class="ad-icon-btn" aria-label="${DEMO_EMPTY ? 'الإشعارات' : 'الإشعارات (3 جديدة)'}">
         ${icon('bell', 18)}
-        <span class="ad-dot"></span>
+        ${DEMO_EMPTY ? '' : '<span class="ad-dot"></span>'}
       </a>
 
       <div class="ad-user">

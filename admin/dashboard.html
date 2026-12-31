@@ -53,21 +53,31 @@
             <span class="ad-eyebrow">حالة العمليات</span>
             <h2 class="ad-h2">نظرة على المدفوعات</h2>
             <div class="db-pay-list" id="payList"></div>
-            <a href="payments.html" class="db-outline-btn">عرض جميع المدفوعات</a>
+            <a href="payments.html" class="db-outline-btn" id="payBtn">عرض جميع المدفوعات</a>
           </section>
 
           <section class="ad-card db-chart">
             <div class="db-card-head">
-              <h2 class="ad-h2">نشاط المنصة</h2>
-              <label for="chartRange" class="sr-only">الفترة</label>
-              <select id="chartRange" class="db-select">
-                <option value="6">آخر 6 أشهر</option>
-                <option value="3">آخر 3 أشهر</option>
-              </select>
+              <div>
+                <span class="ad-eyebrow" id="chartEyebrow" hidden>بيانات تجريبية</span>
+                <h2 class="ad-h2">نشاط المنصة</h2>
+              </div>
+              <div id="chartRangeWrap">
+                <label for="chartRange" class="sr-only">الفترة</label>
+                <select id="chartRange" class="db-select">
+                  <option value="6">آخر 6 أشهر</option>
+                  <option value="3">آخر 3 أشهر</option>
+                </select>
+              </div>
             </div>
-            <ul class="db-legend" id="chartLegend"></ul>
-            <div class="db-plot" id="chartPlot"></div>
-            <div class="db-months" id="chartMonths"></div>
+
+            <div class="db-chart-body" id="chartBody">
+              <ul class="db-legend" id="chartLegend"></ul>
+              <div class="db-plot" id="chartPlot"></div>
+              <div class="db-months" id="chartMonths"></div>
+            </div>
+
+            <div class="db-empty" id="chartEmpty" hidden></div>
           </section>
 
         </div>
@@ -84,7 +94,8 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
             </a>
           </div>
-          <div class="db-table-wrap">
+
+          <div class="db-table-wrap" id="activityTable">
             <table class="db-table">
               <thead>
                 <tr>
@@ -98,6 +109,8 @@
               <tbody id="activityBody"></tbody>
             </table>
           </div>
+
+          <div class="db-empty" id="activityEmpty" hidden></div>
         </section>
 
         <!-- ===== وصول سريع ===== -->
