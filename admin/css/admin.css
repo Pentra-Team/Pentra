@@ -140,7 +140,7 @@ dialog { margin: auto; }
   border-top: 1px solid var(--border);
 }
 .ad-sb-user strong { display: block; font-size: 13px; }
-.ad-sb-user span { font-size: 11px; color: var(--muted); }
+.ad-sb-user div span { font-size: 11px; color: var(--muted); }
 
 .ad-sb-logout {
   margin-inline-start: auto;
