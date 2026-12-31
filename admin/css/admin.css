@@ -285,8 +285,9 @@ dialog { margin: auto; }
 /* ---------- عناصر مشتركة ---------- */
 .ad-card {
   background: #fff;
-  border: 1px solid var(--border);
+  border: 1px solid #EDEFF5;
   border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(21, 29, 50, 0.04);
 }
 
 .ad-eyebrow {

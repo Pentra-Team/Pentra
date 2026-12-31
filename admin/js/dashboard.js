@@ -55,7 +55,7 @@ document.getElementById('pendingGrid').innerHTML = TASKS.map((t) => `
 
 // ---------- المدفوعات ----------
 const PAYMENTS = [
-  { label: 'مكتملة', value: 920, width: 100, color: '#22C55E' },
+  { label: 'مكتملة', value: 920, width: 94, color: '#22C55E' },{ label: 'مكتملة', value: 920, width: 100, color: '#22C55E' },
   { label: 'قيد التحقق', value: 18, width: 18, color: '#22D3EE' },
   { label: 'فاشلة', value: 7, width: 8, color: '#EF4444' },
 ];
@@ -96,7 +96,7 @@ function renderChart(count) {
       <div class="db-group" role="img" aria-label="${m} - ${desc}">
         ${SERIES.map((s) => `
           <span class="db-bar" title="${s.label}: ${s.values[idx]}"
-                style="height:${(s.values[idx] / max) * 92}%; background:${s.color}"></span>
+                                style="height:${(s.values[idx] / max) * 80}%; background:${s.color}"></span>
         `).join('')}
       </div>`;
   }).join('');
