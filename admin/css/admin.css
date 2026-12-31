@@ -337,3 +337,9 @@ dialog { margin: auto; }
   .ad-content { padding: 16px; gap: 24px; }
   .ad-h2 { font-size: 19px; }
 }
+
+/* الأفاتار - ألوان الفيجما */
+.ad-avatar {
+  background: linear-gradient(135deg, #5865F2 0%, #7884FF 100%);
+  color: #FFFFFF;
+}
