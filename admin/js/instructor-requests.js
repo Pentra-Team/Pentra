@@ -25,32 +25,36 @@ const STATUS = {
 };
 
 const REQUESTS = EMPTY ? [] : [
-  { id: 'R-2041', name: 'ليان أحمد', email: 'layan@pentra.example', field: 'uiux', date: '2025-06-18', status: 'review' },
-  { id: 'R-2040', name: 'محمد ناصر', email: 'm.naser@pentra.example', field: 'web', date: '2025-06-17', status: 'approved' },
-  { id: 'R-2039', name: 'سارة خليل', email: 'sara@pentra.example', field: 'data', date: '2025-06-16', status: 'new' },
-  { id: 'R-2038', name: 'يوسف حمدان', email: 'y.hamdan@pentra.example', field: 'web', date: '2025-06-14', status: 'new' },
-  { id: 'R-2037', name: 'رنا عيسى', email: 'rana@pentra.example', field: 'uiux', date: '2025-06-11', status: 'rejected' },
-  { id: 'R-2036', name: 'خالد منصور', email: 'k.mansour@pentra.example', field: 'data', date: '2025-06-08', status: 'review' },
+  { id: 'R-2041', name: 'ليان أحمد', email: 'demo1@pentra.example', field: 'uiux', date: '2025-06-18', status: 'review' },
+  { id: 'R-2040', name: 'محمد ناصر', email: 'demo2@pentra.example', field: 'web', date: '2025-06-17', status: 'approved' },
+  { id: 'R-2039', name: 'سارة خليل', email: 'demo3@pentra.example', field: 'data', date: '2025-06-16', status: 'new' },
+  { id: 'R-2038', name: 'يوسف حمدان', email: 'demo4@pentra.example', field: 'web', date: '2025-06-14', status: 'new' },
+  { id: 'R-2037', name: 'رنا عيسى', email: 'demo5@pentra.example', field: 'uiux', date: '2025-06-11', status: 'rejected' },
+  { id: 'R-2036', name: 'خالد منصور', email: 'demo6@pentra.example', field: 'data', date: '2025-06-08', status: 'review' },
 ];
 
 // ---------- الإحصائيات ----------
-const STATS = [
-  { label: 'إجمالي الطلبات', value: 48, icon: 'users' },
-  { label: 'طلبات جديدة', value: 5, icon: 'fileNew' },
-  { label: 'قيد المراجعة', value: 7, icon: 'clock' },
-  { label: 'معتمدة', value: 32, icon: 'checkCircle' },
-  { label: 'مرفوضة', value: 4, icon: 'x' },
-];
+const COUNTS = { total: 48, new: 5, review: 7, approved: 32, rejected: 4 };
 
-document.getElementById('reqStats').innerHTML = STATS.map((s) => `
-  <div class="ad-card ad-stat">
-    <span class="ad-stat-icon">${icon(s.icon, 20)}</span>
-    <div>
-      <strong class="ad-stat-num">${fmt(EMPTY ? 0 : s.value)}</strong>
-      <span class="ad-stat-label">${s.label}</span>
+function renderStats() {
+  const STATS = [
+    { label: 'إجمالي الطلبات', value: COUNTS.total, icon: 'users' },
+    { label: 'طلبات جديدة', value: COUNTS.new, icon: 'fileNew' },
+    { label: 'قيد المراجعة', value: COUNTS.review, icon: 'clock' },
+    { label: 'معتمدة', value: COUNTS.approved, icon: 'checkCircle' },
+    { label: 'مرفوضة', value: COUNTS.rejected, icon: 'x' },
+  ];
+
+  document.getElementById('reqStats').innerHTML = STATS.map((s) => `
+    <div class="ad-card ad-stat">
+      <span class="ad-stat-icon">${icon(s.icon, 20)}</span>
+      <div>
+        <strong class="ad-stat-num">${fmt(EMPTY ? 0 : s.value)}</strong>
+        <span class="ad-stat-label">${s.label}</span>
+      </div>
     </div>
-  </div>
-`).join('');
+  `).join('');
+}
 
 // ---------- الجدول ----------
 const PER_PAGE = 3;
@@ -106,12 +110,89 @@ function render() {
   pager.innerHTML = html;
 }
 
+// ---------- نافذة التفاصيل ----------
+const dialog = document.getElementById('reqDialog');
+const rdName = document.getElementById('rdName');
+const rdStatus = document.getElementById('rdStatus');
+const rdFields = document.getElementById('rdFields');
+const rdLive = document.getElementById('rdLive');
+const rdApprove = document.getElementById('rdApprove');
+const rdReject = document.getElementById('rdReject');
+
+let current = null;
+let lastTrigger = null;
+
+function fillDialog(r) {
+  rdName.textContent = r.name;
+  rdStatus.className = `ad-pill ${STATUS[r.status].cls}`;
+  rdStatus.textContent = STATUS[r.status].text;
+
+  const fields = [
+    { label: 'الاسم', value: r.name },
+    { label: 'البريد الإلكتروني', value: r.email, ltr: true },
+    { label: 'التخصص', value: FIELD_TEXT[r.field] },
+    { label: 'تاريخ الإنشاء', value: dateFmt.format(new Date(r.date)) },
+    { label: 'نوع السجل', value: 'طلب مدرب' },
+  ];
+  rdFields.innerHTML = fields.map((f) => `
+    <div class="ad-field">
+      <dt>${f.label}</dt>
+      <dd${f.ltr ? ' class="ad-ltr"' : ''}>${f.value}</dd>
+    </div>
+  `).join('');
+
+  rdApprove.disabled = r.status === 'approved';
+  rdReject.disabled = r.status === 'rejected';
+}
+
+function openDialog(id, trigger) {
+  current = REQUESTS.find((r) => r.id === id);
+  if (!current) return;
+  lastTrigger = trigger;
+  rdLive.textContent = '';
+  fillDialog(current);
+  dialog.showModal();
+  document.body.classList.add('dialog-open');
+}
+
+async function decide(status) {
+  if (!current || current.status === status) return;
+
+  const action = status === 'approved' ? 'اعتماد الطلب' : 'رفض الطلب';
+  const res = await adminConfirm(action);
+  if (!res) return; // إلغاء
+
+  COUNTS[current.status] -= 1;
+  COUNTS[status] += 1;
+  current.status = status;
+  current.lastNote = res.note; // بتنبعت للباك اند لما يجهز
+
+  fillDialog(current);
+  renderStats();
+  render();
+  rdLive.textContent = status === 'approved' ? 'تم اعتماد الطلب' : 'تم رفض الطلب';
+  (status === 'approved' ? rdReject : rdApprove).focus();
+}
+
+rdApprove.addEventListener('click', () => decide('approved'));
+rdReject.addEventListener('click', () => decide('rejected'));
+document.getElementById('rdClose').addEventListener('click', () => dialog.close());
+
+dialog.addEventListener('click', (e) => {
+  const r = dialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+});
+
+dialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  const again = current && body.querySelector(`[data-id="${current.id}"]`);
+  (again || lastTrigger)?.focus();
+});
+
 // ---------- الأحداث ----------
-// "عرض التفاصيل": هون بنفتح نافذة تفاصيل الطلب لما يوصل تصميمها
 body.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-id]');
-  if (!btn) return;
-  // openRequestDialog(btn.dataset.id, btn);
+  if (btn) openDialog(btn.dataset.id, btn);
 });
 
 pager.addEventListener('click', (e) => {
@@ -149,4 +230,5 @@ if (EMPTY) {
   `);
 }
 
+renderStats();
 render();

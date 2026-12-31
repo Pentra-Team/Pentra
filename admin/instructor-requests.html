@@ -93,6 +93,30 @@
     </div>
   </div>
 
+    <!-- ===== تفاصيل الطلب ===== -->
+  <dialog class="ad-dialog" id="reqDialog" aria-labelledby="rdName">
+    <div class="ad-dialog-head">
+      <div>
+        <span class="ad-eyebrow">تفاصيل السجل</span>
+        <h2 class="ad-dialog-title" id="rdName">—</h2>
+      </div>
+      <button type="button" class="ad-dialog-close" id="rdClose" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <span class="ad-pill" id="rdStatus"></span>
+
+    <dl class="ad-fields" id="rdFields"></dl>
+
+    <p class="sr-only" id="rdLive" aria-live="polite"></p>
+
+    <div class="ad-dialog-actions">
+      <button type="button" class="ad-btn-primary" id="rdApprove">اعتماد الطلب</button>
+      <button type="button" class="ad-btn-outline" id="rdReject">رفض الطلب</button>
+    </div>
+  </dialog>
+
   <script src="js/admin.js"></script>
   <script src="js/instructor-requests.js"></script>
 </body>
