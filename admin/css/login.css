@@ -373,3 +373,78 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .al-alert { animation: none; }
 }
+
+/* =====================================================
+   UI الجديد: خلفية متدرجة لكل الصفحة + الفورم بكرت أبيض
+   (بيطبق على: الدخول، نسيت كلمة المرور، تعيين كلمة المرور)
+   ===================================================== */
+body {
+  background: #3E8FE6;
+}
+
+.al-page {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 48px;
+  min-height: 100vh;
+  padding: 56px 58px;
+  background:
+    radial-gradient(circle at 85% 110%, rgba(74, 79, 200, 0.55), transparent 45%),
+    linear-gradient(160deg, #06B2FF 0%, #3E8FE6 50%, #4A4FC8 100%);
+}
+
+/* الكرت الأبيض */
+.al-form-side {
+  flex: 0 0 456px;
+  width: 456px;
+  max-width: 100%;
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.al-form-wrap {
+  width: 100%;
+  max-width: 456px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 48px 44px;
+  box-shadow: 0 24px 60px rgba(13, 23, 90, 0.22);
+}
+
+/* البانر صار شفاف عشان تبين الخلفية */
+.al-hero {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: stretch;
+  min-height: auto;
+  background: none;
+}
+
+/* ---------- تابلت وجوال (البانر مخفي) ---------- */
+@media (max-width: 900px) {
+  .al-page {
+    justify-content: center;
+    padding: 32px 20px;
+  }
+  .al-form-side {
+    flex: 0 1 456px;
+  }
+  .al-form-wrap {
+    padding: 28px 24px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .al-page {
+    padding: 20px 14px;
+  }
+  .al-form-wrap {
+    padding: 24px 18px 28px;
+    border-radius: 14px;
+  }
+}
