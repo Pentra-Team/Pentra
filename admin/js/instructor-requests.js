@@ -223,9 +223,9 @@ if (EMPTY) {
   card.querySelectorAll('.ad-toolbar, .ad-table-wrap, .ad-table-foot').forEach((el) => { el.hidden = true; });
   card.insertAdjacentHTML('beforeend', `
     <div class="ad-empty">
-      <span class="ad-empty-icon">${icon('userCheck', 22)}</span>
+           <span class="ad-empty-icon">${icon('users', 22)}</span>
       <h2>لا توجد طلبات انضمام بعد</h2>
-      <p>ستظهر طلبات المدربين الجديدة هنا فور تقديمها.</p>
+      <p>عند تقديم طلب انضمام من مدرب، سيظهر هنا للمراجعة.</p>
     </div>
   `);
 }
