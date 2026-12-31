@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلبات المدربين | إدارة PENTRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="instructor-requests" data-title="طلبات المدربين">
+
+  <div class="ad-layout">
+
+    <aside class="ad-sidebar" id="adminSidebar" aria-label="القائمة الرئيسية"></aside>
+    <div class="ad-overlay" id="adOverlay" hidden></div>
+
+    <div class="ad-main">
+      <header class="ad-topbar" id="adminTopbar"></header>
+
+      <main class="ad-content">
+
+        <!-- ===== العنوان ===== -->
+        <header class="ad-page-head">
+          <span class="ad-kicker">PENTRA ADMIN</span>
+          <h1 class="ad-page-title">طلبات انضمام المدربين</h1>
+          <p class="ad-page-sub">راجع طلبات المدربين واستكمل إجراءات اعتمادهم قبل تفعيل صلاحياتهم.</p>
+        </header>
+
+        <!-- ===== الإحصائيات ===== -->
+        <section class="ad-stats cols-5" id="reqStats" aria-label="إحصائيات الطلبات"></section>
+
+        <!-- ===== الجدول ===== -->
+        <section class="ad-card ad-table-card">
+
+          <form class="ad-toolbar" id="reqFilters" role="search">
+            <div class="ad-tool-search">
+              <label for="reqSearch" class="sr-only">بحث في الطلبات</label>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input type="search" id="reqSearch" placeholder="ابحث بالاسم أو البريد أو التخصص...">
+            </div>
+
+            <label for="statusFilter" class="sr-only">الحالة</label>
+            <select id="statusFilter" class="ad-filter">
+              <option value="all">الحالة: الكل</option>
+              <option value="new">جديد</option>
+              <option value="review">قيد المراجعة</option>
+              <option value="approved">معتمد</option>
+              <option value="rejected">مرفوض</option>
+            </select>
+
+            <label for="fieldFilter" class="sr-only">التخصص</label>
+            <select id="fieldFilter" class="ad-filter">
+              <option value="all">التخصص: الكل</option>
+              <option value="uiux">تصميم وتجربة المستخدم</option>
+              <option value="web">تطوير الويب</option>
+              <option value="data">تحليل البيانات</option>
+            </select>
+
+            <label for="dateSort" class="sr-only">ترتيب حسب تاريخ التقديم</label>
+            <select id="dateSort" class="ad-filter">
+              <option value="newest">تاريخ التقديم</option>
+              <option value="oldest">الأقدم أولاً</option>
+            </select>
+          </form>
+
+          <div class="ad-table-wrap">
+            <table class="ad-table">
+              <thead>
+                <tr>
+                  <th scope="col">اسم المدرب</th>
+                  <th scope="col">التخصص</th>
+                  <th scope="col">تاريخ التقديم</th>
+                  <th scope="col">الحالة</th>
+                  <th scope="col">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="reqBody"></tbody>
+            </table>
+          </div>
+
+          <div class="ad-table-foot">
+            <p id="reqCount" aria-live="polite"></p>
+            <nav class="ad-pager" id="reqPager" aria-label="صفحات الجدول"></nav>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script src="js/instructor-requests.js"></script>
+</body>
+</html>

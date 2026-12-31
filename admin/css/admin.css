@@ -716,3 +716,16 @@ body.dialog-open { overflow: hidden; }
   font-size: 12px;
   color: var(--muted);
 }
+
+/* ---------- 5 كروت بالصف ---------- */
+.ad-stats.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+@media (max-width: 1280px) {
+  .ad-stats.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ad-stats.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- حالة "جديد" ---------- */
+.ad-pill.info { background: #EEF0FF; color: var(--primary); }
