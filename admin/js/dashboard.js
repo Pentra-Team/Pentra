@@ -141,7 +141,7 @@ const QUICK = [
 
 document.getElementById('quickGrid').innerHTML = QUICK.map((q) => `
   <a href="${q.href}" class="ad-card">
-    ${icon(q.icon, 18)}
+        ${icon(q.icon, 22)}
     <span>${q.label}</span>
     ${icon('chevLeft', 14, 'db-chev')}
   </a>

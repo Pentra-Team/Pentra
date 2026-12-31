@@ -336,14 +336,17 @@
 .db-quick a {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 58px;
-  padding: 0 16px;
-  font-size: 12px;
+  gap: 10px;
+  height: 78px;
+  min-height: 78px;
+  padding: 0 20px;
+  border-radius: 13px;
+  font-size: 13px;
   font-weight: 700;
   transition: border-color .2s, box-shadow .2s;
 }
-.db-quick a svg { flex-shrink: 0; color: var(--muted); }
+.db-quick a svg { flex-shrink: 0; color: var(--text); }
+.db-quick a .db-chev { color: var(--muted); }
 .db-quick a .db-chev { margin-inline-start: auto; }
 .db-quick a:hover {
   border-color: #C9D0FB;
