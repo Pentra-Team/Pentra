@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | إدارة PENTRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-page="dashboard" data-title="لوحة التحكم">
+
+  <div class="ad-layout">
+
+    <!-- القائمة الجانبية (بيرسمها admin.js) -->
+    <aside class="ad-sidebar" id="adminSidebar" aria-label="القائمة الرئيسية"></aside>
+    <div class="ad-overlay" id="adOverlay" hidden></div>
+
+    <div class="ad-main">
+      <!-- الشريط العلوي (بيرسمه admin.js) -->
+      <header class="ad-topbar" id="adminTopbar"></header>
+
+      <main class="ad-content">
+
+        <!-- ===== الترحيب ===== -->
+        <section class="db-hero">
+          <span class="db-date" id="heroDate">الأربعاء، 18 يونيو 2025</span>
+          <div class="db-hero-text">
+            <h1 class="db-hero-title">مرحباً بك في لوحة إدارة بنترا</h1>
+            <p class="db-hero-sub">تابع أداء المنصة وأدر العمليات التعليمية والإدارية من مكان واحد.</p>
+          </div>
+          <img src="../images/banar.png" alt="" class="db-hero-robot">
+        </section>
+
+        <!-- ===== الإحصائيات ===== -->
+        <section class="db-stats" id="statsGrid" aria-label="إحصائيات المنصة"></section>
+
+        <!-- ===== المهام المعلقة ===== -->
+        <section>
+          <span class="ad-eyebrow danger">تحتاج إلى انتباهك</span>
+          <h2 class="ad-h2">المهام المعلقة</h2>
+          <div class="db-pending" id="pendingGrid"></div>
+        </section>
+
+        <!-- ===== المدفوعات + نشاط المنصة ===== -->
+        <div class="db-row">
+
+          <section class="ad-card db-pay">
+            <span class="ad-eyebrow">حالة العمليات</span>
+            <h2 class="ad-h2">نظرة على المدفوعات</h2>
+            <div class="db-pay-list" id="payList"></div>
+            <a href="payments.html" class="db-outline-btn">عرض جميع المدفوعات</a>
+          </section>
+
+          <section class="ad-card db-chart">
+            <div class="db-card-head">
+              <h2 class="ad-h2">نشاط المنصة</h2>
+              <label for="chartRange" class="sr-only">الفترة</label>
+              <select id="chartRange" class="db-select">
+                <option value="6">آخر 6 أشهر</option>
+                <option value="3">آخر 3 أشهر</option>
+              </select>
+            </div>
+            <ul class="db-legend" id="chartLegend"></ul>
+            <div class="db-plot" id="chartPlot"></div>
+            <div class="db-months" id="chartMonths"></div>
+          </section>
+
+        </div>
+
+        <!-- ===== النشاط الإداري ===== -->
+        <section class="ad-card db-activity">
+          <div class="db-card-head db-activity-head">
+            <div>
+              <span class="ad-eyebrow">آخر التحديثات</span>
+              <h2 class="ad-h2">النشاط الإداري الأخير</h2>
+            </div>
+            <a href="audit-log.html" class="db-link">
+              عرض سجل التدقيق
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+          </div>
+          <div class="db-table-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th scope="col">النشاط</th>
+                  <th scope="col">المستخدم</th>
+                  <th scope="col">القسم</th>
+                  <th scope="col">التاريخ</th>
+                  <th scope="col">الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="activityBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== وصول سريع ===== -->
+        <section>
+          <span class="ad-eyebrow">اختصارات</span>
+          <h2 class="ad-h2">وصول سريع</h2>
+          <div class="db-quick" id="quickGrid"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+/* =====================================================
+   لوحة التحكم (الأدمن)
+   ===================================================== */
+
+/* ---------- الترحيب ---------- */
+.db-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 194px;
+  padding: 56px 40px 34px;
+  padding-inline-end: 300px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(100deg, #DCEFFD 0%, #EEF4FE 45%, #F3F1FD 72%, #E8E4FB 100%);
+}
+.db-hero::before,
+.db-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.db-hero::before {
+  width: 460px;
+  height: 460px;
+  left: -120px;
+  bottom: -300px;
+  background: radial-gradient(circle, rgba(124, 108, 242, 0.42), transparent 65%);
+}
+.db-hero::after {
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  bottom: -290px;
+  background: radial-gradient(circle, rgba(124, 108, 242, 0.32), transparent 65%);
+}
+
+.db-date {
+  position: absolute;
+  top: 24px;
+  right: 40px;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.db-hero-text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  text-align: center;
+}
+
+.db-hero-title {
+  display: inline-block;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.35;
+  background: linear-gradient(to left, #4A4FC8, #1BA6F7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.db-hero-sub {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.db-hero-robot {
+  position: absolute;
+  left: 56px;
+  bottom: 0;
+  z-index: 1;
+  height: 94%;
+  width: auto;
+}
+
+/* ---------- الإحصائيات ---------- */
+.db-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: -8px;
+}
+
+.db-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 16px 18px;
+}
+.db-stat strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.db-stat span { font-size: 11px; color: var(--muted); }
+
+.db-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- المهام المعلقة ---------- */
+.db-pending {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.db-task {
+  display: flex;
+  flex-direction: column;
+  min-height: 172px;
+  padding: 20px 22px 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.db-task:hover {
+  border-color: #C9D0FB;
+  box-shadow: 0 10px 26px rgba(88, 101, 242, 0.08);
+}
+
+.db-task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.db-task-num { font-size: 22px; font-weight: 700; color: var(--primary); }
+.db-task h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.db-task p { font-size: 11px; color: var(--muted); }
+
+.db-task-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ---------- المدفوعات + الرسم ---------- */
+.db-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.db-pay { padding: 22px 20px; }
+.db-pay-list { margin-top: 20px; display: flex; flex-direction: column; gap: 18px; }
+
+.db-pay-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.db-pay-label strong { font-weight: 700; }
+
+.db-track {
+  height: 6px;
+  border-radius: 99px;
+  background: #EEF0F5;
+  overflow: hidden;
+}
+.db-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width .6s ease;
+}
+
+.db-outline-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  margin-top: 30px;
+  border: 1px solid #C9D0FB;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  transition: background .2s;
+}
+.db-outline-btn:hover { background: var(--primary-soft); }
+
+.db-chart { padding: 22px 24px 14px; }
+
+.db-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.db-select {
+  height: 34px;
+  padding: 0 12px 0 30px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7287' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 10px center;
+  font-size: 11px;
+  color: var(--muted);
+  appearance: none;
+  cursor: pointer;
+}
+
+.db-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 14px 0 20px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.db-legend li { display: flex; align-items: center; gap: 6px; }
+.db-legend i { width: 8px; height: 8px; border-radius: 50%; }
+
+.db-plot {
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border);
+}
+.db-group {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+.db-bar {
+  width: 8px;
+  border-radius: 4px 4px 0 0;
+  transition: height .5s ease;
+}
+
+.db-months { display: flex; padding-top: 8px; }
+.db-months span {
+  flex: 1;
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ---------- النشاط الإداري ---------- */
+.db-activity { overflow: hidden; }
+.db-activity-head { align-items: center; padding: 22px 24px 16px; }
+
+.db-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.db-table-wrap { overflow-x: auto; }
+.db-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.db-table th {
+  padding: 12px 24px;
+  background: var(--bg);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: right;
+}
+.db-table td {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.db-status {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.db-status.done { background: #E7F8EF; color: #16A34A; }
+.db-status.review { background: #FEF3C7; color: #B45309; }
+
+/* ---------- وصول سريع ---------- */
+.db-quick {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.db-quick a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 58px;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color .2s, box-shadow .2s;
+}
+.db-quick a svg { flex-shrink: 0; color: var(--muted); }
+.db-quick a .db-chev { margin-inline-start: auto; }
+.db-quick a:hover {
+  border-color: #C9D0FB;
+  box-shadow: 0 8px 22px rgba(88, 101, 242, 0.08);
+}
+
+/* ---------- ريسبونسف ---------- */
+@media (max-width: 1280px) {
+  .db-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .db-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .db-row { grid-template-columns: minmax(0, 1fr); }
+  .db-chart { order: -1; }
+  .db-pending { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .db-hero {
+    min-height: auto;
+    padding: 24px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .db-date { position: static; margin-bottom: 12px; }
+  .db-hero-text { text-align: right; }
+  .db-hero-title { font-size: 26px; }
+  .db-hero-sub { font-size: 14px; }
+  .db-hero-robot { display: none; }
+}
+
+@media (max-width: 640px) {
+  .db-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .db-stat { padding: 14px; gap: 10px; }
+  .db-stat strong { font-size: 19px; }
+  .db-pending { grid-template-columns: minmax(0, 1fr); }
+  .db-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db-plot { height: 160px; }
+  .db-bar { width: 6px; }
+  .db-chart { padding: 18px 16px 12px; }
+  .db-activity-head { flex-direction: column; align-items: flex-start; padding: 18px 16px 14px; }
+  .db-table th, .db-table td { padding-inline: 16px; }
+}
