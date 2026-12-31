@@ -202,3 +202,67 @@ function initAdminUI() {
 renderSidebar();
 renderTopbar();
 initAdminUI();
+
+
+// =====================================================
+//  نافذة تأكيد القرار الإداري (مشتركة)
+//  الاستخدام:  const res = await adminConfirm('إيقاف الحساب');
+//  res = null لو لغى،  أو { note: '...' } لو أكّد
+// =====================================================
+ICONS.shield = '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>';
+
+function adminConfirm(actionName) {
+  return new Promise((resolve) => {
+    let dlg = document.getElementById('adConfirm');
+
+    // بننشئها مرة وحدة بس
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'adConfirm';
+      dlg.className = 'ad-dialog ad-confirm';
+      dlg.setAttribute('aria-labelledby', 'adConfirmTitle');
+      dlg.setAttribute('aria-describedby', 'adConfirmText');
+      dlg.innerHTML = `
+        <span class="ad-confirm-icon">${icon('shield', 24)}</span>
+        <h2 id="adConfirmTitle">تأكيد القرار الإداري</h2>
+        <p id="adConfirmText"></p>
+
+        <label for="adConfirmNote">ملاحظة إدارية اختيارية</label>
+        <textarea id="adConfirmNote" placeholder="أضف سبب القرار أو ملاحظة للمراجعة..."></textarea>
+
+        <div class="ad-confirm-actions">
+          <button type="button" class="ad-btn-primary" id="adConfirmOk">تأكيد الإجراء</button>
+          <button type="button" class="ad-btn-outline" id="adConfirmCancel">إلغاء</button>
+        </div>
+      `;
+      document.body.appendChild(dlg);
+    }
+
+    const note = dlg.querySelector('#adConfirmNote');
+    dlg.querySelector('#adConfirmText').textContent = `أنت على وشك تنفيذ «${actionName}».`;
+    note.value = '';
+
+    let result = null;
+
+    dlg.querySelector('#adConfirmOk').onclick = () => {
+      result = { note: note.value.trim() };
+      dlg.close();
+    };
+    dlg.querySelector('#adConfirmCancel').onclick = () => dlg.close();
+
+    // الضغط برا النافذة = إلغاء
+    dlg.onclick = (e) => {
+      const r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    };
+
+    dlg.onclose = () => {
+      if (!document.querySelector('dialog[open]')) document.body.classList.remove('dialog-open');
+      resolve(result);
+    };
+
+    dlg.showModal();
+    document.body.classList.add('dialog-open');
+    note.focus();
+  });
+}

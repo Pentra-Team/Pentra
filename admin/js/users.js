@@ -148,9 +148,16 @@ function openDialog(id, trigger) {
   document.body.classList.add('dialog-open');
 }
 
-function setStatus(status) {
+async function setStatus(status) {
   if (!currentUser || currentUser.status === status) return;
+
+  // نافذة التأكيد أول
+  const action = status === 'suspended' ? 'إيقاف الحساب' : 'إعادة تفعيل الحساب';
+  const res = await adminConfirm(action);
+  if (!res) return; // ضغطت إلغاء
+
   currentUser.status = status;
+  currentUser.lastNote = res.note; // بتنبعت للباك اند لما يجهز
   suspendedDelta += status === 'suspended' ? 1 : -1;
   fillDialog(currentUser);
   renderStats();
