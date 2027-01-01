@@ -187,9 +187,9 @@ if (EMPTY) {
   card.querySelectorAll('.ad-toolbar, .ad-table-wrap, .ad-table-foot').forEach((el) => { el.hidden = true; });
   card.insertAdjacentHTML('beforeend', `
     <div class="ad-empty">
-      <span class="ad-empty-icon">${icon('cap', 22)}</span>
+            <span class="ad-empty-icon">${icon('users', 22)}</span>
       <h2>لا توجد تسجيلات بعد</h2>
-      <p>ستظهر تسجيلات الطلاب هنا بعد التحقق من الدفع.</p>
+      <p>تظهر التسجيلات تلقائياً بعد التحقق من نجاح الدفع.</p>
     </div>
   `);
 }
