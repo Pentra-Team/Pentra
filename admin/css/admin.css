@@ -94,14 +94,20 @@ dialog { margin: auto; }
   color: #8A90A5;
 }
 
-/* الروابط */
 .ad-sb-nav {
   flex: 1;
   overflow-y: auto;
   padding: 0 10px 8px;
-  scrollbar-width: none;       /* بنخفي شريط التمرير */
+  scrollbar-width: thin;                   /* شريط رفيع */
+  scrollbar-color: #D5D9E4 transparent;    /* لون الشريط + الخلفية */
 }
-.ad-sb-nav::-webkit-scrollbar { display: none; }
+.ad-sb-nav::-webkit-scrollbar { width: 6px; }
+.ad-sb-nav::-webkit-scrollbar-track { background: transparent; }
+.ad-sb-nav::-webkit-scrollbar-thumb {
+  background: #D5D9E4;
+  border-radius: 99px;
+}
+.ad-sb-nav::-webkit-scrollbar-thumb:hover { background: #B8BECD; }
 
 .ad-sb-title {
   padding: 14px 12px 8px;
