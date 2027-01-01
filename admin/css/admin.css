@@ -766,3 +766,14 @@ body.dialog-open { overflow: hidden; }
 
 /* ---------- حالة "مسودة" ---------- */
 .ad-pill.neutral { background: #EEF0F5; color: #6B7287; }
+
+/* ---------- فلاتر ممتدة على عرض الصف ---------- */
+.ad-toolbar.fill > .ad-tool-search,
+.ad-toolbar.fill > .ad-filter {
+  flex: 1 1 0;
+  min-width: 160px;
+}
+.ad-toolbar.fill .ad-filter { font-size: 12px; color: var(--muted); }
+
+/* التذييل الفاضي بياخد نفس الارتفاع */
+.ad-table-foot:has(p:empty) { min-height: 34px; }
