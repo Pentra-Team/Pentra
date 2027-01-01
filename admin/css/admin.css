@@ -777,3 +777,17 @@ body.dialog-open { overflow: hidden; }
 
 /* التذييل الفاضي بياخد نفس الارتفاع */
 .ad-table-foot:has(p:empty) { min-height: 34px; }
+
+/* ---------- صندوق ملاحظة (قاعدة تشغيلية) ---------- */
+.ad-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #DCE3F5;
+  border-radius: 12px;
+  background: #F4F7FE;
+}
+.ad-notice-icon { flex-shrink: 0; margin-top: 1px; color: var(--primary); }
+.ad-notice strong { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; }
+.ad-notice p { font-size: 11px; color: var(--muted); line-height: 1.7; }
