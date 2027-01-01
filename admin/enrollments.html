@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التسجيلات | إدارة PENTRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="enrollments" data-title="التسجيلات">
+
+  <div class="ad-layout">
+
+    <aside class="ad-sidebar" id="adminSidebar" aria-label="القائمة الرئيسية"></aside>
+    <div class="ad-overlay" id="adOverlay" hidden></div>
+
+    <div class="ad-main">
+      <header class="ad-topbar" id="adminTopbar"></header>
+
+      <main class="ad-content">
+
+        <!-- ===== العنوان ===== -->
+        <header class="ad-page-head">
+          <span class="ad-kicker">PENTRA ADMIN</span>
+          <h1 class="ad-page-title">التسجيلات في الدورات</h1>
+          <p class="ad-page-sub">تابع تسجيلات الطلاب في الدورات وحالات الالتحاق.</p>
+        </header>
+
+        <!-- ===== الإحصائيات ===== -->
+        <section class="ad-stats" id="enrollStats" aria-label="إحصائيات التسجيلات"></section>
+
+        <!-- ===== قاعدة تشغيلية ===== -->
+        <aside class="ad-notice" aria-label="قاعدة تشغيلية">
+          <svg class="ad-notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div>
+            <strong>قاعدة تشغيلية</strong>
+            <p>التسجيل يُفعّل تلقائياً بعد التحقق الناجح من الدفع؛ لا يوجد اعتماد يدوي لتسجيلات الطلاب.</p>
+          </div>
+        </aside>
+
+        <!-- ===== الجدول ===== -->
+        <section class="ad-card ad-table-card">
+
+          <form class="ad-toolbar" id="enrollFilters" role="search">
+            <div class="ad-tool-search">
+              <label for="enrollSearch" class="sr-only">بحث في التسجيلات</label>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input type="search" id="enrollSearch" placeholder="ابحث بالاسم أو البريد أو المرجع...">
+            </div>
+
+            <label for="studentFilter" class="sr-only">الطالب</label>
+            <select id="studentFilter" class="ad-filter">
+              <option value="all">الطالب</option>
+              <option value="ليان أحمد">ليان أحمد</option>
+              <option value="محمد ناصر">محمد ناصر</option>
+              <option value="سارة خليل">سارة خليل</option>
+            </select>
+
+            <label for="courseFilter" class="sr-only">الدورة</label>
+            <select id="courseFilter" class="ad-filter">
+              <option value="all">الدورة</option>
+              <option value="تصميم وتجربة المستخدم">تصميم وتجربة المستخدم</option>
+              <option value="تطوير الويب">تطوير الويب</option>
+              <option value="تحليل البيانات">تحليل البيانات</option>
+            </select>
+
+            <label for="trainerFilter" class="sr-only">المدرب</label>
+            <select id="trainerFilter" class="ad-filter">
+              <option value="all">المدرب</option>
+              <option value="سارة النجار">سارة النجار</option>
+              <option value="رائد أحمد">رائد أحمد</option>
+              <option value="لينا عادل">لينا عادل</option>
+            </select>
+
+            <label for="statusFilter" class="sr-only">حالة التسجيل</label>
+            <select id="statusFilter" class="ad-filter">
+              <option value="all">حالة التسجيل</option>
+              <option value="learning">قيد التعلم</option>
+              <option value="completed">مكتمل</option>
+              <option value="notStarted">لم يبدأ</option>
+              <option value="inactive">غير نشط</option>
+            </select>
+          </form>
+
+          <div class="ad-table-wrap">
+            <table class="ad-table">
+              <thead>
+                <tr>
+                  <th scope="col">الطالب</th>
+                  <th scope="col">الدورة</th>
+                  <th scope="col">المدرب</th>
+                  <th scope="col">تاريخ التسجيل</th>
+                  <th scope="col">حالة التعلم</th>
+                  <th scope="col">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="enrollBody"></tbody>
+            </table>
+          </div>
+
+          <div class="ad-table-foot">
+            <p id="enrollCount" aria-live="polite"></p>
+            <nav class="ad-pager" id="enrollPager" aria-label="صفحات الجدول"></nav>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+    <!-- ===== تفاصيل التسجيل ===== -->
+  <dialog class="ad-dialog tall" id="enrollDialog" aria-labelledby="enTitle">
+    <div class="ad-dialog-head">
+      <div>
+        <span class="ad-eyebrow">تفاصيل السجل</span>
+        <h2 class="ad-dialog-title" id="enTitle">—</h2>
+      </div>
+      <button type="button" class="ad-dialog-close" id="enClose" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <span class="ad-pill" id="enStatus"></span>
+
+    <dl class="ad-fields" id="enFields"></dl>
+  </dialog>
+
+  <script src="js/admin.js"></script>
+  <script src="js/enrollments.js"></script>
+</body>
+</html>

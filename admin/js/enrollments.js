@@ -20,9 +20,9 @@ const STATUS = {
 };
 
 const ENROLLMENTS = EMPTY ? [] : [
-  { id: 'EN-7012', student: 'ليان أحمد', email: 'layan@pentra.example', course: 'تصميم وتجربة المستخدم', trainer: 'سارة النجار', date: '2025-06-18', status: 'learning' },
-  { id: 'EN-7011', student: 'محمد ناصر', email: 'm.naser@pentra.example', course: 'تطوير الويب', trainer: 'رائد أحمد', date: '2025-06-17', status: 'completed' },
-  { id: 'EN-7010', student: 'سارة خليل', email: 'sara@pentra.example', course: 'تحليل البيانات', trainer: 'لينا عادل', date: '2025-06-16', status: 'notStarted' },
+  { id: 'EN-7012', student: 'ليان أحمد', email: 'demo1@pentra.example', course: 'تصميم وتجربة المستخدم', trainer: 'سارة النجار', date: '2025-06-18', status: 'learning' },
+  { id: 'EN-7011', student: 'محمد ناصر', email: 'demo2@pentra.example', course: 'تطوير الويب', trainer: 'رائد أحمد', date: '2025-06-17', status: 'completed' },
+  { id: 'EN-7010', student: 'سارة خليل', email: 'demo3@pentra.example', course: 'تحليل البيانات', trainer: 'لينا عادل', date: '2025-06-16', status: 'notStarted' },
 ];
 
 // ---------- الإحصائيات ----------
@@ -104,12 +104,57 @@ function render() {
   pager.innerHTML = html;
 }
 
+// ---------- نافذة التفاصيل (للعرض فقط) ----------
+const dialog = document.getElementById('enrollDialog');
+const enTitle = document.getElementById('enTitle');
+const enStatus = document.getElementById('enStatus');
+const enFields = document.getElementById('enFields');
+
+let lastTrigger = null;
+
+function openDialog(id, trigger) {
+  const e = ENROLLMENTS.find((x) => x.id === id);
+  if (!e) return;
+  lastTrigger = trigger;
+
+  enTitle.textContent = e.student;
+  enStatus.className = `ad-pill ${STATUS[e.status].cls}`;
+  enStatus.textContent = STATUS[e.status].text;
+
+  const fields = [
+    { label: 'الاسم', value: e.student },
+    { label: 'البريد الإلكتروني', value: e.email, ltr: true },
+    { label: 'التخصص', value: e.course },
+    { label: 'تاريخ الإنشاء', value: dateFmt.format(new Date(e.date)) },
+    { label: 'نوع السجل', value: 'تسجيل دورة' },
+  ];
+  enFields.innerHTML = fields.map((f) => `
+    <div class="ad-field">
+      <dt>${f.label}</dt>
+      <dd${f.ltr ? ' class="ad-ltr"' : ''}>${f.value}</dd>
+    </div>
+  `).join('');
+
+  dialog.showModal();
+  document.body.classList.add('dialog-open');
+}
+
+document.getElementById('enClose').addEventListener('click', () => dialog.close());
+
+dialog.addEventListener('click', (ev) => {
+  const r = dialog.getBoundingClientRect();
+  if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dialog.close();
+});
+
+dialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  lastTrigger?.focus();
+});
+
 // ---------- الأحداث ----------
-// "عرض التفاصيل": هون بنفتح نافذة تفاصيل التسجيل لما يوصل تصميمها
 body.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-id]');
-  if (!btn) return;
-  // openEnrollmentDialog(btn.dataset.id, btn);
+  if (btn) openDialog(btn.dataset.id, btn);
 });
 
 pager.addEventListener('click', (e) => {
