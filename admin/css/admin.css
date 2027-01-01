@@ -729,3 +729,6 @@ body.dialog-open { overflow: hidden; }
 
 /* ---------- حالة "جديد" ---------- */
 .ad-pill.info { background: #EEF0FF; color: var(--primary); }
+
+/* ---------- حالة "مسودة" ---------- */
+.ad-pill.neutral { background: #EEF0F5; color: #6B7287; }
