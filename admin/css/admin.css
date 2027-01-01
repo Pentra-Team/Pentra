@@ -65,23 +65,31 @@ dialog { margin: auto; }
 }
 
 .ad-sb-brand {
+  direction: ltr;              /* اللوجو على الشمال والكلام جنبه */
   display: flex;
   align-items: center;
+  justify-content: flex-end;   /* المجموعة كلها تضل على يمين القائمة */
   gap: 10px;
   padding: 18px 24px;
   border-bottom: 1px solid var(--border);
 }
-.ad-sb-brand img { width: 40px; height: auto; }
+.ad-sb-brand img { width: 40px; height: auto; flex-shrink: 0; }
+.ad-sb-brand div { text-align: left; }
 .ad-sb-brand strong {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   line-height: 1.1;
   color: var(--primary);
 }
-.ad-sb-brand span { font-size: 11px; color: var(--muted); }
+.ad-sb-brand span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
 
 .ad-sb-nav {
   flex: 1;
