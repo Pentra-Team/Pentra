@@ -213,9 +213,9 @@ if (EMPTY) {
   card.querySelectorAll('.ad-toolbar, .ad-table-wrap, .ad-table-foot').forEach((el) => { el.hidden = true; });
   card.insertAdjacentHTML('beforeend', `
     <div class="ad-empty">
-      <span class="ad-empty-icon">${icon('card', 22)}</span>
-      <h2>لا توجد مدفوعات بعد</h2>
-      <p>ستظهر هنا عمليات الدفع عند تسجيل الطلاب في الدورات.</p>
+           <span class="ad-empty-icon">${icon('checkCircle', 22)}</span>
+      <h2>لا توجد عمليات دفع بعد</h2>
+      <p>ستظهر عمليات الدفع وحالة التحقق منها هنا عند حدوثها.</p>
     </div>
   `);
 }
