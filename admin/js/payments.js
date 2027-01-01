@@ -18,9 +18,9 @@ const STATUS = {
 };
 
 const PAYMENTS = EMPTY ? [] : [
-  { ref: 'PTR-250618-8412', student: 'ليان أحمد', email: 'layan@pentra.example', course: 'أساسيات UI/UX', amount: 250, date: '2025-06-18', status: 'completed' },
-  { ref: 'PTR-250617-4201', student: 'رامي عوض', email: 'rami@pentra.example', course: 'Advanced Figma', amount: 280, date: '2025-06-17', status: 'pending' },
-  { ref: 'PTR-250616-1190', student: 'سارة خليل', email: 'sara@pentra.example', course: 'مدخل إلى SQL', amount: 200, date: '2025-06-16', status: 'failed' },
+  { ref: 'PTR-250618-8412', student: 'ليان أحمد', email: 'layan@pentra.example', course: 'أساسيات UI/UX', amount: 250, date: '2025-06-18', time: '10:42 ص', status: 'completed' },
+  { ref: 'PTR-250617-4201', student: 'رامي عوض', email: 'rami@pentra.example', course: 'Advanced Figma', amount: 280, date: '2025-06-17', time: '09:15 ص', status: 'pending' },
+  { ref: 'PTR-250616-1190', student: 'سارة خليل', email: 'sara@pentra.example', course: 'مدخل إلى SQL', amount: 200, date: '2025-06-16', time: '04:40 م', status: 'failed' },
 ];
 
 // ---------- الإحصائيات ----------
@@ -110,12 +110,72 @@ function render() {
   pager.innerHTML = html;
 }
 
+// ---------- نافذة التفاصيل (للعرض فقط) ----------
+const dialog = document.getElementById('payDialog');
+const pdTitle = document.getElementById('pdTitle');
+const pdStatus = document.getElementById('pdStatus');
+const pdFields = document.getElementById('pdFields');
+
+let lastTrigger = null;
+
+function paymentFields(p) {
+  const base = [
+    { label: 'مرجع العملية', value: p.ref, ltr: true },
+    { label: 'الطالب', value: p.student },
+  ];
+
+  if (p.status === 'completed') {
+    return base.concat([
+      { label: 'الدورة', value: p.course },
+      { label: 'المبلغ', value: `₪${p.amount} – قيمة تجريبية` },
+      { label: 'وقت الدفع', value: `${dateFmt.format(new Date(p.date))} · ${p.time}` },
+      { label: 'التحقق', value: 'مؤكد من الخادم – بيانات تجريبية' },
+    ]);
+  }
+
+  if (p.status === 'pending') {
+    return base.concat([{ label: 'حالة التسجيل', value: 'غير نشط حتى تأكيد الدفع' }]);
+  }
+
+  return base.concat([{ label: 'حالة التسجيل', value: 'لم يتم إنشاء تسجيل نشط' }]);
+}
+
+function openDialog(ref, trigger) {
+  const p = PAYMENTS.find((x) => x.ref === ref);
+  if (!p) return;
+  lastTrigger = trigger;
+
+  pdTitle.textContent = p.ref;
+  pdStatus.className = `ad-pill ${STATUS[p.status].cls}`;
+  pdStatus.textContent = STATUS[p.status].text;
+
+  pdFields.innerHTML = paymentFields(p).map((f) => `
+    <div class="ad-field">
+      <dt>${f.label}</dt>
+      <dd${f.ltr ? ' class="ad-ltr"' : ''}>${f.value}</dd>
+    </div>
+  `).join('');
+
+  dialog.showModal();
+  document.body.classList.add('dialog-open');
+}
+
+document.getElementById('pdClose').addEventListener('click', () => dialog.close());
+
+dialog.addEventListener('click', (e) => {
+  const r = dialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+});
+
+dialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  lastTrigger?.focus();
+});
+
 // ---------- الأحداث ----------
-// "عرض التفاصيل": هون بنفتح نافذة تفاصيل العملية لما يوصل تصميمها
 body.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-id]');
-  if (!btn) return;
-  // openPaymentDialog(btn.dataset.id, btn);
+  if (btn) openDialog(btn.dataset.id, btn);
 });
 
 pager.addEventListener('click', (e) => {
