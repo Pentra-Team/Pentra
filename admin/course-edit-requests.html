@@ -94,6 +94,31 @@
       </main>
     </div>
   </div>
+  
+
+  <!-- ===== تفاصيل طلب التعديل ===== -->
+  <dialog class="ad-dialog" id="editDialog" aria-labelledby="edTitle">
+    <div class="ad-dialog-head">
+      <div>
+        <span class="ad-eyebrow">تفاصيل السجل</span>
+        <h2 class="ad-dialog-title" id="edTitle">—</h2>
+      </div>
+      <button type="button" class="ad-dialog-close" id="edClose" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <span class="ad-pill" id="edStatus"></span>
+
+    <dl class="ad-fields" id="edFields"></dl>
+
+    <p class="sr-only" id="edLive" aria-live="polite"></p>
+
+    <div class="ad-dialog-actions">
+      <button type="button" class="ad-btn-primary" id="edApprove">اعتماد التعديل</button>
+      <button type="button" class="ad-btn-outline" id="edReject">رفض التعديل</button>
+    </div>
+  </dialog>
 
   <script src="js/admin.js"></script>
   <script src="js/course-edit-requests.js"></script>

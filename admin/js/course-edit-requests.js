@@ -25,9 +25,21 @@ const STATUS = {
 };
 
 const EDITS = EMPTY ? [] : [
-  { id: 'E-501', course: 'Advanced Figma', trainer: 'أحمد كمال', type: 'price', date: '2025-06-18', status: 'review' },
-  { id: 'E-500', course: 'أساسيات UI/UX Design', trainer: 'سارة النجار', type: 'duration', date: '2025-06-17', status: 'approved' },
-  { id: 'E-499', course: 'مدخل إلى SQL', trainer: 'لينا عادل', type: 'method', date: '2025-06-16', status: 'new' },
+  {
+    id: 'E-501', course: 'Advanced Figma', trainer: 'أحمد كمال', type: 'price', date: '2025-06-18', status: 'review',
+    before: '₪280', after: '₪320',
+    note: 'تحديث نطاق المشروع العملي وعدد اللقاءات.', version: '2.1',
+  },
+  {
+    id: 'E-500', course: 'أساسيات UI/UX Design', trainer: 'سارة النجار', type: 'duration', date: '2025-06-17', status: 'approved',
+    before: '10 ساعات', after: '12 ساعة',
+    note: 'إضافة تطبيقات عملية على تصميم الواجهات.', version: '1.4',
+  },
+  {
+    id: 'E-499', course: 'مدخل إلى SQL', trainer: 'لينا عادل', type: 'method', date: '2025-06-16', status: 'new',
+    before: 'مسجلة', after: 'مختلطة',
+    note: 'إضافة جلسات مباشرة أسبوعية للإجابة عن الأسئلة.', version: '1.0',
+  },
 ];
 
 // ---------- الإحصائيات ----------
@@ -112,12 +124,90 @@ function render() {
   pager.innerHTML = html;
 }
 
+// ---------- نافذة التفاصيل ----------
+const dialog = document.getElementById('editDialog');
+const edTitle = document.getElementById('edTitle');
+const edStatus = document.getElementById('edStatus');
+const edFields = document.getElementById('edFields');
+const edLive = document.getElementById('edLive');
+const edApprove = document.getElementById('edApprove');
+const edReject = document.getElementById('edReject');
+
+let current = null;
+let lastTrigger = null;
+
+function fillDialog(r) {
+  edTitle.textContent = r.course;
+  edStatus.className = `ad-pill ${STATUS[r.status].cls}`;
+  edStatus.textContent = STATUS[r.status].text;
+
+  const fields = [
+    { label: 'الدورة', value: r.course },
+    { label: 'نوع التعديل', value: TYPE_TEXT[r.type] },
+    { label: 'القيمة السابقة', value: r.before },
+    { label: 'القيمة المقترحة', value: r.after },
+    { label: 'التوضيح', value: r.note },
+    { label: 'الإصدار الحالي', value: `يبقى الإصدار ${r.version} فعالاً حتى الموافقة` },
+  ];
+  edFields.innerHTML = fields.map((f) => `
+    <div class="ad-field">
+      <dt>${f.label}</dt>
+      <dd>${f.value}</dd>
+    </div>
+  `).join('');
+
+  edApprove.disabled = r.status === 'approved';
+  edReject.disabled = r.status === 'rejected';
+}
+
+function openDialog(id, trigger) {
+  current = EDITS.find((r) => r.id === id);
+  if (!current) return;
+  lastTrigger = trigger;
+  edLive.textContent = '';
+  fillDialog(current);
+  dialog.showModal();
+  document.body.classList.add('dialog-open');
+}
+
+async function decide(status) {
+  if (!current || current.status === status) return;
+
+  const action = status === 'approved' ? 'اعتماد التعديل' : 'رفض التعديل';
+  const res = await adminConfirm(action);
+  if (!res) return; // إلغاء
+
+  if (COUNTS[current.status] !== undefined) COUNTS[current.status] -= 1;
+  if (COUNTS[status] !== undefined) COUNTS[status] += 1;
+  current.status = status;
+  current.lastNote = res.note; // بتنبعت للباك اند لما يجهز
+
+  fillDialog(current);
+  renderStats();
+  render();
+  edLive.textContent = status === 'approved' ? 'تم اعتماد التعديل' : 'تم رفض التعديل';
+  (status === 'approved' ? edReject : edApprove).focus();
+}
+
+edApprove.addEventListener('click', () => decide('approved'));
+edReject.addEventListener('click', () => decide('rejected'));
+document.getElementById('edClose').addEventListener('click', () => dialog.close());
+
+dialog.addEventListener('click', (e) => {
+  const r = dialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+});
+
+dialog.addEventListener('close', () => {
+  document.body.classList.remove('dialog-open');
+  const again = current && body.querySelector(`[data-id="${current.id}"]`);
+  (again || lastTrigger)?.focus();
+});
+
 // ---------- الأحداث ----------
-// "عرض التفاصيل": هون بنفتح نافذة تفاصيل طلب التعديل لما يوصل تصميمها
 body.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-id]');
-  if (!btn) return;
-  // openEditDialog(btn.dataset.id, btn);
+  if (btn) openDialog(btn.dataset.id, btn);
 });
 
 pager.addEventListener('click', (e) => {
