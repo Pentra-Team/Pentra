@@ -106,6 +106,30 @@
     </div>
   </div>
 
+    <!-- ===== تفاصيل الدورة ===== -->
+  <dialog class="ad-dialog" id="courseDialog" aria-labelledby="cdTitle">
+    <div class="ad-dialog-head">
+      <div>
+        <span class="ad-eyebrow">تفاصيل السجل</span>
+        <h2 class="ad-dialog-title" id="cdTitle">—</h2>
+      </div>
+      <button type="button" class="ad-dialog-close" id="cdClose" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <span class="ad-pill" id="cdStatus"></span>
+
+    <dl class="ad-fields" id="cdFields"></dl>
+
+    <p class="sr-only" id="cdLive" aria-live="polite"></p>
+
+    <div class="ad-dialog-actions">
+      <button type="button" class="ad-btn-primary" id="cdApprove">اعتماد ونشر الدورة</button>
+      <button type="button" class="ad-btn-outline" id="cdReject">رفض الدورة</button>
+    </div>
+  </dialog>
+
   <script src="js/admin.js"></script>
   <script src="js/courses.js"></script>
 </body>
